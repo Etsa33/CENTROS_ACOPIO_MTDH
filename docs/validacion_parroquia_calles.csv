@@ -1,0 +1,53 @@
+﻿n,ciudad,parroquia_dpa,tipo,coincide_poligono_dpa,parroquia_osm,val_parroquia_osm,direccion,val_calles,calles_detalle
+1,Cuenca,SUCRE,PARROQUIA URBANA,Sí,Sucre,Coincide,Remigio Crespo y Los Ríos,Coincide,Avenida Remigio Crespo Toral: 5 m; Los Ríos: 3 m
+2,Gualaceo,GUALACEO,CABECERA CANTONAL,Sí,,Sin límite en OSM,Av. Loja y Av. Sucre,No coincide,«loja»: no está a menos de 300 m; «sucre»: no está a menos de 300 m
+3,Paute,PAUTE,CABECERA CANTONAL,Sí,,Sin límite en OSM,"Unidad de Desarrollo Social del GAD Municipal de Paute, calle Luntur y Av. Interoceánica",Coincide,Luntur: 1 m; Av. Interoceanica: 30 m
+4,Guaranda,GABRIEL IGNACIO VEINTIMILLA,PARROQUIA URBANA,Sí,,Sin límite en OSM,Eloy Alfaro y Azuay,Coincide,Eloy Alfaro: 19 m; Azuay: 21 m
+5,Riobamba,POR CONFIRMAR,PARROQUIA URBANA,Sí,,Sin límite en OSM,"Gobernación de Chimborazo, calle Primera Constituyente y 5 de Junio",Coincide,Primera Constituyente: 19 m; 5 de Junio: 2 m
+6,Riobamba,POR CONFIRMAR,PARROQUIA URBANA,Sí,,Sin límite en OSM,"Plaza Alfaro, Av. Daniel León Borja y Pasaje Espectador",Coincide,Avenida Daniel León Borja: 1 m; El Espectador: 44 m
+7,Riobamba,POR CONFIRMAR,PARROQUIA URBANA,Sí,,Sin límite en OSM,"Dirección Provincial del MTDH, calle Palmeras y Junín",Coincide,Las Palmeras: 0 m; Junín: 0 m
+8,Latacunga,IGNACIO FLORES (PARQUE FLORES),PARROQUIA URBANA,Sí,Ignacio Flores,Coincide,Sánchez de Orellana 5751 y Luis Fernando Ruiz,Coincide,Fernando Sánchez de Orellana: 22 m; Luis Fernando Ruiz: 46 m
+9,Ambato,MATRIZ,PARROQUIA URBANA,Sí,,Sin límite en OSM,Calle Mariano Castillo y Antonio José de Sucre (Gobernación de Tungurahua),Coincide,Mariano Castillo: 13 m; Antonio José de Sucre: 7 m
+10,Ambato,ATOCHA – FICOA,PARROQUIA URBANA,Sí,,Sin límite en OSM,(Centro Comercial Caracol) Av. Los Guaytambos y calle Montalvo,Cerca,Avenida Los Guaytambos: 36 m; Juan Montalvo: 81 m
+11,Esmeraldas,ESMERALDAS,PARROQUIA URBANA,Sí,,Sin límite en OSM,Bolívar entre Juan Montalvo y Rocafuerte,Coincide,Avenida Bolívar: 9 m; Rocafuerte: 52 m
+12,San Lorenzo,SAN LORENZO,CABECERA CANTONAL,Sí,,Sin límite en OSM,"Barrio Nuevo Horizontes, Av. Armada Nacional y Tácito Ortiz",Cerca,Avenida Armada Nacional: 48 m; Tácito Ortiz: 79 m
+13,Guayaquil,TARQUI,PARROQUIA URBANA,Sí,Kennedy,Coincide,"Edificio Gobierno Zonal, Av. Francisco de Orellana y Justino Cornejo",Coincide,Avenida Francisco de Orellana: 11 m; Justino Cornejo: 49 m
+14,Guayaquil,XIMENA,PARROQUIA URBANA,Sí,Rocafuerte,No coincide,Illingworth 112 entre Pichincha y Malecón,Coincide,Illingworth: 5 m; Pichincha: 0 m
+15,Durán,ELOY ALFARO (DURÁN),PARROQUIA URBANA,Sí,,Sin límite en OSM,Av. Amazonas y calle Chone,Cerca,Avenida Amazonas: 50 m; Chone: 68 m
+16,Nobol,NARCISA DE JESÚS,CABECERA CANTONAL,Sí,Parroquia Narcisa de Jesús,Coincide,"Fundación Amazonas del Ecuador, Av. Río Amazonas y Roberto Núñez",Coincide,Río Amazonas: 11 m; Roberto Núñez: 23 m
+17,Milagro,MILAGRO,CABECERA CANTONAL,Sí,,Sin límite en OSM,Av. 17 de Septiembre y Av. Cristóbal Colón,Cerca,Avenida 17 de Septiembre: 61 m; Avenida Cristóbal Colón: 40 m
+18,El Empalme,VELASCO IBARRA,CABECERA CANTONAL,Sí,,Sin límite en OSM,"Vía Manabí, ciudadela San Miguel, frente a Mi Comisariato",Coincide,Avenida Manabi: 47 m
+19,Santo Domingo,ABRAHAM CALAZACÓN,PARROQUIA URBANA,Sí,Abraham Calazacón,Coincide,"Vía a Quevedo km 1, sector Parque de la Madre",No coincide,Avenida Quevedo: 184 m
+20,Machala,MACHALA,PARROQUIA URBANA,Sí,,Sin límite en OSM,Boyacá y Palmeras,Coincide,Boyacá: 2 m; Avenida de las Palmeras: 46 m
+21,El Guabo,EL GUABO,CABECERA CANTONAL,Sí,,Sin límite en OSM,Av. El Ejército entre Carchi y Sucre,Cerca,Avenida del Ejercito: 1 m; Carchi: 60 m
+22,Pasaje,PASAJE,CABECERA CANTONAL,Sí,,Sin límite en OSM,Plaza San Antonio,Coincide,Eloy Alfaro: 12 m; Olmedo: 17 m
+23,Huaquillas,MILTON REYES,PARROQUIA URBANA,Sí,,Sin límite en OSM,"Cdla. Primero de Mayo, calle 10 de Agosto entre Carchi e Imbabura",Coincide,10 de Agosto: 17 m; Imbabura: 25 m
+24,Santa Rosa,SANTA ROSA,PARROQUIA URBANA,Sí,,Sin límite en OSM,Calle Franco Romero Loayza,Coincide,Franco Romero: 28 m
+25,Piñas,PIÑAS,CABECERA CANTONAL,Sí,,Sin límite en OSM,"Av. Kennedy, intersección García Moreno y Av. Ocho de Noviembre",Coincide,Avendia Kennedy: 4 m; Avenida 8 de Noviembre: 35 m
+26,Loja,SAN SEBASTIÁN,PARROQUIA URBANA,Sí,,Sin límite en OSM,Lauro Guerrero y Venezuela,Coincide,Lauro Guerrero: 12 m; Venezuela: 36 m
+27,Calvas,CHILE,PARROQUIA URBANA,Sí,Parroquia Cariamanga,No coincide,Centenario y Carrera Chile,Coincide,Centenario: 19 m; Carrera Chile: 40 m
+28,Babahoyo,CLEMENTE BAQUERIZO,PARROQUIA URBANA,Sí,,Sin límite en OSM,General Barona entre Olmedo y Mejía,Coincide,Avenida General Barona: 9 m; Olmedo: 41 m
+29,Quevedo,QUEVEDO,PARROQUIA URBANA,Sí,,Sin límite en OSM,"Calle 2da. y La ""C""",Coincide,Segunda: 7 m; Calle C: 4 m
+30,Huamboya,HUAMBOYA,CABECERA CANTONAL,Sí,,Sin límite en OSM,16 de Octubre y Tres Fundadores,Coincide,16 de Octubre: 23 m; Los Tres Fundadores: 44 m
+31,Yantzaza,YANTZAZA,CABECERA CANTONAL,Sí,,Sin límite en OSM,Armando Arias y Av. Iván Riofrío,Coincide,Armando Arias: 7 m; Avenida Iván Riofrío: 7 m
+32,Tena,TENA,CABECERA CANTONAL,Sí,,Sin límite en OSM,"Av. Pano y Víctor Hugo San Miguel, diagonal a Servientrega",Coincide,Avenida Pano: 7 m; Victor Hugo San Miguel: 5 m
+33,Francisco de Orellana,EL COCA,CABECERA CANTONAL,Sí,Coca,Coincide,Enrique Castillo y Quito,Coincide,Enrique Castillos: 0 m; Quito: 0 m
+34,Puyo,PUYO,CABECERA CANTONAL,Sí,Puyo,Coincide,Av. Ceslao Marín y Vicente Rocafuerte,Cerca,Ceslao Marín: 1 m; Vicente Rocafuerte: 111 m
+35,Quito,MARISCAL SUCRE,PARROQUIA URBANA,Sí,Mariscal Sucre,Coincide,Av. 6 de Diciembre y Wilson,Coincide,Avenida 6 de Diciembre: 11 m; Wilson: 38 m
+36,Quito,POR CONFIRMAR,PARROQUIA URBANA,Sí,San Bartolo,No coincide,Av. Teniente Hugo Ortiz y Quevedo,Coincide,Avenida Teniente Hugo Ortiz: 12 m; Quevedo: 40 m
+37,Quito,IÑAQUITO,PARROQUIA URBANA,Sí,Rumipamba,Coincide,Veracruz y Pedro Bedón,Coincide,Veracruz: 7 m; Fray Pedro Bedon: 23 m
+38,Azogues,AZOGUES,PARROQUIA URBANA,Sí,,Sin límite en OSM,Luis Cordero Z 7-211 entre Solano y Serrano,Coincide,Luis Cordero: 0 m; Fray Vicente Solano: 46 m
+39,La Troncal,LA TRONCAL,CABECERA CANTONAL,Sí,,Sin límite en OSM,El Zafrero entre Manuel de J. Calle y Ángel María Iglesias,Coincide,Calle del Zafrero: 0 m; Ángel María Iglesias: 27 m
+40,Tulcán,GONZÁLEZ SUÁREZ,PARROQUIA URBANA,Sí,,Sin límite en OSM,"Barrio El Bosque, Av. Los Álamos y Los Olivos",Coincide,Los Alamos: 33 m; Los Olivos: 3 m
+41,Tulcán,GONZÁLEZ SUÁREZ,PARROQUIA URBANA,Sí,,Sin límite en OSM,"Fuera de la CACET, calles Bolívar y Atahualpa",Coincide,Bolivar: 35 m; Atahualpa: 40 m
+42,Tulcán,TULCÁN,PARROQUIA URBANA,Sí,,Sin límite en OSM,"Fuera del ECU 911, Av. Veintimilla",Coincide,Avenida Veintimilla: 21 m
+43,Lago Agrio,NUEVA LOJA,CABECERA CANTONAL,Sí,Nueva Loja,Coincide,"Entrada principal de la Dirección Provincial de Sucumbíos del MTDH, oficina cooperante del Equipo",Sin calles en la dirección,
+44,Salinas,JOSÉ LUIS TAMAYO,PARROQUIA RURAL,Sí,Parroquia José Luis Tamayo,Coincide,"Av. Carlos Espinoza Larrea (entre calles 4ta. y 5ta.), vía a La Libertad-Salinas",Coincide,Avenida Carlos Espinoza Larrea: 59 m
+45,Ibarra,SAN MIGUEL DE IBARRA,CABECERA CANTONAL,Sí,Alpachaca,Coincide,Calle 13 de Abril y Quito,Coincide,13 de Abril: 15 m; Quito: 9 m
+46,Otavalo,SAN LUIS,PARROQUIA URBANA,Sí,,Sin límite en OSM,"CDI Enrique Garcés, ubicado en la calle Pedro Narváez 7-02 y María Pijal, sector Jacinto Collaguazo, primera etapa",Coincide,Pedro Narvaez: 26 m; Maria Pijal: 26 m
+47,Cotacachi,SAGRARIO,PARROQUIA URBANA,Sí,,Sin límite en OSM,"CDI Santa Teresita, ubicado en la calle 24 de Mayo y Salinas",Coincide,24 de Mayo: 0 m; Salinas: 0 m
+48,Antonio Ante,ATUNTAQUI,PARROQUIA URBANA,Sí,Atuntaqui,Coincide,"CDI Santa Catalina de Laburé, ubicado en la calle Arturo Pérez y Av. Julio Miguel Aguinaga",Coincide,Arturo Pérez: 4 m; Avenida Julio Miguel Aguinaga: 4 m
+49,Portoviejo,PORTOVIEJO,PARROQUIA URBANA,Sí,,Sin límite en OSM,Prolongación de la Av. Manabí y Río Amazonas,Cerca,Avenida Manabí: 22 m; Río Amazonas: 109 m
+50,Bahía de Caráquez,BAHÍA DE CARÁQUEZ,PARROQUIA URBANA,Sí,Bahía de Caráquez,Coincide,Malecón Alberto Santos y 3 de Noviembre,Coincide,Malecón Alberto Santos: 20 m; Avenida 3 de Noviembre: 46 m
+51,Chone,CHONE,PARROQUIA URBANA,Sí,,Sin límite en OSM,"Av. Marcos Aray Dueñas, barrio Santa Martha",Coincide,Avenida Marcos Aray Dueñas: 33 m
+52,Manta,LOS ESTEROS,PARROQUIA URBANA,Sí,Los Esteros,Coincide,"Barrio San Agustín y calle Oliva Miranda, Espacio Integral Familiar (MIES). Código de ubicación: 28M2+V6P",No coincide,«oliva miranda»: no está a menos de 300 m; «san agustin»: no está a menos de 300 m
