@@ -1,0 +1,1519 @@
+{
+ "type": "FeatureCollection",
+ "name": "centros_acopio",
+ "metadata": {
+  "fuente": "MTDH – Puntos de Donación 2026 (Puntos_de_Donacion_2026_VF.pdf)",
+  "campaña": "Derechos con Dignidad · Fenómeno El Niño",
+  "corte": "2026-12-10"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.017129,
+     -2.898885
+    ]
+   },
+   "properties": {
+    "id": "AZU-01",
+    "provincia": "AZUAY",
+    "prov_distrito": "Azuay",
+    "ciudad": "Cuenca",
+    "parroquia_pdf": "Sucre",
+    "direccion": "Remigio Crespo y Los Ríos",
+    "dias_atencion": "Lunes a viernes, del 7 al 22 de diciembre",
+    "horario": "8h00 a 17h00",
+    "enlace_maps": "https://maps.app.goo.gl/trcVenUR07Nyhsq18?g_st=aw",
+    "fuente_coord": "intersección de calles en OpenStreetMap",
+    "estado_coord": "Revisar",
+    "observacion": "El enlace del PDF está roto (Google responde 404). Se ubicó el cruce Av. Remigio Crespo Toral y Los Ríos.",
+    "dpa_provincia": "AZUAY",
+    "dpa_canton": "CUENCA",
+    "dpa_parroquia": "CUENCA",
+    "dpa_parroq_cod": "010150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.78659,
+     -2.894216
+    ]
+   },
+   "properties": {
+    "id": "AZU-02",
+    "provincia": "AZUAY",
+    "prov_distrito": "Distrito Tipo A Gualaceo",
+    "ciudad": "Gualaceo",
+    "parroquia_pdf": "Gualaceo",
+    "direccion": "Av. Loja y Av. Sucre",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 17h00",
+    "enlace_maps": "https://maps.app.goo.gl/xRhwqfkepeJUi11fA?g_st=aw",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Revisar",
+    "observacion": "El enlace marca «Av. de los Cañaris, Gualaceo», no Av. Loja y Av. Sucre.",
+    "dpa_provincia": "AZUAY",
+    "dpa_canton": "GUALACEO",
+    "dpa_parroquia": "GUALACEO",
+    "dpa_parroq_cod": "010350",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.758891,
+     -2.776732
+    ]
+   },
+   "properties": {
+    "id": "AZU-03",
+    "provincia": "AZUAY",
+    "prov_distrito": "Distrito Tipo A Gualaceo",
+    "ciudad": "Paute",
+    "parroquia_pdf": "Paute",
+    "direccion": "Unidad de Desarrollo Social del GAD Municipal de Paute, calle Luntur y Av. Interoceánica",
+    "dias_atencion": "Del lunes 23 de noviembre al miércoles 23 de diciembre",
+    "horario": "8h00 a 17h00",
+    "enlace_maps": "https://goo.gl/maps/KURqBgpdKz3xLW4i6?g_st=aw",
+    "fuente_coord": "coordenada del enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "AZUAY",
+    "dpa_canton": "PAUTE",
+    "dpa_parroquia": "PAUTE",
+    "dpa_parroq_cod": "010550",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.99779,
+     -1.59001
+    ]
+   },
+   "properties": {
+    "id": "BOL-01",
+    "provincia": "BOLÍVAR",
+    "prov_distrito": "Bolívar",
+    "ciudad": "Guaranda",
+    "parroquia_pdf": "Veintimilla",
+    "direccion": "Eloy Alfaro y Azuay",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h30",
+    "enlace_maps": "https://maps.app.goo.gl/QGLJRA5KE2aTfDD78",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "BOLÍVAR",
+    "dpa_canton": "GUARANDA",
+    "dpa_parroquia": "GUARANDA",
+    "dpa_parroq_cod": "020150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.648127,
+     -1.673155
+    ]
+   },
+   "properties": {
+    "id": "CHI-01",
+    "provincia": "CHIMBORAZO",
+    "prov_distrito": "Chimborazo",
+    "ciudad": "Riobamba",
+    "parroquia_pdf": "Maldonado, Lizarzaburu",
+    "direccion": "Gobernación de Chimborazo, calle Primera Constituyente y 5 de Junio",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "https://maps.app.goo.gl/kuPMkxY44TZNqSWV6",
+    "fuente_coord": "coordenada del enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "CHIMBORAZO",
+    "dpa_canton": "RIOBAMBA",
+    "dpa_parroquia": "RIOBAMBA",
+    "dpa_parroq_cod": "060150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.653875,
+     -1.669459
+    ]
+   },
+   "properties": {
+    "id": "CHI-02",
+    "provincia": "CHIMBORAZO",
+    "prov_distrito": "Chimborazo",
+    "ciudad": "Riobamba",
+    "parroquia_pdf": "Maldonado, Lizarzaburu",
+    "direccion": "Plaza Alfaro, Av. Daniel León Borja y Pasaje Espectador",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "https://maps.app.goo.gl/5MJi69jDnyo5pGdE6",
+    "fuente_coord": "coordenada del enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "CHIMBORAZO",
+    "dpa_canton": "RIOBAMBA",
+    "dpa_parroquia": "RIOBAMBA",
+    "dpa_parroq_cod": "060150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.660276,
+     -1.658822
+    ]
+   },
+   "properties": {
+    "id": "CHI-03",
+    "provincia": "CHIMBORAZO",
+    "prov_distrito": "Chimborazo",
+    "ciudad": "Riobamba",
+    "parroquia_pdf": "Maldonado, Lizarzaburu",
+    "direccion": "Dirección Provincial del MTDH, calle Palmeras y Junín",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "",
+    "fuente_coord": "intersección de calles en OpenStreetMap",
+    "estado_coord": "Revisar",
+    "observacion": "El PDF no trae enlace. Se ubicó el cruce Las Palmeras y Junín.",
+    "dpa_provincia": "CHIMBORAZO",
+    "dpa_canton": "RIOBAMBA",
+    "dpa_parroquia": "RIOBAMBA",
+    "dpa_parroq_cod": "060150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.611889,
+     -0.945772
+    ]
+   },
+   "properties": {
+    "id": "COT-01",
+    "provincia": "COTOPAXI",
+    "prov_distrito": "Cotopaxi",
+    "ciudad": "Latacunga",
+    "parroquia_pdf": "Ignacio Flores",
+    "direccion": "Sánchez de Orellana 5751 y Luis Fernando Ruiz",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h30",
+    "enlace_maps": "https://maps.app.goo.gl/1Ft5nvHG1tAR4qmZ6",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "COTOPAXI",
+    "dpa_canton": "LATACUNGA",
+    "dpa_parroquia": "LATACUNGA",
+    "dpa_parroq_cod": "050150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.629389,
+     -1.242928
+    ]
+   },
+   "properties": {
+    "id": "TUN-01",
+    "provincia": "TUNGURAHUA",
+    "prov_distrito": "Tungurahua",
+    "ciudad": "Ambato",
+    "parroquia_pdf": "La Matriz",
+    "direccion": "Calle Mariano Castillo y Antonio José de Sucre (Gobernación de Tungurahua)",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h30",
+    "enlace_maps": "https://maps.app.goo.gl/ZgxaccJuw9KD3yiP7",
+    "fuente_coord": "coordenada del enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "TUNGURAHUA",
+    "dpa_canton": "AMBATO",
+    "dpa_parroquia": "AMBATO",
+    "dpa_parroq_cod": "180150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.63369,
+     -1.238407
+    ]
+   },
+   "properties": {
+    "id": "TUN-02",
+    "provincia": "TUNGURAHUA",
+    "prov_distrito": "Tungurahua",
+    "ciudad": "Ambato",
+    "parroquia_pdf": "Atocha-Ficoa",
+    "direccion": "(Centro Comercial Caracol) Av. Los Guaytambos y calle Montalvo",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "https://maps.app.goo.gl/oGDCcj7kjMFQqftA7?g_st=ic",
+    "fuente_coord": "coordenada del enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "TUNGURAHUA",
+    "dpa_canton": "AMBATO",
+    "dpa_parroquia": "AMBATO",
+    "dpa_parroq_cod": "180150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.652557,
+     0.968615
+    ]
+   },
+   "properties": {
+    "id": "ESM-01",
+    "provincia": "ESMERALDAS",
+    "prov_distrito": "Esmeraldas",
+    "ciudad": "Esmeraldas",
+    "parroquia_pdf": "Esmeraldas",
+    "direccion": "Bolívar entre Juan Montalvo y Rocafuerte",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "https://maps.app.goo.gl/8NgUe2XYGgnTPdhD8",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "ESMERALDAS",
+    "dpa_canton": "ESMERALDAS",
+    "dpa_parroquia": "ESMERALDAS",
+    "dpa_parroq_cod": "080150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.836924,
+     1.286078
+    ]
+   },
+   "properties": {
+    "id": "ESM-02",
+    "provincia": "ESMERALDAS",
+    "prov_distrito": "Distrito Tipo B San Lorenzo",
+    "ciudad": "San Lorenzo",
+    "parroquia_pdf": "San Lorenzo",
+    "direccion": "Barrio Nuevo Horizontes, Av. Armada Nacional y Tácito Ortiz",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "https://maps.app.goo.gl/jDRUz8cLKgze6QUD7",
+    "fuente_coord": "coordenada del enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "ESMERALDAS",
+    "dpa_canton": "SAN LORENZO",
+    "dpa_parroquia": "SAN LORENZO",
+    "dpa_parroq_cod": "080550",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.897987,
+     -2.16212
+    ]
+   },
+   "properties": {
+    "id": "GUA-01",
+    "provincia": "GUAYAS",
+    "prov_distrito": "Guayas",
+    "ciudad": "Guayaquil",
+    "parroquia_pdf": "Tarqui",
+    "direccion": "Edificio Gobierno Zonal, Av. Francisco de Orellana y Justino Cornejo",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "https://maps.app.goo.gl/XNXvsZ3PZnJodWAE9",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "GUAYAS",
+    "dpa_canton": "GUAYAQUIL",
+    "dpa_parroquia": "GUAYAQUIL",
+    "dpa_parroq_cod": "090150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.880769,
+     -2.193463
+    ]
+   },
+   "properties": {
+    "id": "GUA-02",
+    "provincia": "GUAYAS",
+    "prov_distrito": "Distrito Tipo A Guayaquil Centro-Sur",
+    "ciudad": "Guayaquil",
+    "parroquia_pdf": "Ximena",
+    "direccion": "Illingworth 112 entre Pichincha y Malecón",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "https://maps.app.goo.gl/qSYSc1Xee8ZxvFSe7",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "GUAYAS",
+    "dpa_canton": "GUAYAQUIL",
+    "dpa_parroquia": "GUAYAQUIL",
+    "dpa_parroq_cod": "090150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.837306,
+     -2.163708
+    ]
+   },
+   "properties": {
+    "id": "GUA-03",
+    "provincia": "GUAYAS",
+    "prov_distrito": "Distrito Tipo B Durán",
+    "ciudad": "Durán",
+    "parroquia_pdf": "Eloy Alfaro",
+    "direccion": "Av. Amazonas y calle Chone",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "https://maps.app.goo.gl/Sqwa2pyhV13k9sjUA",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "GUAYAS",
+    "dpa_canton": "DURÁN",
+    "dpa_parroquia": "ELOY ALFARO",
+    "dpa_parroq_cod": "090750",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.011405,
+     -1.918466
+    ]
+   },
+   "properties": {
+    "id": "GUA-04",
+    "provincia": "GUAYAS",
+    "prov_distrito": "Distrito Tipo A Salitre",
+    "ciudad": "Nobol",
+    "parroquia_pdf": "Narcisa de Jesús",
+    "direccion": "Fundación Amazonas del Ecuador, Av. Río Amazonas y Roberto Núñez",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 17h00",
+    "enlace_maps": "https://www.google.com/maps/place/Restaurante+NOBOL/@-1.9182541,-80.0113418,1164m/data=!3m1!1e3!4m9!1m2!2m1!1sMAPA!3m5!1s0x902d068060f93789:0x22798ed8208a5e2e!8m2!3d-1.9184662!4d-80.0114055!16s%2Fg%2F11csqd_xpy?entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSOASAFQAw%3D%3D",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Revisar",
+    "observacion": "El enlace marca «Restaurante NOBOL», no la Fundación Amazonas del Ecuador.",
+    "dpa_provincia": "GUAYAS",
+    "dpa_canton": "NOBOL",
+    "dpa_parroquia": "NARCISA DE JESÚS",
+    "dpa_parroq_cod": "092550",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.596817,
+     -2.13995
+    ]
+   },
+   "properties": {
+    "id": "GUA-05",
+    "provincia": "GUAYAS",
+    "prov_distrito": "Distrito Tipo A Milagro",
+    "ciudad": "Milagro",
+    "parroquia_pdf": "Milagro",
+    "direccion": "Av. 17 de Septiembre y Av. Cristóbal Colón",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "https://maps.app.goo.gl/JubWcvjWLY4D6Ffh6",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "GUAYAS",
+    "dpa_canton": "MILAGRO",
+    "dpa_parroquia": "MILAGRO",
+    "dpa_parroq_cod": "091050",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.648746,
+     -1.040237
+    ]
+   },
+   "properties": {
+    "id": "GUA-06",
+    "provincia": "GUAYAS",
+    "prov_distrito": "Distrito Tipo A El Empalme",
+    "ciudad": "El Empalme",
+    "parroquia_pdf": "Velasco Ibarra",
+    "direccion": "Vía Manabí, ciudadela San Miguel, frente a Mi Comisariato",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "https://maps.app.goo.gl/6uWtZMrYZgwhp2Wt6",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "El enlace marca Mi Comisariato; el centro está al frente.",
+    "dpa_provincia": "GUAYAS",
+    "dpa_canton": "EL EMPALME",
+    "dpa_parroquia": "VELASCO IBARRA",
+    "dpa_parroq_cod": "090850",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.181026,
+     -0.256571
+    ]
+   },
+   "properties": {
+    "id": "SDT-01",
+    "provincia": "SANTO DOMINGO DE LOS TSÁCHILAS",
+    "prov_distrito": "Santo Domingo de los Tsáchilas",
+    "ciudad": "Santo Domingo",
+    "parroquia_pdf": "Abraham Calazacón",
+    "direccion": "Vía a Quevedo km 1, sector Parque de la Madre",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "https://www.google.com/maps/place/Ministerio+de+Inclusi%C3%B3n+Econ%C3%B3mica+y+Social/@-0.2565659,-79.1836011,657m/data=!3m2!1e3!4b1!4m6!3m5!1s0x91d54634edec7afb:0x815ec4278a4a2731!8m2!3d-0.2565713!4d-79.1810262!16s%2Fg%2F11cm09fzlw!13s102809072757444060741?entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSOASAFQAw%3D%3D",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "SANTO DOMINGO DE LOS TSÁCHILAS",
+    "dpa_canton": "SANTO DOMINGO",
+    "dpa_parroquia": "SANTO DOMINGO DE LOS COLORADOS",
+    "dpa_parroq_cod": "230150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.96048,
+     -3.252872
+    ]
+   },
+   "properties": {
+    "id": "ORO-01",
+    "provincia": "EL ORO",
+    "prov_distrito": "El Oro",
+    "ciudad": "Machala",
+    "parroquia_pdf": "Machala",
+    "direccion": "Boyacá y Palmeras",
+    "dias_atencion": "Lunes y viernes",
+    "horario": "14h00 a 16h00",
+    "enlace_maps": "https://maps.app.goo.gl/4EymMperTRhLpYfe7?g_st=iw",
+    "fuente_coord": "coordenada del enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "EL ORO",
+    "dpa_canton": "MACHALA",
+    "dpa_parroquia": "MACHALA",
+    "dpa_parroq_cod": "070150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.834503,
+     -3.246492
+    ]
+   },
+   "properties": {
+    "id": "ORO-02",
+    "provincia": "EL ORO",
+    "prov_distrito": "El Oro",
+    "ciudad": "El Guabo",
+    "parroquia_pdf": "El Guabo",
+    "direccion": "Av. El Ejército entre Carchi y Sucre",
+    "dias_atencion": "Viernes",
+    "horario": "14h00 a 16h00",
+    "enlace_maps": "https://maps.app.goo.gl/FC4HbYcRUUS9ixUL7?g_st=iw",
+    "fuente_coord": "coordenada del enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "EL ORO",
+    "dpa_canton": "EL GUABO",
+    "dpa_parroquia": "EL GUABO",
+    "dpa_parroq_cod": "070650",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.803359,
+     -3.326278
+    ]
+   },
+   "properties": {
+    "id": "ORO-03",
+    "provincia": "EL ORO",
+    "prov_distrito": "El Oro",
+    "ciudad": "Pasaje",
+    "parroquia_pdf": "Pasaje",
+    "direccion": "Plaza San Antonio",
+    "dias_atencion": "Jueves",
+    "horario": "14h00 a 16h00",
+    "enlace_maps": "https://maps.app.goo.gl/tcPzwwZWrrEgAMQ18?g_st=iw",
+    "fuente_coord": "intersección de calles en OpenStreetMap",
+    "estado_coord": "Revisar",
+    "observacion": "El enlace abre «Plaza San Antonio, Eloy Alfaro y Olmedo» sin coordenadas; se ubicó el cruce Eloy Alfaro y Olmedo.",
+    "dpa_provincia": "EL ORO",
+    "dpa_canton": "PASAJE",
+    "dpa_parroquia": "PASAJE",
+    "dpa_parroq_cod": "070950",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.236082,
+     -3.475722
+    ]
+   },
+   "properties": {
+    "id": "ORO-04",
+    "provincia": "EL ORO",
+    "prov_distrito": "El Oro",
+    "ciudad": "Huaquillas",
+    "parroquia_pdf": "Milton Reyes",
+    "direccion": "Cdla. Primero de Mayo, calle 10 de Agosto entre Carchi e Imbabura",
+    "dias_atencion": "Miércoles y viernes",
+    "horario": "14h00 a 16h45",
+    "enlace_maps": "https://www.google.com/maps/place/3%C2%B028'32.6%22S+80%C2%B014'09.9%22W/@-3.4757217,-80.2386566,17z/data=!3m1!4b1!4m4!3m3!8m2!3d-3.4757217!4d-80.2360817?hl=es&entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSOASAFQAw%3D%3D",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "EL ORO",
+    "dpa_canton": "HUAQUILLAS",
+    "dpa_parroquia": "HUAQUILLAS",
+    "dpa_parroq_cod": "070750",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.958046,
+     -3.45609
+    ]
+   },
+   "properties": {
+    "id": "ORO-05",
+    "provincia": "EL ORO",
+    "prov_distrito": "Distrito Tipo A Piñas",
+    "ciudad": "Santa Rosa",
+    "parroquia_pdf": "Santa Rosa",
+    "direccion": "Calle Franco Romero Loayza",
+    "dias_atencion": "Martes y jueves",
+    "horario": "14h00 a 16h45",
+    "enlace_maps": "https://www.google.com/maps/place/3%C2%B027'21.9%22S+79%C2%B057'29.0%22W/@-3.45609,-79.9606209,17z/data=!3m1!4b1!4m4!3m3!8m2!3d-3.45609!4d-79.958046?hl=es&entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSOASAFQAw%3D%3D",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "EL ORO",
+    "dpa_canton": "SANTA ROSA",
+    "dpa_parroquia": "SANTA ROSA",
+    "dpa_parroq_cod": "071250",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.682156,
+     -3.678985
+    ]
+   },
+   "properties": {
+    "id": "ORO-06",
+    "provincia": "EL ORO",
+    "prov_distrito": "Distrito Tipo A Piñas",
+    "ciudad": "Piñas",
+    "parroquia_pdf": "Piñas",
+    "direccion": "Av. Kennedy, intersección García Moreno y Av. Ocho de Noviembre",
+    "dias_atencion": "Lunes y viernes",
+    "horario": "14h00 a 16h45",
+    "enlace_maps": "https://www.google.com/maps/place/3%C2%B040'44.4%22S+79%C2%B040'55.8%22W/@-3.6789852,-79.6847309,17z/data=!3m1!4b1!4m4!3m3!8m2!3d-3.6789852!4d-79.682156?hl=es&entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSOASAFQAw%3D%3D",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "EL ORO",
+    "dpa_canton": "PIÑAS",
+    "dpa_parroquia": "PIÑAS",
+    "dpa_parroq_cod": "071050",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.205394,
+     -4.004104
+    ]
+   },
+   "properties": {
+    "id": "LOJ-01",
+    "provincia": "LOJA",
+    "prov_distrito": "Dirección Provincial de Loja",
+    "ciudad": "Loja",
+    "parroquia_pdf": "San Sebastián",
+    "direccion": "Lauro Guerrero y Venezuela",
+    "dias_atencion": "Del 27 de noviembre al 23 de diciembre",
+    "horario": "8h00 a 16h30",
+    "enlace_maps": "https://maps.app.goo.gl/Xp68DdraRKTxJ1wPA",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "LOJA",
+    "dpa_canton": "LOJA",
+    "dpa_parroquia": "LOJA",
+    "dpa_parroq_cod": "110150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.557381,
+     -4.328534
+    ]
+   },
+   "properties": {
+    "id": "LOJ-02",
+    "provincia": "LOJA",
+    "prov_distrito": "Distrito Tipo A Calvas",
+    "ciudad": "Calvas",
+    "parroquia_pdf": "Chile",
+    "direccion": "Centenario y Carrera Chile",
+    "dias_atencion": "Del 27 de noviembre al 23 de diciembre",
+    "horario": "8h00 a 16h00",
+    "enlace_maps": "https://maps.app.goo.gl/8vQ49sbF4aXviXWW7",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "LOJA",
+    "dpa_canton": "CALVAS",
+    "dpa_parroquia": "CARIAMANGA",
+    "dpa_parroq_cod": "110250",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.536661,
+     -1.799807
+    ]
+   },
+   "properties": {
+    "id": "RIO-01",
+    "provincia": "LOS RÍOS",
+    "prov_distrito": "Dirección Provincial",
+    "ciudad": "Babahoyo",
+    "parroquia_pdf": "Clemente Baquerizo",
+    "direccion": "General Barona entre Olmedo y Mejía",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "https://maps.app.goo.gl/4DVJyvrX9UHxmJ1K7",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "LOS RÍOS",
+    "dpa_canton": "BABAHOYO",
+    "dpa_parroquia": "BABAHOYO",
+    "dpa_parroq_cod": "120150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.473047,
+     -1.039687
+    ]
+   },
+   "properties": {
+    "id": "RIO-02",
+    "provincia": "LOS RÍOS",
+    "prov_distrito": "Distrito Tipo A Quevedo",
+    "ciudad": "Quevedo",
+    "parroquia_pdf": "Quevedo",
+    "direccion": "Calle 2da. y La \"C\"",
+    "dias_atencion": "Del 10 al 18 de diciembre de 2026",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "https://www.google.com/maps/dir/?api=1&destination=MIES+QUEVEDO%2C+XG6G%2B4QG%2C+C.+Segunda%2C+Quevedo%2C+Ecuador&utm_source=chatgpt.com",
+    "fuente_coord": "código Plus del enlace (MIES Quevedo, XG6G+4QG)",
+    "estado_coord": "Revisar",
+    "observacion": "El enlace es una ruta generada por ChatGPT (MIES Quevedo, XG6G+4QG); se usó el código Plus.",
+    "dpa_provincia": "LOS RÍOS",
+    "dpa_canton": "QUEVEDO",
+    "dpa_parroquia": "QUEVEDO",
+    "dpa_parroq_cod": "120550",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.990671,
+     -1.942558
+    ]
+   },
+   "properties": {
+    "id": "MOR-01",
+    "provincia": "MORONA SANTIAGO",
+    "prov_distrito": "Morona Santiago",
+    "ciudad": "Huamboya",
+    "parroquia_pdf": "Huamboya",
+    "direccion": "16 de Octubre y Tres Fundadores",
+    "dias_atencion": "Del 1 al 7 de diciembre",
+    "horario": "8h00 a 17h00",
+    "enlace_maps": "https://maps.app.goo.gl/Vs1eGKidxfzv8CE96?g_st=aw",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Revisar",
+    "observacion": "El enlace marca una coordenada suelta; confirmar con la dirección 16 de Octubre y Tres Fundadores.",
+    "dpa_provincia": "MORONA SANTIAGO",
+    "dpa_canton": "HUAMBOYA",
+    "dpa_parroquia": "HUAMBOYA",
+    "dpa_parroq_cod": "140750",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.760747,
+     -3.832688
+    ]
+   },
+   "properties": {
+    "id": "ZAM-01",
+    "provincia": "ZAMORA CHINCHIPE",
+    "prov_distrito": "Zamora Chinchipe",
+    "ciudad": "Yantzaza",
+    "parroquia_pdf": "Yantzaza",
+    "direccion": "Armando Arias y Av. Iván Riofrío",
+    "dias_atencion": "Del 1 al 4 de diciembre",
+    "horario": "13h00 a 15h00",
+    "enlace_maps": "https://www.google.com/maps/place/Farmacias+Mia/@-3.8326693,-78.7613702,210m/data=!3m1!1e3!4m6!3m5!1s0x91cb7175584729d9:0x344d09596215a4ff!8m2!3d-3.8326875!4d-78.7607469!16s%2Fg%2F11grvkd3yr?hl=es&entry=ttu&g_ep=EgoyMDI2MTExNi4wIKXMDSOASAFQAw%3D%3D",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Revisar",
+    "observacion": "El enlace marca «Farmacias Mía», no el cruce Armando Arias y Av. Iván Riofrío.",
+    "dpa_provincia": "ZAMORA CHINCHIPE",
+    "dpa_canton": "YANTZAZA",
+    "dpa_parroquia": "YANTZAZA",
+    "dpa_parroq_cod": "190550",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.814245,
+     -1.000873
+    ]
+   },
+   "properties": {
+    "id": "NAP-01",
+    "provincia": "NAPO",
+    "prov_distrito": "Napo",
+    "ciudad": "Tena",
+    "parroquia_pdf": "Tena",
+    "direccion": "Av. Pano y Víctor Hugo San Miguel, diagonal a Servientrega",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 14h45",
+    "enlace_maps": "https://maps.app.goo.gl/WaJ2ByV64Umqr2m49",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "NAPO",
+    "dpa_canton": "TENA",
+    "dpa_parroquia": "TENA",
+    "dpa_parroq_cod": "150150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -76.987293,
+     -0.467582
+    ]
+   },
+   "properties": {
+    "id": "ORE-01",
+    "provincia": "ORELLANA",
+    "prov_distrito": "Orellana",
+    "ciudad": "Francisco de Orellana",
+    "parroquia_pdf": "El Coca",
+    "direccion": "Enrique Castillo y Quito",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "https://maps.app.goo.gl/U33Bm4GZSivtfqsVA",
+    "fuente_coord": "intersección de calles en OpenStreetMap",
+    "estado_coord": "Revisar",
+    "observacion": "El enlace es una búsqueda sin lugar marcado; se ubicó el cruce Enrique Castillo y Quito.",
+    "dpa_provincia": "ORELLANA",
+    "dpa_canton": "FRANCISCO DE ORELLANA",
+    "dpa_parroquia": "EL COCA",
+    "dpa_parroq_cod": "220150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.006516,
+     -1.487062
+    ]
+   },
+   "properties": {
+    "id": "PAS-01",
+    "provincia": "PASTAZA",
+    "prov_distrito": "Pastaza",
+    "ciudad": "Puyo",
+    "parroquia_pdf": "Puyo",
+    "direccion": "Av. Ceslao Marín y Vicente Rocafuerte",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "https://maps.app.goo.gl/PJG3daZsbwUWFYPx8",
+    "fuente_coord": "código Plus del enlace (GX7V+59H, Av. Ceslao Marín)",
+    "estado_coord": "Revisar",
+    "observacion": "El enlace es una ruta; se usó el código Plus del destino (GX7V+59H).",
+    "dpa_provincia": "PASTAZA",
+    "dpa_canton": "PASTAZA",
+    "dpa_parroquia": "PUYO",
+    "dpa_parroq_cod": "160150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.491245,
+     -0.204909
+    ]
+   },
+   "properties": {
+    "id": "PIC-01",
+    "provincia": "PICHINCHA",
+    "prov_distrito": "Pichincha",
+    "ciudad": "Quito",
+    "parroquia_pdf": "Mariscal",
+    "direccion": "Av. 6 de Diciembre y Wilson",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "https://maps.app.goo.gl/HWLufaw5ZTqSv11h8",
+    "fuente_coord": "coordenada del enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "PICHINCHA",
+    "dpa_canton": "DISTRITO METROPOLITANO DE QUITO",
+    "dpa_parroquia": "QUITO",
+    "dpa_parroq_cod": "170150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.530769,
+     -0.250487
+    ]
+   },
+   "properties": {
+    "id": "PIC-02",
+    "provincia": "PICHINCHA",
+    "prov_distrito": "Distrito Tipo B Quito Sur",
+    "ciudad": "Quito",
+    "parroquia_pdf": "Eloy Alfaro",
+    "direccion": "Av. Teniente Hugo Ortiz y Quevedo",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "https://maps.app.goo.gl/Saa1Msm5Le5UoAwL7",
+    "fuente_coord": "coordenada del enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "PICHINCHA",
+    "dpa_canton": "DISTRITO METROPOLITANO DE QUITO",
+    "dpa_parroquia": "QUITO",
+    "dpa_parroq_cod": "170150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.492981,
+     -0.179205
+    ]
+   },
+   "properties": {
+    "id": "PIC-03",
+    "provincia": "PICHINCHA",
+    "prov_distrito": "Distrito Tipo B Quito Norte",
+    "ciudad": "Quito",
+    "parroquia_pdf": "Iñaquito",
+    "direccion": "Veracruz y Pedro Bedón",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "https://maps.app.goo.gl/hGMBAQzVw838QdY36",
+    "fuente_coord": "coordenada del enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "PICHINCHA",
+    "dpa_canton": "DISTRITO METROPOLITANO DE QUITO",
+    "dpa_parroquia": "QUITO",
+    "dpa_parroq_cod": "170150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.848595,
+     -2.738589
+    ]
+   },
+   "properties": {
+    "id": "CAN-01",
+    "provincia": "CAÑAR",
+    "prov_distrito": "Cañar",
+    "ciudad": "Azogues",
+    "parroquia_pdf": "Azogues",
+    "direccion": "Luis Cordero Z 7-211 entre Solano y Serrano",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "https://share.google/aimode/19fXCPGPbtny8PMn3",
+    "fuente_coord": "intersección de calles en OpenStreetMap",
+    "estado_coord": "Revisar",
+    "observacion": "El enlace no es de Google Maps (es una respuesta del «modo IA» de Google). Punto medio de Luis Cordero entre Solano y Serrano.",
+    "dpa_provincia": "CAÑAR",
+    "dpa_canton": "AZOGUES",
+    "dpa_parroquia": "AZOGUES",
+    "dpa_parroq_cod": "030150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.337358,
+     -2.425489
+    ]
+   },
+   "properties": {
+    "id": "CAN-02",
+    "provincia": "CAÑAR",
+    "prov_distrito": "Cañar",
+    "ciudad": "La Troncal",
+    "parroquia_pdf": "La Troncal",
+    "direccion": "El Zafrero entre Manuel de J. Calle y Ángel María Iglesias",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "https://share.google/aimode/HhQq90nVZezM4paOF",
+    "fuente_coord": "intersección de calles en OpenStreetMap",
+    "estado_coord": "Revisar",
+    "observacion": "El enlace no es de Google Maps (modo IA de Google). Punto medio de Calle del Zafrero entre Manuel J. Calle y Ángel María Iglesias.",
+    "dpa_provincia": "CAÑAR",
+    "dpa_canton": "LA TRONCAL",
+    "dpa_parroquia": "LA TRONCAL",
+    "dpa_parroq_cod": "030450",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.702881,
+     0.821716
+    ]
+   },
+   "properties": {
+    "id": "CAR-01",
+    "provincia": "CARCHI",
+    "prov_distrito": "Carchi",
+    "ciudad": "Tulcán",
+    "parroquia_pdf": "González Suárez",
+    "direccion": "Barrio El Bosque, Av. Los Álamos y Los Olivos",
+    "dias_atencion": "Del 1 al 20 de diciembre de 2026",
+    "horario": "10h00 a 16h00",
+    "enlace_maps": "https://www.google.com/maps/@0.8217162,-77.7028812,2924a,75y,305.97h,90t/data=!3m7!1e1!3m5!1sjYeVn9CTm7v_2H8hGr5g8Q!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DjYeVn9CTm7v_2H8hGr5g8Q%26yaw%3D305.969117116384!8i8192?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSOASAFQAw%3D%3D",
+    "fuente_coord": "centro de la vista del enlace del PDF",
+    "estado_coord": "Aproximado",
+    "observacion": "El enlace es una vista de Street View: es la posición de la cámara, no del local.",
+    "dpa_provincia": "CARCHI",
+    "dpa_canton": "TULCÁN",
+    "dpa_parroquia": "TULCÁN",
+    "dpa_parroq_cod": "040150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.714821,
+     0.815738
+    ]
+   },
+   "properties": {
+    "id": "CAR-02",
+    "provincia": "CARCHI",
+    "prov_distrito": "Carchi",
+    "ciudad": "Tulcán",
+    "parroquia_pdf": "González Suárez",
+    "direccion": "Fuera de la CACET, calles Bolívar y Atahualpa",
+    "dias_atencion": "Del 1 al 20 de diciembre de 2026",
+    "horario": "10h00 a 16h00",
+    "enlace_maps": "https://www.google.com/maps/place/Cooperativa+CACET/@0.8157377,-77.7148208,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgIDluOSY2gE!2",
+    "fuente_coord": "centro de la vista del enlace del PDF",
+    "estado_coord": "Aproximado",
+    "observacion": "El enlace es una foto del lugar (CACET): posición aproximada.",
+    "dpa_provincia": "CARCHI",
+    "dpa_canton": "TULCÁN",
+    "dpa_parroquia": "TULCÁN",
+    "dpa_parroq_cod": "040150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.735181,
+     0.796902
+    ]
+   },
+   "properties": {
+    "id": "CAR-03",
+    "provincia": "CARCHI",
+    "prov_distrito": "Carchi",
+    "ciudad": "Tulcán",
+    "parroquia_pdf": "Tulcán",
+    "direccion": "Fuera del ECU 911, Av. Veintimilla",
+    "dias_atencion": "Del 1 al 20 de diciembre de 2026",
+    "horario": "10h00 a 16h00",
+    "enlace_maps": "https://www.google.com/maps/place/ECU911+Tulc%C3%A1n/@0.7969015,-77.7351808,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgICslryPZA!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-kmLcrLK9hxKLGWohhu6stwt0pDIT9103DJ8uNnBnVdzOwrabHKkGA7TkxVKbF",
+    "fuente_coord": "centro de la vista del enlace del PDF",
+    "estado_coord": "Aproximado",
+    "observacion": "El enlace es una foto del lugar (ECU 911 Tulcán): posición aproximada.",
+    "dpa_provincia": "CARCHI",
+    "dpa_canton": "TULCÁN",
+    "dpa_parroquia": "TULCÁN",
+    "dpa_parroq_cod": "040150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -76.890957,
+     0.089927
+    ]
+   },
+   "properties": {
+    "id": "SUC-01",
+    "provincia": "SUCUMBÍOS",
+    "prov_distrito": "Sucumbíos",
+    "ciudad": "Lago Agrio",
+    "parroquia_pdf": "Nueva Loja",
+    "direccion": "Entrada principal de la Dirección Provincial de Sucumbíos del MTDH, oficina cooperante del Equipo",
+    "dias_atencion": "Desde el 30 de noviembre, de lunes a viernes",
+    "horario": "10h00 a 16h00",
+    "enlace_maps": "https://www.google.com/maps/place/Unidad+de+Acci%C3%B3n+Social+del+GAD+Lago+Agrio/@0.0899268,-76.8909572,17z/data=!4m14!1m7!3m6!1s0x8e2823c740d41a21:0x25285fcfda35605a!2sUnidad+de+Acci%C3%B3n+Social+del+GAD+Lago+Agrio!8m2!3d0.0899268!4d-76.8909572!16s%2Fg%2F11c5_z9w9q?entry=ttu",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Revisar",
+    "observacion": "El enlace marca la «Unidad de Acción Social del GAD Lago Agrio», no la Dirección Provincial del MTDH.",
+    "dpa_provincia": "SUCUMBÍOS",
+    "dpa_canton": "LAGO AGRIO",
+    "dpa_parroquia": "NUEVA LOJA",
+    "dpa_parroq_cod": "210150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.924185,
+     -2.228936
+    ]
+   },
+   "properties": {
+    "id": "STE-01",
+    "provincia": "SANTA ELENA",
+    "prov_distrito": "Santa Elena",
+    "ciudad": "Salinas",
+    "parroquia_pdf": "José Luis Tamayo",
+    "direccion": "Av. Carlos Espinoza Larrea (entre calles 4ta. y 5ta.), vía a La Libertad-Salinas",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 14h45",
+    "enlace_maps": "https://maps.app.goo.gl/TeceFdmLD9CrnSS79",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "SANTA ELENA",
+    "dpa_canton": "SALINAS",
+    "dpa_parroquia": "JOSÉ LUIS TAMAYO",
+    "dpa_parroq_cod": "240352",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.120949,
+     0.364932
+    ]
+   },
+   "properties": {
+    "id": "IMB-01",
+    "provincia": "IMBABURA",
+    "prov_distrito": "Imbabura",
+    "ciudad": "Ibarra",
+    "parroquia_pdf": "Ibarra",
+    "direccion": "Calle 13 de Abril y Quito",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 17h00",
+    "enlace_maps": "https://maps.app.goo.gl/b2iHnRPC7vob2wBQ8",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "IMBABURA",
+    "dpa_canton": "IBARRA",
+    "dpa_parroquia": "SAN MIGUEL DE IBARRA",
+    "dpa_parroq_cod": "100150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.253496,
+     0.243877
+    ]
+   },
+   "properties": {
+    "id": "IMB-02",
+    "provincia": "IMBABURA",
+    "prov_distrito": "Imbabura",
+    "ciudad": "Otavalo",
+    "parroquia_pdf": "San Luis",
+    "direccion": "CDI Enrique Garcés, calle Pedro Narváez 7-02 y María Pijal, sector Jacinto Collaguazo, primera etapa",
+    "dias_atencion": "Lunes a viernes, del 7 al 22 de diciembre",
+    "horario": "8h00 a 17h00",
+    "enlace_maps": "https://maps.app.goo.gl/kMPDMX85xL98KKUa9",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "IMBABURA",
+    "dpa_canton": "OTAVALO",
+    "dpa_parroquia": "OTAVALO",
+    "dpa_parroq_cod": "100450",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.264012,
+     0.30293
+    ]
+   },
+   "properties": {
+    "id": "IMB-03",
+    "provincia": "IMBABURA",
+    "prov_distrito": "Imbabura",
+    "ciudad": "Cotacachi",
+    "parroquia_pdf": "Sagrario",
+    "direccion": "CDI Santa Teresita, calle 24 de Mayo y Salinas",
+    "dias_atencion": "Lunes a viernes, del 7 al 22 de diciembre",
+    "horario": "8h00 a 17h00",
+    "enlace_maps": "https://maps.app.goo.gl/BvB4nhVnqHfWAFqe7",
+    "fuente_coord": "intersección de calles en OpenStreetMap",
+    "estado_coord": "Revisar",
+    "observacion": "El enlace del PDF apunta a «CDI Casita de Luz Nina Huasi» en Otavalo, no a Cotacachi. Se ubicó el cruce 24 de Mayo y Salinas.",
+    "dpa_provincia": "IMBABURA",
+    "dpa_canton": "COTACACHI",
+    "dpa_parroquia": "COTACACHI",
+    "dpa_parroq_cod": "100350",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -78.216266,
+     0.336187
+    ]
+   },
+   "properties": {
+    "id": "IMB-04",
+    "provincia": "IMBABURA",
+    "prov_distrito": "Imbabura",
+    "ciudad": "Antonio Ante",
+    "parroquia_pdf": "Atuntaqui",
+    "direccion": "CDI Santa Catalina de Laburé, calle Arturo Pérez y Av. Julio Miguel Aguinaga",
+    "dias_atencion": "Lunes a viernes, del 7 al 22 de diciembre",
+    "horario": "8h00 a 17h00",
+    "enlace_maps": "https://maps.app.goo.gl/tv82XUXYK5dBDS778",
+    "fuente_coord": "intersección de calles en OpenStreetMap",
+    "estado_coord": "Revisar",
+    "observacion": "El enlace del PDF apunta a «CDI Santa Catalina» en el sur de Quito, no a Atuntaqui. Se ubicó el cruce Arturo Pérez y Av. Julio Miguel Aguinaga.",
+    "dpa_provincia": "IMBABURA",
+    "dpa_canton": "ANTONIO ANTE",
+    "dpa_parroquia": "ATUNTAQUI",
+    "dpa_parroq_cod": "100250",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.470085,
+     -1.045675
+    ]
+   },
+   "properties": {
+    "id": "MAN-01",
+    "provincia": "MANABÍ",
+    "prov_distrito": "Manabí",
+    "ciudad": "Portoviejo",
+    "parroquia_pdf": "Portoviejo",
+    "direccion": "Prolongación de la Av. Manabí y Río Amazonas",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 14h00",
+    "enlace_maps": "https://maps.app.goo.gl/wUgHpCq28nz4JaNy9",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "MANABÍ",
+    "dpa_canton": "PORTOVIEJO",
+    "dpa_parroquia": "PORTOVIEJO",
+    "dpa_parroq_cod": "130150",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.4241,
+     -0.609172
+    ]
+   },
+   "properties": {
+    "id": "MAN-02",
+    "provincia": "MANABÍ",
+    "prov_distrito": "Distrito Tipo A Jama",
+    "ciudad": "Bahía de Caráquez",
+    "parroquia_pdf": "Bahía",
+    "direccion": "Malecón Alberto Santos y 3 de Noviembre",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 14h45",
+    "enlace_maps": "https://maps.app.goo.gl/m7TYHRiwsPXo5gAK6?g_st=aw",
+    "fuente_coord": "lugar marcado en el enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "MANABÍ",
+    "dpa_canton": "SUCRE",
+    "dpa_parroquia": "BAHIA DE CARÁQUEZ",
+    "dpa_parroq_cod": "131450",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.105385,
+     -0.700122
+    ]
+   },
+   "properties": {
+    "id": "MAN-03",
+    "provincia": "MANABÍ",
+    "prov_distrito": "Distrito Tipo A Chone",
+    "ciudad": "Chone",
+    "parroquia_pdf": "Chone",
+    "direccion": "Av. Marcos Aray Dueñas, barrio Santa Martha",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 14h45",
+    "enlace_maps": "https://maps.google.com/maps?q=-0.7001215815544128%2C-80.10538482666016&z=17&hl=es",
+    "fuente_coord": "coordenada del enlace del PDF",
+    "estado_coord": "Ubicado",
+    "observacion": "",
+    "dpa_provincia": "MANABÍ",
+    "dpa_canton": "CHONE",
+    "dpa_parroquia": "CHONE",
+    "dpa_parroq_cod": "130350",
+    "valida_dpa": "Sí"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.699422,
+     -0.965287
+    ]
+   },
+   "properties": {
+    "id": "MAN-04",
+    "provincia": "MANABÍ",
+    "prov_distrito": "Distrito Tipo A Manta",
+    "ciudad": "Manta",
+    "parroquia_pdf": "Los Esteros",
+    "direccion": "Barrio San Agustín y calle Oliva Miranda, Espacio Integral Familiar (MIES). Código de ubicación: 28M2+V6P",
+    "dias_atencion": "Lunes a viernes",
+    "horario": "8h00 a 16h45",
+    "enlace_maps": "",
+    "fuente_coord": "código Plus del PDF (28M2+V6P)",
+    "estado_coord": "Ubicado",
+    "observacion": "Sin enlace; ubicado con el código Plus que trae el PDF.",
+    "dpa_provincia": "MANABÍ",
+    "dpa_canton": "MANTA",
+    "dpa_parroquia": "MANTA",
+    "dpa_parroq_cod": "130850",
+    "valida_dpa": "Sí"
+   }
+  }
+ ]
+}
