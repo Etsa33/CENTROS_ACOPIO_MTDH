@@ -45,7 +45,11 @@
     "coord_corregida": "No",
     "id": "CA-01",
     "lat": -2.898912,
-    "lon": -79.017118
+    "lon": -79.017118,
+    "val_parroquia_osm": "Coincide",
+    "parroquia_osm": "Sucre",
+    "val_calles": "Coincide",
+    "calles_detalle": "Avenida Remigio Crespo Toral: 5 m; Los Ríos: 3 m"
    }
   },
   {
@@ -86,7 +90,11 @@
     "coord_corregida": "No",
     "id": "CA-02",
     "lat": -2.894216,
-    "lon": -78.78659
+    "lon": -78.78659,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "No coincide",
+    "calles_detalle": "«loja»: no está a menos de 300 m; «sucre»: no está a menos de 300 m"
    }
   },
   {
@@ -127,7 +135,11 @@
     "coord_corregida": "No",
     "id": "CA-03",
     "lat": -2.776732,
-    "lon": -78.758891
+    "lon": -78.758891,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Luntur: 1 m; Av. Interoceanica: 30 m"
    }
   },
   {
@@ -168,7 +180,11 @@
     "coord_corregida": "No",
     "id": "CA-04",
     "lat": -1.59001,
-    "lon": -78.99779
+    "lon": -78.99779,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Eloy Alfaro: 19 m; Azuay: 21 m"
    }
   },
   {
@@ -209,7 +225,11 @@
     "coord_corregida": "No",
     "id": "CA-05",
     "lat": -1.673155,
-    "lon": -78.648127
+    "lon": -78.648127,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Primera Constituyente: 19 m; 5 de Junio: 2 m"
    }
   },
   {
@@ -250,7 +270,11 @@
     "coord_corregida": "No",
     "id": "CA-06",
     "lat": -1.669459,
-    "lon": -78.653875
+    "lon": -78.653875,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Avenida Daniel León Borja: 1 m; El Espectador: 44 m"
    }
   },
   {
@@ -291,7 +315,11 @@
     "coord_corregida": "Sí",
     "id": "CA-07",
     "lat": -1.6588218,
-    "lon": -78.660276
+    "lon": -78.660276,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Las Palmeras: 0 m; Junín: 0 m"
    }
   },
   {
@@ -332,7 +360,11 @@
     "coord_corregida": "No",
     "id": "CA-08",
     "lat": -0.945772,
-    "lon": -78.611889
+    "lon": -78.611889,
+    "val_parroquia_osm": "Coincide",
+    "parroquia_osm": "Ignacio Flores",
+    "val_calles": "Coincide",
+    "calles_detalle": "Fernando Sánchez de Orellana: 22 m; Luis Fernando Ruiz: 46 m"
    }
   },
   {
@@ -373,7 +405,11 @@
     "coord_corregida": "No",
     "id": "CA-09",
     "lat": -1.242928,
-    "lon": -78.629389
+    "lon": -78.629389,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Mariano Castillo: 13 m; Antonio José de Sucre: 7 m"
    }
   },
   {
@@ -414,7 +450,11 @@
     "coord_corregida": "No",
     "id": "CA-10",
     "lat": -1.238407,
-    "lon": -78.63369
+    "lon": -78.63369,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Cerca",
+    "calles_detalle": "Avenida Los Guaytambos: 36 m; Juan Montalvo: 81 m"
    }
   },
   {
@@ -455,7 +495,11 @@
     "coord_corregida": "No",
     "id": "CA-11",
     "lat": 0.968615,
-    "lon": -79.652557
+    "lon": -79.652557,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Avenida Bolívar: 9 m; Rocafuerte: 52 m"
    }
   },
   {
@@ -496,7 +540,11 @@
     "coord_corregida": "No",
     "id": "CA-12",
     "lat": 1.286078,
-    "lon": -78.836924
+    "lon": -78.836924,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Cerca",
+    "calles_detalle": "Avenida Armada Nacional: 48 m; Tácito Ortiz: 79 m"
    }
   },
   {
@@ -537,7 +585,11 @@
     "coord_corregida": "No",
     "id": "CA-13",
     "lat": -2.16212,
-    "lon": -79.897987
+    "lon": -79.897987,
+    "val_parroquia_osm": "Coincide",
+    "parroquia_osm": "Kennedy",
+    "val_calles": "Coincide",
+    "calles_detalle": "Avenida Francisco de Orellana: 11 m; Justino Cornejo: 49 m"
    }
   },
   {
@@ -578,7 +630,11 @@
     "coord_corregida": "No",
     "id": "CA-14",
     "lat": -2.193463,
-    "lon": -79.880769
+    "lon": -79.880769,
+    "val_parroquia_osm": "No coincide",
+    "parroquia_osm": "Rocafuerte",
+    "val_calles": "Coincide",
+    "calles_detalle": "Illingworth: 5 m; Pichincha: 0 m"
    }
   },
   {
@@ -619,7 +675,11 @@
     "coord_corregida": "No",
     "id": "CA-15",
     "lat": -2.163708,
-    "lon": -79.837306
+    "lon": -79.837306,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Cerca",
+    "calles_detalle": "Avenida Amazonas: 50 m; Chone: 68 m"
    }
   },
   {
@@ -660,7 +720,11 @@
     "coord_corregida": "No",
     "id": "CA-16",
     "lat": -1.918466,
-    "lon": -80.011405
+    "lon": -80.011405,
+    "val_parroquia_osm": "Coincide",
+    "parroquia_osm": "Parroquia Narcisa de Jesús",
+    "val_calles": "Coincide",
+    "calles_detalle": "Río Amazonas: 11 m; Roberto Núñez: 23 m"
    }
   },
   {
@@ -701,7 +765,11 @@
     "coord_corregida": "No",
     "id": "CA-17",
     "lat": -2.13995,
-    "lon": -79.596817
+    "lon": -79.596817,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Cerca",
+    "calles_detalle": "Avenida 17 de Septiembre: 61 m; Avenida Cristóbal Colón: 40 m"
    }
   },
   {
@@ -742,7 +810,11 @@
     "coord_corregida": "No",
     "id": "CA-18",
     "lat": -1.040237,
-    "lon": -79.648746
+    "lon": -79.648746,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Avenida Manabi: 47 m"
    }
   },
   {
@@ -783,7 +855,11 @@
     "coord_corregida": "No",
     "id": "CA-19",
     "lat": -0.256571,
-    "lon": -79.181026
+    "lon": -79.181026,
+    "val_parroquia_osm": "Coincide",
+    "parroquia_osm": "Abraham Calazacón",
+    "val_calles": "No coincide",
+    "calles_detalle": "Avenida Quevedo: 184 m"
    }
   },
   {
@@ -824,7 +900,11 @@
     "coord_corregida": "No",
     "id": "CA-20",
     "lat": -3.252872,
-    "lon": -79.96048
+    "lon": -79.96048,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Boyacá: 2 m; Avenida de las Palmeras: 46 m"
    }
   },
   {
@@ -865,7 +945,11 @@
     "coord_corregida": "No",
     "id": "CA-21",
     "lat": -3.246492,
-    "lon": -79.834503
+    "lon": -79.834503,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Cerca",
+    "calles_detalle": "Avenida del Ejercito: 1 m; Carchi: 60 m"
    }
   },
   {
@@ -906,7 +990,11 @@
     "coord_corregida": "No",
     "id": "CA-22",
     "lat": -3.326463,
-    "lon": -79.80339
+    "lon": -79.80339,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Eloy Alfaro: 12 m; Olmedo: 17 m"
    }
   },
   {
@@ -947,7 +1035,11 @@
     "coord_corregida": "No",
     "id": "CA-23",
     "lat": -3.475722,
-    "lon": -80.236082
+    "lon": -80.236082,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "10 de Agosto: 17 m; Imbabura: 25 m"
    }
   },
   {
@@ -988,7 +1080,11 @@
     "coord_corregida": "No",
     "id": "CA-24",
     "lat": -3.45609,
-    "lon": -79.958046
+    "lon": -79.958046,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Franco Romero: 28 m"
    }
   },
   {
@@ -1029,7 +1125,11 @@
     "coord_corregida": "No",
     "id": "CA-25",
     "lat": -3.678985,
-    "lon": -79.682156
+    "lon": -79.682156,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Avendia Kennedy: 4 m; Avenida 8 de Noviembre: 35 m"
    }
   },
   {
@@ -1070,7 +1170,11 @@
     "coord_corregida": "No",
     "id": "CA-26",
     "lat": -4.004104,
-    "lon": -79.205394
+    "lon": -79.205394,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Lauro Guerrero: 12 m; Venezuela: 36 m"
    }
   },
   {
@@ -1111,7 +1215,11 @@
     "coord_corregida": "No",
     "id": "CA-27",
     "lat": -4.328534,
-    "lon": -79.557381
+    "lon": -79.557381,
+    "val_parroquia_osm": "No coincide",
+    "parroquia_osm": "Parroquia Cariamanga",
+    "val_calles": "Coincide",
+    "calles_detalle": "Centenario: 19 m; Carrera Chile: 40 m"
    }
   },
   {
@@ -1152,7 +1260,11 @@
     "coord_corregida": "No",
     "id": "CA-28",
     "lat": -1.799807,
-    "lon": -79.536661
+    "lon": -79.536661,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Avenida General Barona: 9 m; Olmedo: 41 m"
    }
   },
   {
@@ -1193,7 +1305,11 @@
     "coord_corregida": "No",
     "id": "CA-29",
     "lat": -1.039687,
-    "lon": -79.473047
+    "lon": -79.473047,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Segunda: 7 m; Calle C: 4 m"
    }
   },
   {
@@ -1234,7 +1350,11 @@
     "coord_corregida": "No",
     "id": "CA-30",
     "lat": -1.942558,
-    "lon": -77.990671
+    "lon": -77.990671,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "16 de Octubre: 23 m; Los Tres Fundadores: 44 m"
    }
   },
   {
@@ -1275,7 +1395,11 @@
     "coord_corregida": "No",
     "id": "CA-31",
     "lat": -3.832688,
-    "lon": -78.760747
+    "lon": -78.760747,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Armando Arias: 7 m; Avenida Iván Riofrío: 7 m"
    }
   },
   {
@@ -1316,7 +1440,11 @@
     "coord_corregida": "No",
     "id": "CA-32",
     "lat": -1.000873,
-    "lon": -77.814245
+    "lon": -77.814245,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Avenida Pano: 7 m; Victor Hugo San Miguel: 5 m"
    }
   },
   {
@@ -1357,7 +1485,11 @@
     "coord_corregida": "Sí",
     "id": "CA-33",
     "lat": -0.4675821,
-    "lon": -76.9872927
+    "lon": -76.9872927,
+    "val_parroquia_osm": "Coincide",
+    "parroquia_osm": "Coca",
+    "val_calles": "Coincide",
+    "calles_detalle": "Enrique Castillos: 0 m; Quito: 0 m"
    }
   },
   {
@@ -1398,7 +1530,11 @@
     "coord_corregida": "No",
     "id": "CA-34",
     "lat": -1.487051,
-    "lon": -78.006527
+    "lon": -78.006527,
+    "val_parroquia_osm": "Coincide",
+    "parroquia_osm": "Puyo",
+    "val_calles": "Cerca",
+    "calles_detalle": "Ceslao Marín: 1 m; Vicente Rocafuerte: 111 m"
    }
   },
   {
@@ -1439,7 +1575,11 @@
     "coord_corregida": "No",
     "id": "CA-35",
     "lat": -0.204909,
-    "lon": -78.491245
+    "lon": -78.491245,
+    "val_parroquia_osm": "Coincide",
+    "parroquia_osm": "Mariscal Sucre",
+    "val_calles": "Coincide",
+    "calles_detalle": "Avenida 6 de Diciembre: 11 m; Wilson: 38 m"
    }
   },
   {
@@ -1480,7 +1620,11 @@
     "coord_corregida": "No",
     "id": "CA-36",
     "lat": -0.250487,
-    "lon": -78.530769
+    "lon": -78.530769,
+    "val_parroquia_osm": "No coincide",
+    "parroquia_osm": "San Bartolo",
+    "val_calles": "Coincide",
+    "calles_detalle": "Avenida Teniente Hugo Ortiz: 12 m; Quevedo: 40 m"
    }
   },
   {
@@ -1521,7 +1665,11 @@
     "coord_corregida": "No",
     "id": "CA-37",
     "lat": -0.179205,
-    "lon": -78.492981
+    "lon": -78.492981,
+    "val_parroquia_osm": "Coincide",
+    "parroquia_osm": "Rumipamba",
+    "val_calles": "Coincide",
+    "calles_detalle": "Veracruz: 7 m; Fray Pedro Bedon: 23 m"
    }
   },
   {
@@ -1562,7 +1710,11 @@
     "coord_corregida": "Sí",
     "id": "CA-38",
     "lat": -2.7385889,
-    "lon": -78.848595
+    "lon": -78.848595,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Luis Cordero: 0 m; Fray Vicente Solano: 46 m"
    }
   },
   {
@@ -1603,7 +1755,11 @@
     "coord_corregida": "Sí",
     "id": "CA-39",
     "lat": -2.4254893,
-    "lon": -79.3373583
+    "lon": -79.3373583,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Calle del Zafrero: 0 m; Ángel María Iglesias: 27 m"
    }
   },
   {
@@ -1644,7 +1800,11 @@
     "coord_corregida": "No",
     "id": "CA-40",
     "lat": 0.821716,
-    "lon": -77.702881
+    "lon": -77.702881,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Los Alamos: 33 m; Los Olivos: 3 m"
    }
   },
   {
@@ -1685,7 +1845,11 @@
     "coord_corregida": "No",
     "id": "CA-41",
     "lat": 0.815738,
-    "lon": -77.714821
+    "lon": -77.714821,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Bolivar: 35 m; Atahualpa: 40 m"
    }
   },
   {
@@ -1726,7 +1890,11 @@
     "coord_corregida": "No",
     "id": "CA-42",
     "lat": 0.796902,
-    "lon": -77.735181
+    "lon": -77.735181,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Avenida Veintimilla: 21 m"
    }
   },
   {
@@ -1767,7 +1935,11 @@
     "coord_corregida": "No",
     "id": "CA-43",
     "lat": 0.089927,
-    "lon": -76.888382
+    "lon": -76.888382,
+    "val_parroquia_osm": "Coincide",
+    "parroquia_osm": "Nueva Loja",
+    "val_calles": "Sin calles en la dirección",
+    "calles_detalle": ""
    }
   },
   {
@@ -1808,7 +1980,11 @@
     "coord_corregida": "No",
     "id": "CA-44",
     "lat": -2.228936,
-    "lon": -80.924185
+    "lon": -80.924185,
+    "val_parroquia_osm": "Coincide",
+    "parroquia_osm": "Parroquia José Luis Tamayo",
+    "val_calles": "Coincide",
+    "calles_detalle": "Avenida Carlos Espinoza Larrea: 59 m"
    }
   },
   {
@@ -1849,7 +2025,11 @@
     "coord_corregida": "No",
     "id": "CA-45",
     "lat": 0.364932,
-    "lon": -78.120949
+    "lon": -78.120949,
+    "val_parroquia_osm": "Coincide",
+    "parroquia_osm": "Alpachaca",
+    "val_calles": "Coincide",
+    "calles_detalle": "13 de Abril: 15 m; Quito: 9 m"
    }
   },
   {
@@ -1890,7 +2070,11 @@
     "coord_corregida": "No",
     "id": "CA-46",
     "lat": 0.243877,
-    "lon": -78.253496
+    "lon": -78.253496,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Pedro Narvaez: 26 m; Maria Pijal: 26 m"
    }
   },
   {
@@ -1931,7 +2115,11 @@
     "coord_corregida": "Sí",
     "id": "CA-47",
     "lat": 0.3029303,
-    "lon": -78.2640124
+    "lon": -78.2640124,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "24 de Mayo: 0 m; Salinas: 0 m"
    }
   },
   {
@@ -1972,7 +2160,11 @@
     "coord_corregida": "Sí",
     "id": "CA-48",
     "lat": 0.3361866,
-    "lon": -78.2162663
+    "lon": -78.2162663,
+    "val_parroquia_osm": "Coincide",
+    "parroquia_osm": "Atuntaqui",
+    "val_calles": "Coincide",
+    "calles_detalle": "Arturo Pérez: 4 m; Avenida Julio Miguel Aguinaga: 4 m"
    }
   },
   {
@@ -2013,7 +2205,11 @@
     "coord_corregida": "No",
     "id": "CA-49",
     "lat": -1.045675,
-    "lon": -80.470085
+    "lon": -80.470085,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Cerca",
+    "calles_detalle": "Avenida Manabí: 22 m; Río Amazonas: 109 m"
    }
   },
   {
@@ -2054,7 +2250,11 @@
     "coord_corregida": "No",
     "id": "CA-50",
     "lat": -0.609172,
-    "lon": -80.4241
+    "lon": -80.4241,
+    "val_parroquia_osm": "Coincide",
+    "parroquia_osm": "Bahía de Caráquez",
+    "val_calles": "Coincide",
+    "calles_detalle": "Malecón Alberto Santos: 20 m; Avenida 3 de Noviembre: 46 m"
    }
   },
   {
@@ -2095,7 +2295,11 @@
     "coord_corregida": "No",
     "id": "CA-51",
     "lat": -0.700122,
-    "lon": -80.105385
+    "lon": -80.105385,
+    "val_parroquia_osm": "Sin límite en OSM",
+    "parroquia_osm": "",
+    "val_calles": "Coincide",
+    "calles_detalle": "Avenida Marcos Aray Dueñas: 33 m"
    }
   },
   {
@@ -2136,7 +2340,11 @@
     "coord_corregida": "No",
     "id": "CA-52",
     "lat": -0.965288,
-    "lon": -80.699422
+    "lon": -80.699422,
+    "val_parroquia_osm": "Coincide",
+    "parroquia_osm": "Los Esteros",
+    "val_calles": "No coincide",
+    "calles_detalle": "«oliva miranda»: no está a menos de 300 m; «san agustin»: no está a menos de 300 m"
    }
   }
  ]
