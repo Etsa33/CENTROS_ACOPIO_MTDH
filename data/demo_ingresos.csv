@@ -1,0 +1,620 @@
+n_centro,fecha,frente,categoria,articulo,presentacion,cantidad,unidad,origen,n_acta,observacion
+1,2026-11-30,Campaña,Pañales,Crema antipañalitis,Tubo 60 g,110,Unidades,Cooperación,ING-01-001,DATO FICTICIO
+1,2026-11-30,Campaña,Pañales,Crema antipañalitis,Tubo 60 g,40,Unidades,Cooperación,ING-01-001,DATO FICTICIO
+1,2026-11-23,ENOS,Agua,Agua en funda,500 ml,222,Fundas,Ciudadanía,ING-01-002,DATO FICTICIO
+1,2026-11-23,ENOS,Pañales,Pañales para bebé,M,102,Paquetes,Ciudadanía,ING-01-002,DATO FICTICIO
+1,2026-11-23,ENOS,Alimentos no perecibles,Lenteja,1 kg,32,Fundas,Ciudadanía,ING-01-002,DATO FICTICIO
+1,2026-11-23,ENOS,Alimentos no perecibles,Enlatados de vegetales,Lata 300 g,79,Latas,Ciudadanía,ING-01-002,DATO FICTICIO
+1,2026-11-23,ENOS,Alimentos no perecibles,Avena,1 kg,235,Fundas,Ciudadanía,ING-01-002,DATO FICTICIO
+2,2026-12-09,ENOS,Alimentos no perecibles,Granola,400 g,260,Fundas,Organización social,ING-02-001,DATO FICTICIO
+2,2026-12-09,ENOS,Alimentos no perecibles,Enlatados de vegetales,Lata 300 g,225,Latas,Organización social,ING-02-001,DATO FICTICIO
+2,2026-12-09,ENOS,Pañales,Crema antipañalitis,Tubo 60 g,56,Unidades,Organización social,ING-02-001,DATO FICTICIO
+2,2026-12-07,Campaña,Alimentos no perecibles,Compota para bebé,113 g,152,Frascos,Ciudadanía,ING-02-002,DATO FICTICIO
+2,2026-12-07,Campaña,Pañales,Pañales para adulto,XG,64,Paquetes,Ciudadanía,ING-02-002,DATO FICTICIO
+2,2026-12-07,Campaña,Agua,Agua embotellada,6 litros (galón),139,Unidades,Ciudadanía,ING-02-002,DATO FICTICIO
+2,2026-12-07,Campaña,Artículos de aseo,Jabón para lavar ropa,Barra,234,Unidades,Ciudadanía,ING-02-002,DATO FICTICIO
+3,2026-11-27,ENOS,Artículos de aseo,Alcohol en gel 70 %,250 ml,213,Unidades,Cooperación,ING-03-001,DATO FICTICIO
+3,2026-11-27,ENOS,Pañales,Pañales para adulto,M,79,Paquetes,Cooperación,ING-03-001,DATO FICTICIO
+3,2026-11-22,ENOS,Artículos de aseo,Toallas sanitarias,Normal,119,Paquetes,Empresa privada,ING-03-002,DATO FICTICIO
+3,2026-11-22,ENOS,Pañales,Pañales para bebé,M,16,Paquetes,Empresa privada,ING-03-002,DATO FICTICIO
+3,2026-11-22,ENOS,Alimentos no perecibles,Arroz,5 kg,33,Fundas,Empresa privada,ING-03-002,DATO FICTICIO
+3,2026-12-05,ENOS,Agua,Agua en funda,500 ml,274,Fundas,Cooperación,ING-03-003,DATO FICTICIO
+3,2026-12-05,ENOS,Alimentos no perecibles,Sardina,Lata 425 g,300,Latas,Cooperación,ING-03-003,DATO FICTICIO
+3,2026-12-05,ENOS,Alimentos no perecibles,Atún,Lata 140 g,251,Latas,Cooperación,ING-03-003,DATO FICTICIO
+4,2026-12-06,ENOS,Alimentos no perecibles,Sardina,Lata 425 g,216,Latas,Empresa privada,ING-04-001,DATO FICTICIO
+4,2026-12-06,ENOS,Alimentos no perecibles,Lenteja,500 g,259,Fundas,Empresa privada,ING-04-001,DATO FICTICIO
+4,2026-12-06,ENOS,Alimentos no perecibles,Avena,400 g,68,Fundas,Empresa privada,ING-04-001,DATO FICTICIO
+4,2026-12-07,Campaña,Alimentos no perecibles,Sal,1 kg,76,Fundas,Empresa privada,ING-04-002,DATO FICTICIO
+4,2026-12-07,Campaña,Agua,Agua en funda,500 ml,383,Fundas,Empresa privada,ING-04-002,DATO FICTICIO
+4,2026-11-23,Campaña,Artículos de aseo,Shampoo,2 en 1 400 ml,170,Unidades,Ciudadanía,ING-04-003,DATO FICTICIO
+4,2026-11-23,Campaña,Agua,Agua embotellada,3 litros,250,Unidades,Ciudadanía,ING-04-003,DATO FICTICIO
+4,2026-11-23,Campaña,Enseres del hogar,Juego de ropa de cama,1 plaza,12,Juegos,Ciudadanía,ING-04-003,DATO FICTICIO
+4,2026-11-23,Campaña,Alimentos no perecibles,Arveja seca,500 g,181,Fundas,Ciudadanía,ING-04-003,DATO FICTICIO
+5,2026-12-02,ENOS,Enseres del hogar,Cobija,2 plazas,48,Unidades,Cooperación,ING-05-001,DATO FICTICIO
+5,2026-12-02,ENOS,Alimentos no perecibles,Avena,1 kg,219,Fundas,Cooperación,ING-05-001,DATO FICTICIO
+5,2026-12-02,ENOS,Artículos de aseo,Desodorante,Neutro,34,Unidades,Cooperación,ING-05-001,DATO FICTICIO
+5,2026-11-29,Campaña,Artículos de aseo,Toallas sanitarias,Normal,101,Paquetes,Institución pública,ING-05-002,DATO FICTICIO
+5,2026-11-29,Campaña,Artículos de aseo,Cepillo dental,Adulto,178,Unidades,Institución pública,ING-05-002,DATO FICTICIO
+5,2026-11-29,Campaña,Pañales,Pañales para bebé,XG,64,Paquetes,Institución pública,ING-05-002,DATO FICTICIO
+5,2026-11-29,Campaña,Alimentos no perecibles,Leche,UHT 1 litro,84,Unidades,Institución pública,ING-05-002,DATO FICTICIO
+6,2026-11-28,ENOS,Agua,Agua en funda,500 ml,175,Fundas,Empresa privada,ING-06-001,DATO FICTICIO
+6,2026-11-28,ENOS,Alimentos no perecibles,Atún,Lata 170 g,283,Latas,Empresa privada,ING-06-001,DATO FICTICIO
+6,2026-11-20,Campaña,Agua,Agua en funda,500 ml,224,Fundas,Empresa privada,ING-06-002,DATO FICTICIO
+6,2026-11-20,Campaña,Alimentos no perecibles,Arveja seca,500 g,255,Fundas,Empresa privada,ING-06-002,DATO FICTICIO
+6,2026-11-20,Campaña,Alimentos no perecibles,Sal,1 kg,101,Fundas,Empresa privada,ING-06-002,DATO FICTICIO
+6,2026-11-20,Campaña,Agua,Agua embotellada,1 litro,367,Unidades,Empresa privada,ING-06-002,DATO FICTICIO
+6,2026-11-20,Campaña,Artículos de aseo,Papel higiénico,Paquete de 4,24,Paquetes,Empresa privada,ING-06-002,DATO FICTICIO
+6,2026-12-08,ENOS,Pañales,Pañales para adulto,M,75,Paquetes,Cooperación,ING-06-003,DATO FICTICIO
+6,2026-12-08,ENOS,Alimentos no perecibles,Lenteja,500 g,41,Fundas,Cooperación,ING-06-003,DATO FICTICIO
+6,2026-11-24,ENOS,Artículos de aseo,Toallas sanitarias,Normal,111,Paquetes,Empresa privada,ING-06-004,DATO FICTICIO
+6,2026-11-24,ENOS,Enseres del hogar,Colchón,1½ plazas,16,Unidades,Empresa privada,ING-06-004,DATO FICTICIO
+6,2026-11-20,ENOS,Alimentos no perecibles,Aceite,1 litro,187,Botellas,Ciudadanía,ING-06-005,DATO FICTICIO
+6,2026-11-20,ENOS,Alimentos no perecibles,Aceite,1 litro,198,Botellas,Ciudadanía,ING-06-005,DATO FICTICIO
+6,2026-11-20,ENOS,Enseres del hogar,Cobija,1 plaza,40,Unidades,Ciudadanía,ING-06-005,DATO FICTICIO
+6,2026-11-20,ENOS,Alimentos no perecibles,Granola,400 g,196,Fundas,Ciudadanía,ING-06-005,DATO FICTICIO
+7,2026-11-25,ENOS,Alimentos no perecibles,Fréjol,500 g,110,Fundas,Organización social,ING-07-001,DATO FICTICIO
+7,2026-11-25,ENOS,Pañales,Pañales para adulto,XG,120,Paquetes,Organización social,ING-07-001,DATO FICTICIO
+7,2026-11-25,ENOS,Artículos de aseo,Desodorante,Neutro,124,Unidades,Organización social,ING-07-001,DATO FICTICIO
+7,2026-11-25,ENOS,Alimentos no perecibles,Avena,400 g,188,Fundas,Organización social,ING-07-001,DATO FICTICIO
+7,2026-11-27,ENOS,Alimentos no perecibles,Harina,1 kg,224,Fundas,Empresa privada,ING-07-002,DATO FICTICIO
+7,2026-11-27,ENOS,Enseres del hogar,Trapeador,Estándar,54,Unidades,Empresa privada,ING-07-002,DATO FICTICIO
+7,2026-12-07,Campaña,Alimentos no perecibles,Avena,1 kg,86,Fundas,Empresa privada,ING-07-003,DATO FICTICIO
+7,2026-12-07,Campaña,Alimentos no perecibles,Fréjol,500 g,26,Fundas,Empresa privada,ING-07-003,DATO FICTICIO
+7,2026-12-07,Campaña,Pañales,Pañales para bebé,M,94,Paquetes,Empresa privada,ING-07-003,DATO FICTICIO
+7,2026-12-07,Campaña,Artículos de aseo,Desinfectante,1 litro,181,Botellas,Empresa privada,ING-07-003,DATO FICTICIO
+7,2026-12-07,Campaña,Agua,Agua embotellada,1 litro,208,Unidades,Empresa privada,ING-07-003,DATO FICTICIO
+8,2026-12-09,Campaña,Agua,Agua embotellada,500 ml,95,Unidades,Empresa privada,ING-08-001,DATO FICTICIO
+8,2026-12-09,Campaña,Alimentos no perecibles,Leche,En polvo 400 g,261,Unidades,Empresa privada,ING-08-001,DATO FICTICIO
+8,2026-12-09,Campaña,Alimentos no perecibles,Fréjol,500 g,148,Fundas,Empresa privada,ING-08-001,DATO FICTICIO
+8,2026-12-09,Campaña,Enseres del hogar,Manta térmica,2 x 2 m,6,Unidades,Empresa privada,ING-08-001,DATO FICTICIO
+8,2026-11-28,ENOS,Alimentos no perecibles,Atún,Lata 140 g,230,Latas,Empresa privada,ING-08-002,DATO FICTICIO
+8,2026-11-28,ENOS,Artículos de aseo,Alcohol en gel 70 %,250 ml,189,Unidades,Empresa privada,ING-08-002,DATO FICTICIO
+8,2026-11-28,ENOS,Alimentos no perecibles,Sardina,Lata 425 g,280,Latas,Empresa privada,ING-08-002,DATO FICTICIO
+8,2026-11-28,ENOS,Alimentos no perecibles,Azúcar,2 kg,151,Fundas,Empresa privada,ING-08-002,DATO FICTICIO
+8,2026-12-09,ENOS,Alimentos no perecibles,Avena,400 g,270,Fundas,Ciudadanía,ING-08-003,DATO FICTICIO
+8,2026-12-09,ENOS,Alimentos no perecibles,Sal,1 kg,97,Fundas,Ciudadanía,ING-08-003,DATO FICTICIO
+8,2026-12-09,ENOS,Artículos de aseo,Cepillo dental,Adulto,224,Unidades,Ciudadanía,ING-08-003,DATO FICTICIO
+8,2026-12-09,ENOS,Agua,Agua embotellada,3 litros,183,Unidades,Ciudadanía,ING-08-003,DATO FICTICIO
+8,2026-12-09,ENOS,Agua,Agua embotellada,3 litros,111,Unidades,Ciudadanía,ING-08-003,DATO FICTICIO
+9,2026-11-24,ENOS,Artículos de aseo,Toallas sanitarias,Nocturna,184,Paquetes,Empresa privada,ING-09-001,DATO FICTICIO
+9,2026-11-24,ENOS,Artículos de aseo,Jabón de tocador,Barra 90 g,96,Unidades,Empresa privada,ING-09-001,DATO FICTICIO
+9,2026-11-24,ENOS,Artículos de aseo,Desodorante,Neutro,57,Unidades,Empresa privada,ING-09-001,DATO FICTICIO
+9,2026-11-30,ENOS,Artículos de aseo,Crema dental,Adulto 75 ml,233,Unidades,Empresa privada,ING-09-002,DATO FICTICIO
+9,2026-11-30,ENOS,Agua,Agua embotellada,6 litros (galón),314,Unidades,Empresa privada,ING-09-002,DATO FICTICIO
+9,2026-11-30,ENOS,Artículos de aseo,Detergente en polvo,1 kg,239,Fundas,Empresa privada,ING-09-002,DATO FICTICIO
+9,2026-11-29,Campaña,Agua,Agua embotellada,1 litro,98,Unidades,Organización social,ING-09-003,DATO FICTICIO
+9,2026-11-29,Campaña,Pañales,Pañales para adulto,XG,92,Paquetes,Organización social,ING-09-003,DATO FICTICIO
+9,2026-11-29,Campaña,Artículos de aseo,Shampoo,Infantil 200 ml,209,Unidades,Organización social,ING-09-003,DATO FICTICIO
+9,2026-11-29,Campaña,Agua,Agua en funda,500 ml,110,Fundas,Organización social,ING-09-003,DATO FICTICIO
+9,2026-11-29,Campaña,Agua,Agua embotellada,6 litros (galón),223,Unidades,Organización social,ING-09-003,DATO FICTICIO
+9,2026-11-28,Campaña,Alimentos no perecibles,Avena,400 g,171,Fundas,Ciudadanía,ING-09-004,DATO FICTICIO
+9,2026-11-28,Campaña,Alimentos no perecibles,Aceite,1 litro,217,Botellas,Ciudadanía,ING-09-004,DATO FICTICIO
+9,2026-11-28,Campaña,Artículos de aseo,Jabón para lavar ropa,Barra,25,Unidades,Ciudadanía,ING-09-004,DATO FICTICIO
+9,2026-11-28,Campaña,Artículos de aseo,Cepillo dental,Adulto,26,Unidades,Ciudadanía,ING-09-004,DATO FICTICIO
+9,2026-11-28,Campaña,Pañales,Pañales para bebé,Recién nacido,105,Paquetes,Ciudadanía,ING-09-004,DATO FICTICIO
+10,2026-11-30,Campaña,Pañales,Pañales para adulto,M,61,Paquetes,Empresa privada,ING-10-001,DATO FICTICIO
+10,2026-11-30,Campaña,Alimentos no perecibles,Azúcar,1 kg,244,Fundas,Empresa privada,ING-10-001,DATO FICTICIO
+10,2026-11-30,Campaña,Artículos de aseo,Desinfectante,1 litro,141,Botellas,Empresa privada,ING-10-001,DATO FICTICIO
+10,2026-11-30,Campaña,Alimentos no perecibles,Atún,Lata 170 g,291,Latas,Empresa privada,ING-10-001,DATO FICTICIO
+10,2026-11-29,ENOS,Alimentos no perecibles,Compota para bebé,113 g,105,Frascos,Cooperación,ING-10-002,DATO FICTICIO
+10,2026-11-29,ENOS,Alimentos no perecibles,Granola,400 g,227,Fundas,Cooperación,ING-10-002,DATO FICTICIO
+10,2026-11-29,ENOS,Artículos de aseo,Toallas sanitarias,Normal,122,Paquetes,Cooperación,ING-10-002,DATO FICTICIO
+10,2026-11-29,ENOS,Agua,Agua en funda,500 ml,231,Fundas,Cooperación,ING-10-002,DATO FICTICIO
+11,2026-12-07,Campaña,Pañales,Pañales para bebé,P,119,Paquetes,Ciudadanía,ING-11-001,DATO FICTICIO
+11,2026-12-07,Campaña,Pañales,Crema antipañalitis,Tubo 60 g,16,Unidades,Ciudadanía,ING-11-001,DATO FICTICIO
+11,2026-12-07,Campaña,Artículos de aseo,Shampoo,2 en 1 400 ml,178,Unidades,Ciudadanía,ING-11-001,DATO FICTICIO
+11,2026-12-07,Campaña,Artículos de aseo,Jabón para lavar ropa,Barra,182,Unidades,Ciudadanía,ING-11-001,DATO FICTICIO
+11,2026-12-02,ENOS,Agua,Agua en funda,500 ml,385,Fundas,Ciudadanía,ING-11-002,DATO FICTICIO
+11,2026-12-02,ENOS,Alimentos no perecibles,Harina,1 kg,162,Fundas,Ciudadanía,ING-11-002,DATO FICTICIO
+11,2026-12-02,ENOS,Alimentos no perecibles,Compota para bebé,113 g,144,Frascos,Ciudadanía,ING-11-002,DATO FICTICIO
+11,2026-11-24,Campaña,Alimentos no perecibles,Harina,1 kg,65,Fundas,Institución pública,ING-11-003,DATO FICTICIO
+11,2026-11-24,Campaña,Agua,Agua en funda,500 ml,302,Fundas,Institución pública,ING-11-003,DATO FICTICIO
+11,2026-11-24,Campaña,Agua,Agua embotellada,1 litro,233,Unidades,Institución pública,ING-11-003,DATO FICTICIO
+11,2026-12-09,Campaña,Alimentos no perecibles,Fréjol,1 kg,109,Fundas,Cooperación,ING-11-004,DATO FICTICIO
+11,2026-12-09,Campaña,Alimentos no perecibles,Enlatados de vegetales,Lata 300 g,77,Latas,Cooperación,ING-11-004,DATO FICTICIO
+11,2026-12-09,Campaña,Pañales,Toallitas húmedas,Paquete de 100,12,Paquetes,Cooperación,ING-11-004,DATO FICTICIO
+11,2026-11-24,ENOS,Enseres del hogar,Juego de cubiertos,Juego de 6,22,Juegos,Ciudadanía,ING-11-005,DATO FICTICIO
+11,2026-11-24,ENOS,Agua,Agua en funda,500 ml,168,Fundas,Ciudadanía,ING-11-005,DATO FICTICIO
+11,2026-11-24,ENOS,Artículos de aseo,Toallas sanitarias,Nocturna,140,Paquetes,Ciudadanía,ING-11-005,DATO FICTICIO
+11,2026-11-24,ENOS,Alimentos no perecibles,Azúcar,1 kg,72,Fundas,Ciudadanía,ING-11-005,DATO FICTICIO
+11,2026-11-24,ENOS,Agua,Agua en funda,500 ml,124,Fundas,Ciudadanía,ING-11-005,DATO FICTICIO
+12,2026-12-09,Campaña,Artículos de aseo,Jabón de tocador,Barra 90 g,208,Unidades,Institución pública,ING-12-001,DATO FICTICIO
+12,2026-12-09,Campaña,Alimentos no perecibles,Harina,1 kg,274,Fundas,Institución pública,ING-12-001,DATO FICTICIO
+12,2026-12-09,Campaña,Pañales,Pañales para bebé,XG,112,Paquetes,Institución pública,ING-12-001,DATO FICTICIO
+12,2026-12-09,Campaña,Alimentos no perecibles,Compota para bebé,113 g,166,Frascos,Institución pública,ING-12-001,DATO FICTICIO
+12,2026-12-09,Campaña,Alimentos no perecibles,Arveja seca,500 g,219,Fundas,Institución pública,ING-12-001,DATO FICTICIO
+12,2026-11-27,Campaña,Alimentos no perecibles,Enlatados de vegetales,Lata 300 g,221,Latas,Cooperación,ING-12-002,DATO FICTICIO
+12,2026-11-27,Campaña,Artículos de aseo,Cepillo dental,Adulto,131,Unidades,Cooperación,ING-12-002,DATO FICTICIO
+12,2026-11-27,Campaña,Pañales,Pañales para adulto,M,60,Paquetes,Cooperación,ING-12-002,DATO FICTICIO
+12,2026-11-27,Campaña,Agua,Agua embotellada,3 litros,204,Unidades,Cooperación,ING-12-002,DATO FICTICIO
+12,2026-11-27,Campaña,Agua,Agua embotellada,3 litros,73,Unidades,Cooperación,ING-12-002,DATO FICTICIO
+12,2026-12-04,Campaña,Enseres del hogar,Mosquitero,4 puntas,60,Unidades,Organización social,ING-12-003,DATO FICTICIO
+12,2026-12-04,Campaña,Artículos de aseo,Cepillo dental,Niño,133,Unidades,Organización social,ING-12-003,DATO FICTICIO
+13,2026-12-07,ENOS,Agua,Agua embotellada,6 litros (galón),266,Unidades,Empresa privada,ING-13-001,DATO FICTICIO
+13,2026-12-07,ENOS,Alimentos no perecibles,Galletas,Paquete familiar,112,Paquetes,Empresa privada,ING-13-001,DATO FICTICIO
+13,2026-11-28,Campaña,Alimentos no perecibles,Fideos,1 kg,177,Fundas,Cooperación,ING-13-002,DATO FICTICIO
+13,2026-11-28,Campaña,Alimentos no perecibles,Galletas,Paquete individual,72,Paquetes,Cooperación,ING-13-002,DATO FICTICIO
+13,2026-11-28,Campaña,Agua,Agua en funda,500 ml,203,Fundas,Cooperación,ING-13-002,DATO FICTICIO
+14,2026-11-27,Campaña,Alimentos no perecibles,Avena,1 kg,289,Fundas,Cooperación,ING-14-001,DATO FICTICIO
+14,2026-11-27,Campaña,Alimentos no perecibles,Granola,400 g,103,Fundas,Cooperación,ING-14-001,DATO FICTICIO
+14,2026-11-27,Campaña,Alimentos no perecibles,Lenteja,1 kg,155,Fundas,Cooperación,ING-14-001,DATO FICTICIO
+14,2026-11-30,Campaña,Alimentos no perecibles,Aceite,1 litro,210,Botellas,Ciudadanía,ING-14-002,DATO FICTICIO
+14,2026-11-30,Campaña,Alimentos no perecibles,Granola,400 g,186,Fundas,Ciudadanía,ING-14-002,DATO FICTICIO
+14,2026-11-30,Campaña,Alimentos no perecibles,Enlatados de vegetales,Lata 300 g,25,Latas,Ciudadanía,ING-14-002,DATO FICTICIO
+14,2026-11-30,Campaña,Alimentos no perecibles,Atún,Lata 170 g,79,Latas,Ciudadanía,ING-14-002,DATO FICTICIO
+14,2026-11-26,ENOS,Alimentos no perecibles,Arveja seca,500 g,296,Fundas,Ciudadanía,ING-14-003,DATO FICTICIO
+14,2026-11-26,ENOS,Agua,Agua en funda,500 ml,104,Fundas,Ciudadanía,ING-14-003,DATO FICTICIO
+14,2026-11-27,ENOS,Artículos de aseo,Desinfectante,1 litro,243,Botellas,Ciudadanía,ING-14-004,DATO FICTICIO
+14,2026-11-27,ENOS,Agua,Agua en funda,500 ml,249,Fundas,Ciudadanía,ING-14-004,DATO FICTICIO
+15,2026-11-24,ENOS,Enseres del hogar,Escoba,Estándar,31,Unidades,Cooperación,ING-15-001,DATO FICTICIO
+15,2026-11-24,ENOS,Artículos de aseo,Papel higiénico,Paquete de 4,223,Paquetes,Cooperación,ING-15-001,DATO FICTICIO
+15,2026-11-24,ENOS,Agua,Agua embotellada,3 litros,145,Unidades,Cooperación,ING-15-001,DATO FICTICIO
+15,2026-12-04,ENOS,Alimentos no perecibles,Sardina,Lata 155 g,161,Latas,Ciudadanía,ING-15-002,DATO FICTICIO
+15,2026-12-04,ENOS,Agua,Agua embotellada,500 ml,318,Unidades,Ciudadanía,ING-15-002,DATO FICTICIO
+15,2026-12-04,ENOS,Pañales,Crema antipañalitis,Tubo 60 g,81,Unidades,Ciudadanía,ING-15-002,DATO FICTICIO
+15,2026-12-04,ENOS,Alimentos no perecibles,Fideos,400 g,107,Fundas,Ciudadanía,ING-15-002,DATO FICTICIO
+15,2026-12-08,Campaña,Agua,Agua embotellada,3 litros,359,Unidades,Organización social,ING-15-003,DATO FICTICIO
+15,2026-12-08,Campaña,Artículos de aseo,Jabón para lavar ropa,Barra,32,Unidades,Organización social,ING-15-003,DATO FICTICIO
+15,2026-12-08,Campaña,Pañales,Pañales para adulto,G,102,Paquetes,Organización social,ING-15-003,DATO FICTICIO
+15,2026-12-08,Campaña,Alimentos no perecibles,Granola,400 g,221,Fundas,Organización social,ING-15-003,DATO FICTICIO
+15,2026-12-05,ENOS,Agua,Agua embotellada,6 litros (galón),189,Unidades,Institución pública,ING-15-004,DATO FICTICIO
+15,2026-12-05,ENOS,Pañales,Pañales para bebé,P,50,Paquetes,Institución pública,ING-15-004,DATO FICTICIO
+15,2026-12-05,ENOS,Pañales,Crema antipañalitis,Tubo 60 g,97,Unidades,Institución pública,ING-15-004,DATO FICTICIO
+15,2026-12-05,ENOS,Agua,Agua en funda,500 ml,390,Fundas,Institución pública,ING-15-004,DATO FICTICIO
+16,2026-11-30,ENOS,Alimentos no perecibles,Sardina,Lata 425 g,30,Latas,Empresa privada,ING-16-001,DATO FICTICIO
+16,2026-11-30,ENOS,Alimentos no perecibles,Enlatados de vegetales,Lata 300 g,94,Latas,Empresa privada,ING-16-001,DATO FICTICIO
+16,2026-11-30,ENOS,Artículos de aseo,Shampoo,2 en 1 400 ml,50,Unidades,Empresa privada,ING-16-001,DATO FICTICIO
+16,2026-11-30,ENOS,Alimentos no perecibles,Arroz,1 kg,82,Fundas,Empresa privada,ING-16-001,DATO FICTICIO
+16,2026-12-06,ENOS,Alimentos no perecibles,Sal,1 kg,174,Fundas,Institución pública,ING-16-002,DATO FICTICIO
+16,2026-12-06,ENOS,Artículos de aseo,Toallas sanitarias,Normal,71,Paquetes,Institución pública,ING-16-002,DATO FICTICIO
+16,2026-12-06,ENOS,Enseres del hogar,Escoba,Estándar,41,Unidades,Institución pública,ING-16-002,DATO FICTICIO
+17,2026-11-26,Campaña,Agua,Agua embotellada,20 litros (bidón),198,Unidades,Institución pública,ING-17-001,DATO FICTICIO
+17,2026-11-26,Campaña,Agua,Agua embotellada,500 ml,362,Unidades,Institución pública,ING-17-001,DATO FICTICIO
+17,2026-11-26,Campaña,Artículos de aseo,Jabón para lavar ropa,Barra,150,Unidades,Institución pública,ING-17-001,DATO FICTICIO
+17,2026-12-03,ENOS,Agua,Agua en funda,500 ml,335,Fundas,Ciudadanía,ING-17-002,DATO FICTICIO
+17,2026-12-03,ENOS,Agua,Agua en funda,500 ml,354,Fundas,Ciudadanía,ING-17-002,DATO FICTICIO
+17,2026-12-03,ENOS,Artículos de aseo,Detergente en polvo,1 kg,91,Fundas,Ciudadanía,ING-17-002,DATO FICTICIO
+17,2026-12-03,ENOS,Alimentos no perecibles,Sardina,Lata 425 g,85,Latas,Ciudadanía,ING-17-002,DATO FICTICIO
+18,2026-11-20,ENOS,Enseres del hogar,Tacho de basura con tapa,Mediano,49,Unidades,Organización social,ING-18-001,DATO FICTICIO
+18,2026-11-20,ENOS,Alimentos no perecibles,Arroz,1 kg,55,Fundas,Organización social,ING-18-001,DATO FICTICIO
+18,2026-11-21,Campaña,Agua,Agua embotellada,500 ml,267,Unidades,Institución pública,ING-18-002,DATO FICTICIO
+18,2026-11-21,Campaña,Alimentos no perecibles,Atún,Lata 170 g,211,Latas,Institución pública,ING-18-002,DATO FICTICIO
+18,2026-11-21,Campaña,Artículos de aseo,Detergente en polvo,500 g,197,Fundas,Institución pública,ING-18-002,DATO FICTICIO
+18,2026-12-02,ENOS,Alimentos no perecibles,Leche,UHT 1 litro,281,Unidades,Ciudadanía,ING-18-003,DATO FICTICIO
+18,2026-12-02,ENOS,Alimentos no perecibles,Atún,Lata 140 g,176,Latas,Ciudadanía,ING-18-003,DATO FICTICIO
+18,2026-12-02,ENOS,Agua,Agua embotellada,3 litros,43,Unidades,Ciudadanía,ING-18-003,DATO FICTICIO
+18,2026-12-02,ENOS,Agua,Agua en funda,500 ml,90,Fundas,Ciudadanía,ING-18-003,DATO FICTICIO
+18,2026-11-25,Campaña,Agua,Agua en funda,500 ml,265,Fundas,Empresa privada,ING-18-004,DATO FICTICIO
+18,2026-11-25,Campaña,Pañales,Crema antipañalitis,Tubo 60 g,12,Unidades,Empresa privada,ING-18-004,DATO FICTICIO
+18,2026-12-09,Campaña,Agua,Agua embotellada,6 litros (galón),140,Unidades,Empresa privada,ING-18-005,DATO FICTICIO
+18,2026-12-09,Campaña,Artículos de aseo,Toallas sanitarias,Nocturna,51,Paquetes,Empresa privada,ING-18-005,DATO FICTICIO
+18,2026-12-09,Campaña,Agua,Agua en funda,500 ml,290,Fundas,Empresa privada,ING-18-005,DATO FICTICIO
+19,2026-11-30,ENOS,Agua,Agua embotellada,6 litros (galón),242,Unidades,Institución pública,ING-19-001,DATO FICTICIO
+19,2026-11-30,ENOS,Alimentos no perecibles,Granola,400 g,120,Fundas,Institución pública,ING-19-001,DATO FICTICIO
+19,2026-11-30,ENOS,Pañales,Pañales para adulto,G,58,Paquetes,Institución pública,ING-19-001,DATO FICTICIO
+19,2026-11-30,ENOS,Artículos de aseo,Jabón para lavar ropa,Barra,227,Unidades,Institución pública,ING-19-001,DATO FICTICIO
+19,2026-12-06,Campaña,Agua,Agua embotellada,1 litro,307,Unidades,Empresa privada,ING-19-002,DATO FICTICIO
+19,2026-12-06,Campaña,Agua,Agua embotellada,20 litros (bidón),389,Unidades,Empresa privada,ING-19-002,DATO FICTICIO
+19,2026-12-06,Campaña,Artículos de aseo,Desodorante,Neutro,31,Unidades,Empresa privada,ING-19-002,DATO FICTICIO
+19,2026-12-06,Campaña,Agua,Agua en funda,500 ml,45,Fundas,Empresa privada,ING-19-002,DATO FICTICIO
+19,2026-11-23,ENOS,Alimentos no perecibles,Galletas,Paquete familiar,119,Paquetes,Empresa privada,ING-19-003,DATO FICTICIO
+19,2026-11-23,ENOS,Agua,Agua embotellada,20 litros (bidón),88,Unidades,Empresa privada,ING-19-003,DATO FICTICIO
+19,2026-11-23,ENOS,Enseres del hogar,Ollas,Juego familiar,30,Juegos,Empresa privada,ING-19-003,DATO FICTICIO
+19,2026-12-02,Campaña,Enseres del hogar,Juego de cubiertos,Juego de 6,60,Juegos,Cooperación,ING-19-004,DATO FICTICIO
+19,2026-12-02,Campaña,Alimentos no perecibles,Atún,Lata 140 g,53,Latas,Cooperación,ING-19-004,DATO FICTICIO
+19,2026-12-02,Campaña,Alimentos no perecibles,Arveja seca,500 g,81,Fundas,Cooperación,ING-19-004,DATO FICTICIO
+19,2026-12-02,Campaña,Agua,Agua embotellada,1 litro,263,Unidades,Cooperación,ING-19-004,DATO FICTICIO
+19,2026-12-02,Campaña,Alimentos no perecibles,Enlatados de vegetales,Lata 300 g,56,Latas,Cooperación,ING-19-004,DATO FICTICIO
+19,2026-11-27,Campaña,Alimentos no perecibles,Atún,Lata 140 g,228,Latas,Institución pública,ING-19-005,DATO FICTICIO
+19,2026-11-27,Campaña,Alimentos no perecibles,Fréjol,500 g,149,Fundas,Institución pública,ING-19-005,DATO FICTICIO
+20,2026-12-01,ENOS,Alimentos no perecibles,Arveja seca,500 g,80,Fundas,Empresa privada,ING-20-001,DATO FICTICIO
+20,2026-12-01,ENOS,Agua,Agua embotellada,500 ml,187,Unidades,Empresa privada,ING-20-001,DATO FICTICIO
+20,2026-12-02,Campaña,Alimentos no perecibles,Fideos,400 g,114,Fundas,Ciudadanía,ING-20-002,DATO FICTICIO
+20,2026-12-02,Campaña,Agua,Agua en funda,500 ml,144,Fundas,Ciudadanía,ING-20-002,DATO FICTICIO
+20,2026-12-02,Campaña,Agua,Agua en funda,500 ml,288,Fundas,Ciudadanía,ING-20-002,DATO FICTICIO
+20,2026-11-29,ENOS,Alimentos no perecibles,Avena,400 g,56,Fundas,Cooperación,ING-20-003,DATO FICTICIO
+20,2026-11-29,ENOS,Agua,Agua en funda,500 ml,198,Fundas,Cooperación,ING-20-003,DATO FICTICIO
+20,2026-11-29,ENOS,Agua,Agua en funda,500 ml,246,Fundas,Cooperación,ING-20-003,DATO FICTICIO
+20,2026-11-29,ENOS,Alimentos no perecibles,Harina,1 kg,46,Fundas,Cooperación,ING-20-003,DATO FICTICIO
+21,2026-12-08,ENOS,Alimentos no perecibles,Azúcar,2 kg,219,Fundas,Ciudadanía,ING-21-001,DATO FICTICIO
+21,2026-12-08,ENOS,Artículos de aseo,Shampoo,Infantil 200 ml,85,Unidades,Ciudadanía,ING-21-001,DATO FICTICIO
+21,2026-12-08,ENOS,Alimentos no perecibles,Granola,400 g,111,Fundas,Ciudadanía,ING-21-001,DATO FICTICIO
+21,2026-12-08,ENOS,Alimentos no perecibles,Harina,1 kg,22,Fundas,Ciudadanía,ING-21-001,DATO FICTICIO
+21,2026-11-22,ENOS,Alimentos no perecibles,Atún,Lata 170 g,147,Latas,Institución pública,ING-21-002,DATO FICTICIO
+21,2026-11-22,ENOS,Alimentos no perecibles,Galletas,Paquete individual,190,Paquetes,Institución pública,ING-21-002,DATO FICTICIO
+22,2026-11-22,ENOS,Artículos de aseo,Detergente en polvo,500 g,124,Fundas,Ciudadanía,ING-22-001,DATO FICTICIO
+22,2026-11-22,ENOS,Alimentos no perecibles,Enlatados de vegetales,Lata 300 g,28,Latas,Ciudadanía,ING-22-001,DATO FICTICIO
+22,2026-12-03,Campaña,Alimentos no perecibles,Harina,1 kg,98,Fundas,Empresa privada,ING-22-002,DATO FICTICIO
+22,2026-12-03,Campaña,Pañales,Pañales para adulto,G,18,Paquetes,Empresa privada,ING-22-002,DATO FICTICIO
+22,2026-12-03,Campaña,Alimentos no perecibles,Avena,1 kg,237,Fundas,Empresa privada,ING-22-002,DATO FICTICIO
+22,2026-12-03,Campaña,Agua,Agua en funda,500 ml,265,Fundas,Empresa privada,ING-22-002,DATO FICTICIO
+22,2026-11-29,ENOS,Alimentos no perecibles,Atún,Lata 140 g,127,Latas,Organización social,ING-22-003,DATO FICTICIO
+22,2026-11-29,ENOS,Enseres del hogar,Juego de cubiertos,Juego de 4,42,Juegos,Organización social,ING-22-003,DATO FICTICIO
+22,2026-11-29,ENOS,Artículos de aseo,Cepillo dental,Adulto,139,Unidades,Organización social,ING-22-003,DATO FICTICIO
+22,2026-11-29,ENOS,Agua,Agua en funda,500 ml,290,Fundas,Organización social,ING-22-003,DATO FICTICIO
+22,2026-11-29,ENOS,Pañales,Pañales para adulto,M,88,Paquetes,Organización social,ING-22-003,DATO FICTICIO
+22,2026-12-05,Campaña,Alimentos no perecibles,Lenteja,500 g,187,Fundas,Cooperación,ING-22-004,DATO FICTICIO
+22,2026-12-05,Campaña,Alimentos no perecibles,Arroz,1 kg,56,Fundas,Cooperación,ING-22-004,DATO FICTICIO
+22,2026-12-05,Campaña,Alimentos no perecibles,Atún,Lata 170 g,240,Latas,Cooperación,ING-22-004,DATO FICTICIO
+22,2026-12-07,ENOS,Agua,Agua en funda,500 ml,99,Fundas,Institución pública,ING-22-005,DATO FICTICIO
+22,2026-12-07,ENOS,Enseres del hogar,Ollas,Juego familiar,32,Juegos,Institución pública,ING-22-005,DATO FICTICIO
+23,2026-12-09,ENOS,Agua,Agua en funda,500 ml,186,Fundas,Cooperación,ING-23-001,DATO FICTICIO
+23,2026-12-09,ENOS,Pañales,Toallitas húmedas,Paquete de 50,105,Paquetes,Cooperación,ING-23-001,DATO FICTICIO
+23,2026-12-09,ENOS,Agua,Agua embotellada,500 ml,75,Unidades,Cooperación,ING-23-001,DATO FICTICIO
+23,2026-12-09,ENOS,Agua,Agua en funda,500 ml,188,Fundas,Cooperación,ING-23-001,DATO FICTICIO
+23,2026-12-09,ENOS,Artículos de aseo,Desinfectante,1 litro,226,Botellas,Cooperación,ING-23-001,DATO FICTICIO
+23,2026-11-22,Campaña,Alimentos no perecibles,Leche,En polvo 400 g,58,Unidades,Cooperación,ING-23-002,DATO FICTICIO
+23,2026-11-22,Campaña,Enseres del hogar,Trapeador,Estándar,41,Unidades,Cooperación,ING-23-002,DATO FICTICIO
+24,2026-11-28,ENOS,Pañales,Pañales para bebé,G,103,Paquetes,Institución pública,ING-24-001,DATO FICTICIO
+24,2026-11-28,ENOS,Alimentos no perecibles,Fréjol,1 kg,112,Fundas,Institución pública,ING-24-001,DATO FICTICIO
+24,2026-11-28,ENOS,Alimentos no perecibles,Sal,1 kg,153,Fundas,Institución pública,ING-24-001,DATO FICTICIO
+24,2026-11-28,ENOS,Alimentos no perecibles,Harina,1 kg,61,Fundas,Institución pública,ING-24-001,DATO FICTICIO
+24,2026-11-25,ENOS,Enseres del hogar,Mosquitero,4 puntas,9,Unidades,Organización social,ING-24-002,DATO FICTICIO
+24,2026-11-25,ENOS,Artículos de aseo,Papel higiénico,Paquete de 4,89,Paquetes,Organización social,ING-24-002,DATO FICTICIO
+24,2026-12-05,ENOS,Alimentos no perecibles,Sardina,Lata 155 g,295,Latas,Organización social,ING-24-003,DATO FICTICIO
+24,2026-12-05,ENOS,Agua,Agua embotellada,3 litros,158,Unidades,Organización social,ING-24-003,DATO FICTICIO
+24,2026-12-05,ENOS,Pañales,Pañales para adulto,G,23,Paquetes,Organización social,ING-24-003,DATO FICTICIO
+24,2026-12-05,ENOS,Alimentos no perecibles,Harina,1 kg,76,Fundas,Organización social,ING-24-003,DATO FICTICIO
+24,2026-12-05,ENOS,Enseres del hogar,Ollas,Juego familiar,29,Juegos,Organización social,ING-24-003,DATO FICTICIO
+25,2026-11-29,ENOS,Pañales,Toallitas húmedas,Paquete de 100,80,Paquetes,Empresa privada,ING-25-001,DATO FICTICIO
+25,2026-11-29,ENOS,Pañales,Toallitas húmedas,Paquete de 100,90,Paquetes,Empresa privada,ING-25-001,DATO FICTICIO
+25,2026-11-29,ENOS,Agua,Agua en funda,500 ml,313,Fundas,Empresa privada,ING-25-001,DATO FICTICIO
+25,2026-12-02,Campaña,Alimentos no perecibles,Enlatados de vegetales,Lata 300 g,254,Latas,Cooperación,ING-25-002,DATO FICTICIO
+25,2026-12-02,Campaña,Enseres del hogar,Ollas,Juego familiar,53,Juegos,Cooperación,ING-25-002,DATO FICTICIO
+25,2026-12-02,Campaña,Enseres del hogar,Mosquitero,4 puntas,59,Unidades,Cooperación,ING-25-002,DATO FICTICIO
+25,2026-12-02,Campaña,Alimentos no perecibles,Fréjol,500 g,116,Fundas,Cooperación,ING-25-002,DATO FICTICIO
+25,2026-12-02,Campaña,Artículos de aseo,Detergente en polvo,1 kg,37,Fundas,Cooperación,ING-25-002,DATO FICTICIO
+25,2026-11-28,ENOS,Agua,Agua embotellada,500 ml,355,Unidades,Empresa privada,ING-25-003,DATO FICTICIO
+25,2026-11-28,ENOS,Enseres del hogar,Tacho de basura con tapa,Mediano,7,Unidades,Empresa privada,ING-25-003,DATO FICTICIO
+25,2026-11-28,ENOS,Alimentos no perecibles,Granola,400 g,279,Fundas,Empresa privada,ING-25-003,DATO FICTICIO
+25,2026-12-01,ENOS,Agua,Agua en funda,500 ml,338,Fundas,Cooperación,ING-25-004,DATO FICTICIO
+25,2026-12-01,ENOS,Pañales,Pañales para adulto,XG,104,Paquetes,Cooperación,ING-25-004,DATO FICTICIO
+25,2026-11-26,ENOS,Pañales,Toallitas húmedas,Paquete de 50,50,Paquetes,Organización social,ING-25-005,DATO FICTICIO
+25,2026-11-26,ENOS,Pañales,Toallitas húmedas,Paquete de 100,37,Paquetes,Organización social,ING-25-005,DATO FICTICIO
+26,2026-11-30,Campaña,Enseres del hogar,Juego de ropa de cama,1 plaza,35,Juegos,Empresa privada,ING-26-001,DATO FICTICIO
+26,2026-11-30,Campaña,Alimentos no perecibles,Azúcar,2 kg,158,Fundas,Empresa privada,ING-26-001,DATO FICTICIO
+26,2026-11-30,Campaña,Alimentos no perecibles,Aceite,500 ml,135,Botellas,Empresa privada,ING-26-001,DATO FICTICIO
+26,2026-11-30,Campaña,Alimentos no perecibles,Avena,400 g,148,Fundas,Empresa privada,ING-26-001,DATO FICTICIO
+26,2026-11-30,Campaña,Artículos de aseo,Cepillo dental,Adulto,153,Unidades,Empresa privada,ING-26-001,DATO FICTICIO
+26,2026-11-26,ENOS,Pañales,Pañales para adulto,M,75,Paquetes,Cooperación,ING-26-002,DATO FICTICIO
+26,2026-11-26,ENOS,Alimentos no perecibles,Fréjol,1 kg,262,Fundas,Cooperación,ING-26-002,DATO FICTICIO
+27,2026-11-22,ENOS,Alimentos no perecibles,Fideos,1 kg,32,Fundas,Cooperación,ING-27-001,DATO FICTICIO
+27,2026-11-22,ENOS,Artículos de aseo,Toallas sanitarias,Normal,114,Paquetes,Cooperación,ING-27-001,DATO FICTICIO
+27,2026-11-22,ENOS,Alimentos no perecibles,Harina,1 kg,193,Fundas,Cooperación,ING-27-001,DATO FICTICIO
+27,2026-11-22,ENOS,Pañales,Crema antipañalitis,Tubo 60 g,113,Unidades,Cooperación,ING-27-001,DATO FICTICIO
+27,2026-11-22,ENOS,Alimentos no perecibles,Arveja seca,500 g,176,Fundas,Cooperación,ING-27-001,DATO FICTICIO
+27,2026-11-21,ENOS,Agua,Agua embotellada,1 litro,399,Unidades,Ciudadanía,ING-27-002,DATO FICTICIO
+27,2026-11-21,ENOS,Artículos de aseo,Jabón de tocador,Barra 90 g,213,Unidades,Ciudadanía,ING-27-002,DATO FICTICIO
+27,2026-11-21,ENOS,Alimentos no perecibles,Compota para bebé,113 g,287,Frascos,Ciudadanía,ING-27-002,DATO FICTICIO
+27,2026-11-21,ENOS,Alimentos no perecibles,Fréjol,1 kg,21,Fundas,Ciudadanía,ING-27-002,DATO FICTICIO
+27,2026-11-21,ENOS,Alimentos no perecibles,Fréjol,1 kg,139,Fundas,Ciudadanía,ING-27-002,DATO FICTICIO
+27,2026-11-28,ENOS,Enseres del hogar,Ollas,Juego familiar,56,Juegos,Institución pública,ING-27-003,DATO FICTICIO
+27,2026-11-28,ENOS,Pañales,Pañales para adulto,XG,104,Paquetes,Institución pública,ING-27-003,DATO FICTICIO
+27,2026-12-09,Campaña,Agua,Agua en funda,500 ml,148,Fundas,Ciudadanía,ING-27-004,DATO FICTICIO
+27,2026-12-09,Campaña,Artículos de aseo,Detergente en polvo,500 g,113,Fundas,Ciudadanía,ING-27-004,DATO FICTICIO
+27,2026-12-09,Campaña,Artículos de aseo,Toallas sanitarias,Normal,150,Paquetes,Ciudadanía,ING-27-004,DATO FICTICIO
+27,2026-12-09,Campaña,Agua,Agua embotellada,20 litros (bidón),389,Unidades,Ciudadanía,ING-27-004,DATO FICTICIO
+27,2026-12-09,Campaña,Agua,Agua embotellada,3 litros,114,Unidades,Ciudadanía,ING-27-004,DATO FICTICIO
+28,2026-11-30,Campaña,Agua,Agua en funda,500 ml,120,Fundas,Empresa privada,ING-28-001,DATO FICTICIO
+28,2026-11-30,Campaña,Artículos de aseo,Cepillo dental,Niño,146,Unidades,Empresa privada,ING-28-001,DATO FICTICIO
+28,2026-11-30,Campaña,Agua,Agua en funda,500 ml,365,Fundas,Empresa privada,ING-28-001,DATO FICTICIO
+28,2026-11-30,Campaña,Alimentos no perecibles,Azúcar,1 kg,227,Fundas,Empresa privada,ING-28-001,DATO FICTICIO
+28,2026-11-30,Campaña,Enseres del hogar,Ollas,Juego familiar,14,Juegos,Empresa privada,ING-28-001,DATO FICTICIO
+28,2026-12-01,Campaña,Agua,Agua en funda,500 ml,316,Fundas,Empresa privada,ING-28-002,DATO FICTICIO
+28,2026-12-01,Campaña,Alimentos no perecibles,Enlatados de vegetales,Lata 300 g,39,Latas,Empresa privada,ING-28-002,DATO FICTICIO
+28,2026-12-01,Campaña,Pañales,Crema antipañalitis,Tubo 60 g,16,Unidades,Empresa privada,ING-28-002,DATO FICTICIO
+28,2026-12-01,Campaña,Agua,Agua en funda,500 ml,269,Fundas,Empresa privada,ING-28-002,DATO FICTICIO
+28,2026-12-01,Campaña,Pañales,Pañales para adulto,G,73,Paquetes,Empresa privada,ING-28-002,DATO FICTICIO
+28,2026-12-04,Campaña,Agua,Agua embotellada,6 litros (galón),137,Unidades,Organización social,ING-28-003,DATO FICTICIO
+28,2026-12-04,Campaña,Alimentos no perecibles,Azúcar,1 kg,243,Fundas,Organización social,ING-28-003,DATO FICTICIO
+28,2026-11-30,ENOS,Agua,Agua embotellada,1 litro,364,Unidades,Organización social,ING-28-004,DATO FICTICIO
+28,2026-11-30,ENOS,Pañales,Pañales para adulto,G,11,Paquetes,Organización social,ING-28-004,DATO FICTICIO
+28,2026-11-30,ENOS,Alimentos no perecibles,Compota para bebé,113 g,140,Frascos,Organización social,ING-28-004,DATO FICTICIO
+28,2026-11-30,ENOS,Artículos de aseo,Shampoo,Infantil 200 ml,21,Unidades,Organización social,ING-28-004,DATO FICTICIO
+28,2026-12-06,ENOS,Alimentos no perecibles,Sardina,Lata 155 g,252,Latas,Ciudadanía,ING-28-005,DATO FICTICIO
+28,2026-12-06,ENOS,Artículos de aseo,Alcohol en gel 70 %,250 ml,60,Unidades,Ciudadanía,ING-28-005,DATO FICTICIO
+28,2026-12-06,ENOS,Alimentos no perecibles,Aceite,1 litro,245,Botellas,Ciudadanía,ING-28-005,DATO FICTICIO
+28,2026-12-06,ENOS,Pañales,Pañales para adulto,G,103,Paquetes,Ciudadanía,ING-28-005,DATO FICTICIO
+28,2026-12-06,ENOS,Agua,Agua embotellada,1 litro,83,Unidades,Ciudadanía,ING-28-005,DATO FICTICIO
+29,2026-11-26,ENOS,Alimentos no perecibles,Enlatados de vegetales,Lata 300 g,120,Latas,Organización social,ING-29-001,DATO FICTICIO
+29,2026-11-26,ENOS,Alimentos no perecibles,Compota para bebé,113 g,162,Frascos,Organización social,ING-29-001,DATO FICTICIO
+29,2026-11-26,ENOS,Alimentos no perecibles,Sal,1 kg,261,Fundas,Organización social,ING-29-001,DATO FICTICIO
+29,2026-11-26,ENOS,Pañales,Toallitas húmedas,Paquete de 50,104,Paquetes,Organización social,ING-29-001,DATO FICTICIO
+29,2026-11-26,ENOS,Enseres del hogar,Trapeador,Estándar,59,Unidades,Organización social,ING-29-001,DATO FICTICIO
+29,2026-12-01,ENOS,Enseres del hogar,Juego de ropa de cama,1 plaza,24,Juegos,Institución pública,ING-29-002,DATO FICTICIO
+29,2026-12-01,ENOS,Pañales,Toallitas húmedas,Paquete de 50,31,Paquetes,Institución pública,ING-29-002,DATO FICTICIO
+29,2026-12-01,ENOS,Pañales,Crema antipañalitis,Tubo 60 g,50,Unidades,Institución pública,ING-29-002,DATO FICTICIO
+29,2026-12-05,ENOS,Pañales,Crema antipañalitis,Tubo 60 g,98,Unidades,Cooperación,ING-29-003,DATO FICTICIO
+29,2026-12-05,ENOS,Artículos de aseo,Shampoo,2 en 1 400 ml,165,Unidades,Cooperación,ING-29-003,DATO FICTICIO
+29,2026-12-05,ENOS,Artículos de aseo,Jabón para lavar ropa,Barra,247,Unidades,Cooperación,ING-29-003,DATO FICTICIO
+29,2026-12-05,ENOS,Alimentos no perecibles,Avena,400 g,185,Fundas,Cooperación,ING-29-003,DATO FICTICIO
+29,2026-12-05,ENOS,Agua,Agua embotellada,500 ml,207,Unidades,Cooperación,ING-29-003,DATO FICTICIO
+29,2026-12-08,ENOS,Alimentos no perecibles,Sardina,Lata 155 g,246,Latas,Organización social,ING-29-004,DATO FICTICIO
+29,2026-12-08,ENOS,Alimentos no perecibles,Harina,1 kg,298,Fundas,Organización social,ING-29-004,DATO FICTICIO
+29,2026-11-25,ENOS,Alimentos no perecibles,Lenteja,1 kg,264,Fundas,Ciudadanía,ING-29-005,DATO FICTICIO
+29,2026-11-25,ENOS,Agua,Agua en funda,500 ml,361,Fundas,Ciudadanía,ING-29-005,DATO FICTICIO
+29,2026-11-25,ENOS,Pañales,Toallitas húmedas,Paquete de 100,67,Paquetes,Ciudadanía,ING-29-005,DATO FICTICIO
+29,2026-11-25,ENOS,Artículos de aseo,Jabón de tocador,Barra 90 g,149,Unidades,Ciudadanía,ING-29-005,DATO FICTICIO
+30,2026-12-03,ENOS,Pañales,Pañales para adulto,XG,116,Paquetes,Institución pública,ING-30-001,DATO FICTICIO
+30,2026-12-03,ENOS,Alimentos no perecibles,Azúcar,2 kg,38,Fundas,Institución pública,ING-30-001,DATO FICTICIO
+30,2026-12-03,ENOS,Agua,Agua embotellada,20 litros (bidón),310,Unidades,Institución pública,ING-30-001,DATO FICTICIO
+30,2026-12-03,ENOS,Alimentos no perecibles,Harina,1 kg,28,Fundas,Institución pública,ING-30-001,DATO FICTICIO
+30,2026-12-03,ENOS,Artículos de aseo,Cepillo dental,Adulto,41,Unidades,Institución pública,ING-30-001,DATO FICTICIO
+30,2026-11-21,Campaña,Pañales,Pañales para adulto,M,100,Paquetes,Organización social,ING-30-002,DATO FICTICIO
+30,2026-11-21,Campaña,Agua,Agua embotellada,3 litros,85,Unidades,Organización social,ING-30-002,DATO FICTICIO
+30,2026-11-21,Campaña,Artículos de aseo,Desodorante,Neutro,199,Unidades,Organización social,ING-30-002,DATO FICTICIO
+30,2026-11-21,Campaña,Enseres del hogar,Cobija,2 plazas,22,Unidades,Organización social,ING-30-002,DATO FICTICIO
+30,2026-11-21,Campaña,Pañales,Pañales para adulto,M,15,Paquetes,Organización social,ING-30-002,DATO FICTICIO
+31,2026-11-24,ENOS,Pañales,Toallitas húmedas,Paquete de 50,23,Paquetes,Ciudadanía,ING-31-001,DATO FICTICIO
+31,2026-11-24,ENOS,Artículos de aseo,Cepillo dental,Niño,165,Unidades,Ciudadanía,ING-31-001,DATO FICTICIO
+31,2026-11-24,ENOS,Agua,Agua embotellada,3 litros,185,Unidades,Ciudadanía,ING-31-001,DATO FICTICIO
+31,2026-11-24,ENOS,Artículos de aseo,Crema dental,Niño 50 ml,101,Unidades,Ciudadanía,ING-31-001,DATO FICTICIO
+31,2026-11-24,ENOS,Agua,Agua embotellada,500 ml,93,Unidades,Ciudadanía,ING-31-001,DATO FICTICIO
+31,2026-12-07,ENOS,Artículos de aseo,Desinfectante,1 litro,237,Botellas,Institución pública,ING-31-002,DATO FICTICIO
+31,2026-12-07,ENOS,Alimentos no perecibles,Aceite,500 ml,72,Botellas,Institución pública,ING-31-002,DATO FICTICIO
+31,2026-12-07,ENOS,Enseres del hogar,Juego de cubiertos,Juego de 6,37,Juegos,Institución pública,ING-31-002,DATO FICTICIO
+31,2026-12-07,ENOS,Pañales,Toallitas húmedas,Paquete de 50,43,Paquetes,Institución pública,ING-31-002,DATO FICTICIO
+31,2026-12-07,ENOS,Alimentos no perecibles,Aceite,500 ml,236,Botellas,Institución pública,ING-31-002,DATO FICTICIO
+31,2026-12-07,ENOS,Alimentos no perecibles,Sardina,Lata 425 g,189,Latas,Institución pública,ING-31-003,DATO FICTICIO
+31,2026-12-07,ENOS,Enseres del hogar,Mosquitero,4 puntas,52,Unidades,Institución pública,ING-31-003,DATO FICTICIO
+31,2026-12-07,ENOS,Artículos de aseo,Alcohol en gel 70 %,250 ml,46,Unidades,Institución pública,ING-31-003,DATO FICTICIO
+31,2026-12-07,ENOS,Alimentos no perecibles,Avena,400 g,85,Fundas,Institución pública,ING-31-003,DATO FICTICIO
+32,2026-11-20,ENOS,Pañales,Pañales para adulto,XG,53,Paquetes,Cooperación,ING-32-001,DATO FICTICIO
+32,2026-11-20,ENOS,Agua,Agua en funda,500 ml,113,Fundas,Cooperación,ING-32-001,DATO FICTICIO
+32,2026-11-24,ENOS,Agua,Agua en funda,500 ml,336,Fundas,Empresa privada,ING-32-002,DATO FICTICIO
+32,2026-11-24,ENOS,Alimentos no perecibles,Arroz,1 kg,191,Fundas,Empresa privada,ING-32-002,DATO FICTICIO
+32,2026-11-24,ENOS,Alimentos no perecibles,Aceite,500 ml,69,Botellas,Empresa privada,ING-32-002,DATO FICTICIO
+32,2026-11-24,ENOS,Alimentos no perecibles,Enlatados de vegetales,Lata 300 g,26,Latas,Empresa privada,ING-32-002,DATO FICTICIO
+32,2026-11-23,ENOS,Enseres del hogar,Balde plástico,20 litros,12,Unidades,Empresa privada,ING-32-003,DATO FICTICIO
+32,2026-11-23,ENOS,Pañales,Toallitas húmedas,Paquete de 50,82,Paquetes,Empresa privada,ING-32-003,DATO FICTICIO
+32,2026-11-23,ENOS,Agua,Agua embotellada,1 litro,86,Unidades,Empresa privada,ING-32-003,DATO FICTICIO
+32,2026-11-23,ENOS,Agua,Agua en funda,500 ml,177,Fundas,Empresa privada,ING-32-003,DATO FICTICIO
+32,2026-11-23,ENOS,Agua,Agua embotellada,6 litros (galón),307,Unidades,Empresa privada,ING-32-003,DATO FICTICIO
+32,2026-11-26,ENOS,Artículos de aseo,Toallas sanitarias,Nocturna,181,Paquetes,Ciudadanía,ING-32-004,DATO FICTICIO
+32,2026-11-26,ENOS,Artículos de aseo,Toallas sanitarias,Nocturna,190,Paquetes,Ciudadanía,ING-32-004,DATO FICTICIO
+32,2026-11-26,ENOS,Agua,Agua en funda,500 ml,256,Fundas,Ciudadanía,ING-32-004,DATO FICTICIO
+32,2026-11-26,ENOS,Agua,Agua en funda,500 ml,105,Fundas,Ciudadanía,ING-32-004,DATO FICTICIO
+32,2026-11-26,ENOS,Alimentos no perecibles,Fréjol,500 g,207,Fundas,Ciudadanía,ING-32-004,DATO FICTICIO
+33,2026-11-26,ENOS,Enseres del hogar,Ollas,Juego familiar,7,Juegos,Institución pública,ING-33-001,DATO FICTICIO
+33,2026-11-26,ENOS,Alimentos no perecibles,Arroz,1 kg,204,Fundas,Institución pública,ING-33-001,DATO FICTICIO
+33,2026-11-26,ENOS,Enseres del hogar,Juego de cubiertos,Juego de 4,22,Juegos,Institución pública,ING-33-001,DATO FICTICIO
+33,2026-11-26,ENOS,Pañales,Toallitas húmedas,Paquete de 50,22,Paquetes,Institución pública,ING-33-001,DATO FICTICIO
+33,2026-12-03,Campaña,Alimentos no perecibles,Leche,En polvo 400 g,167,Unidades,Cooperación,ING-33-002,DATO FICTICIO
+33,2026-12-03,Campaña,Alimentos no perecibles,Granola,400 g,85,Fundas,Cooperación,ING-33-002,DATO FICTICIO
+34,2026-12-02,ENOS,Artículos de aseo,Jabón de tocador,Barra 90 g,77,Unidades,Ciudadanía,ING-34-001,DATO FICTICIO
+34,2026-12-02,ENOS,Alimentos no perecibles,Galletas,Paquete familiar,220,Paquetes,Ciudadanía,ING-34-001,DATO FICTICIO
+34,2026-12-02,ENOS,Pañales,Crema antipañalitis,Tubo 60 g,64,Unidades,Ciudadanía,ING-34-001,DATO FICTICIO
+34,2026-12-02,ENOS,Artículos de aseo,Crema dental,Adulto 75 ml,93,Unidades,Ciudadanía,ING-34-001,DATO FICTICIO
+34,2026-11-30,ENOS,Artículos de aseo,Shampoo,Infantil 200 ml,170,Unidades,Organización social,ING-34-002,DATO FICTICIO
+34,2026-11-30,ENOS,Agua,Agua embotellada,1 litro,121,Unidades,Organización social,ING-34-002,DATO FICTICIO
+34,2026-11-22,ENOS,Alimentos no perecibles,Avena,1 kg,80,Fundas,Ciudadanía,ING-34-003,DATO FICTICIO
+34,2026-11-22,ENOS,Enseres del hogar,Tacho de basura con tapa,Mediano,26,Unidades,Ciudadanía,ING-34-003,DATO FICTICIO
+34,2026-11-22,ENOS,Agua,Agua embotellada,1 litro,132,Unidades,Ciudadanía,ING-34-003,DATO FICTICIO
+34,2026-11-22,ENOS,Agua,Agua embotellada,500 ml,93,Unidades,Ciudadanía,ING-34-003,DATO FICTICIO
+34,2026-11-22,ENOS,Alimentos no perecibles,Aceite,1 litro,55,Botellas,Ciudadanía,ING-34-003,DATO FICTICIO
+34,2026-12-01,ENOS,Pañales,Toallitas húmedas,Paquete de 50,116,Paquetes,Ciudadanía,ING-34-004,DATO FICTICIO
+34,2026-12-01,ENOS,Agua,Agua en funda,500 ml,332,Fundas,Ciudadanía,ING-34-004,DATO FICTICIO
+34,2026-12-01,ENOS,Pañales,Pañales para bebé,M,56,Paquetes,Ciudadanía,ING-34-004,DATO FICTICIO
+34,2026-12-01,ENOS,Artículos de aseo,Jabón para lavar ropa,Barra,171,Unidades,Ciudadanía,ING-34-004,DATO FICTICIO
+34,2026-12-01,ENOS,Agua,Agua en funda,500 ml,176,Fundas,Ciudadanía,ING-34-004,DATO FICTICIO
+34,2026-12-03,Campaña,Alimentos no perecibles,Fréjol,1 kg,25,Fundas,Empresa privada,ING-34-005,DATO FICTICIO
+34,2026-12-03,Campaña,Alimentos no perecibles,Sardina,Lata 425 g,124,Latas,Empresa privada,ING-34-005,DATO FICTICIO
+34,2026-12-03,Campaña,Alimentos no perecibles,Harina,1 kg,139,Fundas,Empresa privada,ING-34-005,DATO FICTICIO
+34,2026-12-03,Campaña,Alimentos no perecibles,Granola,400 g,298,Fundas,Empresa privada,ING-34-005,DATO FICTICIO
+35,2026-11-29,Campaña,Alimentos no perecibles,Compota para bebé,113 g,62,Frascos,Institución pública,ING-35-001,DATO FICTICIO
+35,2026-11-29,Campaña,Artículos de aseo,Papel higiénico,Paquete de 4,218,Paquetes,Institución pública,ING-35-001,DATO FICTICIO
+35,2026-11-29,Campaña,Agua,Agua embotellada,6 litros (galón),62,Unidades,Institución pública,ING-35-001,DATO FICTICIO
+35,2026-11-20,Campaña,Pañales,Toallitas húmedas,Paquete de 100,16,Paquetes,Cooperación,ING-35-002,DATO FICTICIO
+35,2026-11-20,Campaña,Agua,Agua embotellada,500 ml,288,Unidades,Cooperación,ING-35-002,DATO FICTICIO
+35,2026-11-20,Campaña,Alimentos no perecibles,Harina,1 kg,158,Fundas,Cooperación,ING-35-002,DATO FICTICIO
+35,2026-11-28,ENOS,Alimentos no perecibles,Arroz,2 kg,98,Fundas,Empresa privada,ING-35-003,DATO FICTICIO
+35,2026-11-28,ENOS,Alimentos no perecibles,Enlatados de vegetales,Lata 300 g,164,Latas,Empresa privada,ING-35-003,DATO FICTICIO
+35,2026-11-20,ENOS,Alimentos no perecibles,Arroz,5 kg,58,Fundas,Empresa privada,ING-35-004,DATO FICTICIO
+35,2026-11-20,ENOS,Alimentos no perecibles,Granola,400 g,152,Fundas,Empresa privada,ING-35-004,DATO FICTICIO
+35,2026-11-21,ENOS,Agua,Agua embotellada,6 litros (galón),367,Unidades,Organización social,ING-35-005,DATO FICTICIO
+35,2026-11-21,ENOS,Artículos de aseo,Desodorante,Neutro,175,Unidades,Organización social,ING-35-005,DATO FICTICIO
+35,2026-11-21,ENOS,Pañales,Toallitas húmedas,Paquete de 50,75,Paquetes,Organización social,ING-35-005,DATO FICTICIO
+35,2026-11-21,ENOS,Pañales,Toallitas húmedas,Paquete de 50,21,Paquetes,Organización social,ING-35-005,DATO FICTICIO
+35,2026-11-21,ENOS,Alimentos no perecibles,Harina,1 kg,191,Fundas,Organización social,ING-35-005,DATO FICTICIO
+36,2026-11-22,Campaña,Agua,Agua en funda,500 ml,142,Fundas,Institución pública,ING-36-001,DATO FICTICIO
+36,2026-11-22,Campaña,Alimentos no perecibles,Harina,1 kg,143,Fundas,Institución pública,ING-36-001,DATO FICTICIO
+36,2026-11-22,Campaña,Agua,Agua en funda,500 ml,70,Fundas,Institución pública,ING-36-001,DATO FICTICIO
+36,2026-11-22,Campaña,Agua,Agua en funda,500 ml,302,Fundas,Institución pública,ING-36-001,DATO FICTICIO
+36,2026-11-22,Campaña,Alimentos no perecibles,Azúcar,1 kg,159,Fundas,Institución pública,ING-36-001,DATO FICTICIO
+36,2026-11-21,ENOS,Agua,Agua embotellada,6 litros (galón),128,Unidades,Empresa privada,ING-36-002,DATO FICTICIO
+36,2026-11-21,ENOS,Enseres del hogar,Escoba,Estándar,14,Unidades,Empresa privada,ING-36-002,DATO FICTICIO
+36,2026-11-21,ENOS,Alimentos no perecibles,Harina,1 kg,291,Fundas,Empresa privada,ING-36-002,DATO FICTICIO
+36,2026-11-21,ENOS,Artículos de aseo,Cepillo dental,Niño,205,Unidades,Empresa privada,ING-36-002,DATO FICTICIO
+36,2026-11-21,ENOS,Enseres del hogar,Colchón,1 plaza,39,Unidades,Empresa privada,ING-36-002,DATO FICTICIO
+36,2026-12-09,Campaña,Alimentos no perecibles,Azúcar,1 kg,93,Fundas,Institución pública,ING-36-003,DATO FICTICIO
+36,2026-12-09,Campaña,Enseres del hogar,Colchón,2 plazas,53,Unidades,Institución pública,ING-36-003,DATO FICTICIO
+36,2026-11-23,Campaña,Alimentos no perecibles,Sal,1 kg,150,Fundas,Organización social,ING-36-004,DATO FICTICIO
+36,2026-11-23,Campaña,Agua,Agua embotellada,500 ml,185,Unidades,Organización social,ING-36-004,DATO FICTICIO
+36,2026-11-23,Campaña,Enseres del hogar,Juego de ropa de cama,2 plazas,9,Juegos,Organización social,ING-36-004,DATO FICTICIO
+36,2026-11-23,Campaña,Artículos de aseo,Crema dental,Adulto 75 ml,111,Unidades,Organización social,ING-36-004,DATO FICTICIO
+36,2026-11-23,Campaña,Alimentos no perecibles,Azúcar,1 kg,56,Fundas,Organización social,ING-36-004,DATO FICTICIO
+36,2026-12-05,ENOS,Alimentos no perecibles,Avena,1 kg,149,Fundas,Ciudadanía,ING-36-005,DATO FICTICIO
+36,2026-12-05,ENOS,Artículos de aseo,Papel higiénico,Paquete de 4,63,Paquetes,Ciudadanía,ING-36-005,DATO FICTICIO
+37,2026-12-05,Campaña,Alimentos no perecibles,Azúcar,2 kg,67,Fundas,Ciudadanía,ING-37-001,DATO FICTICIO
+37,2026-12-05,Campaña,Artículos de aseo,Desodorante,Neutro,227,Unidades,Ciudadanía,ING-37-001,DATO FICTICIO
+37,2026-11-20,Campaña,Artículos de aseo,Crema dental,Niño 50 ml,67,Unidades,Empresa privada,ING-37-002,DATO FICTICIO
+37,2026-11-20,Campaña,Artículos de aseo,Shampoo,Infantil 200 ml,76,Unidades,Empresa privada,ING-37-002,DATO FICTICIO
+37,2026-11-20,Campaña,Enseres del hogar,Cobija,2 plazas,49,Unidades,Empresa privada,ING-37-002,DATO FICTICIO
+37,2026-11-23,ENOS,Agua,Agua en funda,500 ml,214,Fundas,Cooperación,ING-37-003,DATO FICTICIO
+37,2026-11-23,ENOS,Artículos de aseo,Crema dental,Adulto 75 ml,200,Unidades,Cooperación,ING-37-003,DATO FICTICIO
+37,2026-11-23,ENOS,Artículos de aseo,Detergente en polvo,1 kg,141,Fundas,Cooperación,ING-37-003,DATO FICTICIO
+37,2026-11-23,ENOS,Alimentos no perecibles,Compota para bebé,113 g,211,Frascos,Cooperación,ING-37-003,DATO FICTICIO
+37,2026-11-25,ENOS,Agua,Agua embotellada,1 litro,274,Unidades,Cooperación,ING-37-004,DATO FICTICIO
+37,2026-11-25,ENOS,Artículos de aseo,Crema dental,Adulto 75 ml,168,Unidades,Cooperación,ING-37-004,DATO FICTICIO
+37,2026-11-25,ENOS,Alimentos no perecibles,Fréjol,1 kg,26,Fundas,Cooperación,ING-37-004,DATO FICTICIO
+38,2026-12-01,ENOS,Alimentos no perecibles,Arroz,2 kg,280,Fundas,Empresa privada,ING-38-001,DATO FICTICIO
+38,2026-12-01,ENOS,Alimentos no perecibles,Sal,1 kg,111,Fundas,Empresa privada,ING-38-001,DATO FICTICIO
+38,2026-12-01,ENOS,Enseres del hogar,Juego de cubiertos,Juego de 6,8,Juegos,Empresa privada,ING-38-001,DATO FICTICIO
+38,2026-12-07,ENOS,Pañales,Crema antipañalitis,Tubo 60 g,57,Unidades,Ciudadanía,ING-38-002,DATO FICTICIO
+38,2026-12-07,ENOS,Enseres del hogar,Ollas,Juego familiar,20,Juegos,Ciudadanía,ING-38-002,DATO FICTICIO
+38,2026-12-07,ENOS,Alimentos no perecibles,Aceite,1 litro,245,Botellas,Ciudadanía,ING-38-002,DATO FICTICIO
+38,2026-12-07,ENOS,Agua,Agua en funda,500 ml,55,Fundas,Ciudadanía,ING-38-002,DATO FICTICIO
+38,2026-11-28,ENOS,Artículos de aseo,Papel higiénico,Paquete de 4,157,Paquetes,Institución pública,ING-38-003,DATO FICTICIO
+38,2026-11-28,ENOS,Artículos de aseo,Jabón para lavar ropa,Barra,121,Unidades,Institución pública,ING-38-003,DATO FICTICIO
+38,2026-11-28,ENOS,Artículos de aseo,Shampoo,Infantil 200 ml,117,Unidades,Institución pública,ING-38-003,DATO FICTICIO
+38,2026-11-28,ENOS,Artículos de aseo,Crema dental,Adulto 75 ml,144,Unidades,Institución pública,ING-38-003,DATO FICTICIO
+38,2026-11-20,ENOS,Alimentos no perecibles,Leche,En polvo 400 g,99,Unidades,Empresa privada,ING-38-004,DATO FICTICIO
+38,2026-11-20,ENOS,Agua,Agua embotellada,20 litros (bidón),280,Unidades,Empresa privada,ING-38-004,DATO FICTICIO
+39,2026-12-02,Campaña,Artículos de aseo,Toallas sanitarias,Normal,206,Paquetes,Organización social,ING-39-001,DATO FICTICIO
+39,2026-12-02,Campaña,Artículos de aseo,Alcohol en gel 70 %,250 ml,227,Unidades,Organización social,ING-39-001,DATO FICTICIO
+39,2026-12-02,Campaña,Artículos de aseo,Jabón para lavar ropa,Barra,109,Unidades,Organización social,ING-39-001,DATO FICTICIO
+39,2026-12-02,Campaña,Artículos de aseo,Toallas sanitarias,Normal,216,Paquetes,Organización social,ING-39-001,DATO FICTICIO
+39,2026-12-02,Campaña,Alimentos no perecibles,Azúcar,1 kg,124,Fundas,Organización social,ING-39-001,DATO FICTICIO
+39,2026-11-27,ENOS,Alimentos no perecibles,Azúcar,1 kg,171,Fundas,Institución pública,ING-39-002,DATO FICTICIO
+39,2026-11-27,ENOS,Alimentos no perecibles,Leche,En polvo 400 g,46,Unidades,Institución pública,ING-39-002,DATO FICTICIO
+39,2026-11-27,ENOS,Pañales,Toallitas húmedas,Paquete de 50,72,Paquetes,Institución pública,ING-39-002,DATO FICTICIO
+39,2026-11-27,ENOS,Agua,Agua en funda,500 ml,127,Fundas,Institución pública,ING-39-002,DATO FICTICIO
+39,2026-11-22,Campaña,Alimentos no perecibles,Sal,1 kg,231,Fundas,Cooperación,ING-39-003,DATO FICTICIO
+39,2026-11-22,Campaña,Alimentos no perecibles,Compota para bebé,113 g,292,Frascos,Cooperación,ING-39-003,DATO FICTICIO
+39,2026-11-22,Campaña,Alimentos no perecibles,Enlatados de vegetales,Lata 300 g,263,Latas,Cooperación,ING-39-003,DATO FICTICIO
+39,2026-11-22,Campaña,Artículos de aseo,Cepillo dental,Niño,183,Unidades,Cooperación,ING-39-003,DATO FICTICIO
+39,2026-11-22,Campaña,Artículos de aseo,Shampoo,2 en 1 400 ml,120,Unidades,Cooperación,ING-39-003,DATO FICTICIO
+40,2026-12-07,Campaña,Agua,Agua en funda,500 ml,332,Fundas,Cooperación,ING-40-001,DATO FICTICIO
+40,2026-12-07,Campaña,Alimentos no perecibles,Leche,En polvo 400 g,180,Unidades,Cooperación,ING-40-001,DATO FICTICIO
+40,2026-12-07,Campaña,Agua,Agua en funda,500 ml,298,Fundas,Cooperación,ING-40-001,DATO FICTICIO
+40,2026-12-07,Campaña,Alimentos no perecibles,Lenteja,1 kg,262,Fundas,Cooperación,ING-40-001,DATO FICTICIO
+40,2026-12-07,ENOS,Enseres del hogar,Cobija,1 plaza,51,Unidades,Empresa privada,ING-40-002,DATO FICTICIO
+40,2026-12-07,ENOS,Alimentos no perecibles,Arroz,1 kg,223,Fundas,Empresa privada,ING-40-002,DATO FICTICIO
+40,2026-12-07,ENOS,Alimentos no perecibles,Enlatados de vegetales,Lata 300 g,79,Latas,Empresa privada,ING-40-002,DATO FICTICIO
+40,2026-12-07,ENOS,Pañales,Toallitas húmedas,Paquete de 100,59,Paquetes,Empresa privada,ING-40-002,DATO FICTICIO
+40,2026-11-27,ENOS,Alimentos no perecibles,Granola,400 g,124,Fundas,Institución pública,ING-40-003,DATO FICTICIO
+40,2026-11-27,ENOS,Enseres del hogar,Colchón,2 plazas,13,Unidades,Institución pública,ING-40-003,DATO FICTICIO
+40,2026-11-27,ENOS,Alimentos no perecibles,Azúcar,1 kg,193,Fundas,Institución pública,ING-40-003,DATO FICTICIO
+40,2026-11-27,ENOS,Agua,Agua en funda,500 ml,313,Fundas,Institución pública,ING-40-003,DATO FICTICIO
+40,2026-12-07,Campaña,Enseres del hogar,Trapeador,Estándar,54,Unidades,Institución pública,ING-40-004,DATO FICTICIO
+40,2026-12-07,Campaña,Pañales,Pañales para adulto,XG,117,Paquetes,Institución pública,ING-40-004,DATO FICTICIO
+40,2026-12-07,Campaña,Pañales,Pañales para bebé,P,119,Paquetes,Institución pública,ING-40-004,DATO FICTICIO
+41,2026-12-09,Campaña,Alimentos no perecibles,Arveja seca,500 g,47,Fundas,Organización social,ING-41-001,DATO FICTICIO
+41,2026-12-09,Campaña,Alimentos no perecibles,Granola,400 g,276,Fundas,Organización social,ING-41-001,DATO FICTICIO
+41,2026-11-22,ENOS,Artículos de aseo,Desodorante,Neutro,247,Unidades,Ciudadanía,ING-41-002,DATO FICTICIO
+41,2026-11-22,ENOS,Agua,Agua en funda,500 ml,304,Fundas,Ciudadanía,ING-41-002,DATO FICTICIO
+41,2026-11-21,ENOS,Agua,Agua en funda,500 ml,161,Fundas,Ciudadanía,ING-41-003,DATO FICTICIO
+41,2026-11-21,ENOS,Alimentos no perecibles,Sal,1 kg,63,Fundas,Ciudadanía,ING-41-003,DATO FICTICIO
+41,2026-11-21,ENOS,Agua,Agua embotellada,500 ml,291,Unidades,Ciudadanía,ING-41-003,DATO FICTICIO
+41,2026-11-21,ENOS,Agua,Agua embotellada,6 litros (galón),111,Unidades,Ciudadanía,ING-41-003,DATO FICTICIO
+41,2026-11-21,ENOS,Agua,Agua embotellada,500 ml,137,Unidades,Ciudadanía,ING-41-003,DATO FICTICIO
+42,2026-11-27,ENOS,Pañales,Pañales para bebé,XG,29,Paquetes,Organización social,ING-42-001,DATO FICTICIO
+42,2026-11-27,ENOS,Artículos de aseo,Cepillo dental,Niño,214,Unidades,Organización social,ING-42-001,DATO FICTICIO
+42,2026-11-27,ENOS,Alimentos no perecibles,Sal,1 kg,171,Fundas,Organización social,ING-42-001,DATO FICTICIO
+42,2026-11-27,ENOS,Enseres del hogar,Manta térmica,2 x 2 m,33,Unidades,Organización social,ING-42-001,DATO FICTICIO
+42,2026-11-26,ENOS,Artículos de aseo,Jabón de tocador,Barra 90 g,236,Unidades,Institución pública,ING-42-002,DATO FICTICIO
+42,2026-11-26,ENOS,Agua,Agua embotellada,6 litros (galón),400,Unidades,Institución pública,ING-42-002,DATO FICTICIO
+42,2026-11-22,ENOS,Pañales,Crema antipañalitis,Tubo 60 g,62,Unidades,Ciudadanía,ING-42-003,DATO FICTICIO
+42,2026-11-22,ENOS,Agua,Agua embotellada,3 litros,87,Unidades,Ciudadanía,ING-42-003,DATO FICTICIO
+42,2026-11-22,ENOS,Enseres del hogar,Trapeador,Estándar,47,Unidades,Ciudadanía,ING-42-003,DATO FICTICIO
+42,2026-11-22,ENOS,Alimentos no perecibles,Avena,1 kg,80,Fundas,Ciudadanía,ING-42-003,DATO FICTICIO
+42,2026-11-27,Campaña,Alimentos no perecibles,Fideos,1 kg,298,Fundas,Organización social,ING-42-004,DATO FICTICIO
+42,2026-11-27,Campaña,Artículos de aseo,Alcohol en gel 70 %,250 ml,224,Unidades,Organización social,ING-42-004,DATO FICTICIO
+42,2026-11-27,Campaña,Alimentos no perecibles,Arveja seca,500 g,291,Fundas,Organización social,ING-42-004,DATO FICTICIO
+42,2026-11-27,Campaña,Pañales,Crema antipañalitis,Tubo 60 g,96,Unidades,Organización social,ING-42-004,DATO FICTICIO
+42,2026-12-03,ENOS,Artículos de aseo,Desodorante,Neutro,113,Unidades,Institución pública,ING-42-005,DATO FICTICIO
+42,2026-12-03,ENOS,Alimentos no perecibles,Atún,Lata 170 g,163,Latas,Institución pública,ING-42-005,DATO FICTICIO
+42,2026-12-03,ENOS,Enseres del hogar,Ollas,Juego familiar,12,Juegos,Institución pública,ING-42-005,DATO FICTICIO
+43,2026-12-05,ENOS,Artículos de aseo,Cepillo dental,Niño,235,Unidades,Cooperación,ING-43-001,DATO FICTICIO
+43,2026-12-05,ENOS,Artículos de aseo,Desodorante,Neutro,26,Unidades,Cooperación,ING-43-001,DATO FICTICIO
+43,2026-12-05,ENOS,Pañales,Pañales para adulto,XG,94,Paquetes,Cooperación,ING-43-001,DATO FICTICIO
+43,2026-12-05,ENOS,Alimentos no perecibles,Arveja seca,500 g,199,Fundas,Cooperación,ING-43-001,DATO FICTICIO
+43,2026-12-09,ENOS,Agua,Agua en funda,500 ml,337,Fundas,Empresa privada,ING-43-002,DATO FICTICIO
+43,2026-12-09,ENOS,Pañales,Toallitas húmedas,Paquete de 50,68,Paquetes,Empresa privada,ING-43-002,DATO FICTICIO
+43,2026-12-09,ENOS,Alimentos no perecibles,Sardina,Lata 425 g,286,Latas,Empresa privada,ING-43-002,DATO FICTICIO
+43,2026-12-01,ENOS,Artículos de aseo,Desodorante,Neutro,46,Unidades,Empresa privada,ING-43-003,DATO FICTICIO
+43,2026-12-01,ENOS,Artículos de aseo,Desodorante,Neutro,231,Unidades,Empresa privada,ING-43-003,DATO FICTICIO
+43,2026-12-01,ENOS,Pañales,Crema antipañalitis,Tubo 60 g,87,Unidades,Empresa privada,ING-43-003,DATO FICTICIO
+44,2026-12-08,ENOS,Alimentos no perecibles,Fréjol,500 g,140,Fundas,Ciudadanía,ING-44-001,DATO FICTICIO
+44,2026-12-08,ENOS,Enseres del hogar,Mosquitero,4 puntas,7,Unidades,Ciudadanía,ING-44-001,DATO FICTICIO
+44,2026-12-08,ENOS,Agua,Agua embotellada,20 litros (bidón),281,Unidades,Ciudadanía,ING-44-001,DATO FICTICIO
+44,2026-11-21,ENOS,Agua,Agua embotellada,6 litros (galón),390,Unidades,Organización social,ING-44-002,DATO FICTICIO
+44,2026-11-21,ENOS,Artículos de aseo,Jabón de tocador,Barra 90 g,69,Unidades,Organización social,ING-44-002,DATO FICTICIO
+44,2026-11-21,ENOS,Alimentos no perecibles,Leche,En polvo 400 g,89,Unidades,Organización social,ING-44-002,DATO FICTICIO
+44,2026-11-21,ENOS,Alimentos no perecibles,Atún,Lata 170 g,285,Latas,Organización social,ING-44-002,DATO FICTICIO
+44,2026-11-21,ENOS,Alimentos no perecibles,Arroz,2 kg,261,Fundas,Organización social,ING-44-002,DATO FICTICIO
+45,2026-12-07,ENOS,Agua,Agua embotellada,20 litros (bidón),76,Unidades,Organización social,ING-45-001,DATO FICTICIO
+45,2026-12-07,ENOS,Alimentos no perecibles,Lenteja,1 kg,202,Fundas,Organización social,ING-45-001,DATO FICTICIO
+45,2026-12-07,ENOS,Alimentos no perecibles,Enlatados de vegetales,Lata 300 g,50,Latas,Organización social,ING-45-001,DATO FICTICIO
+45,2026-11-28,ENOS,Pañales,Crema antipañalitis,Tubo 60 g,65,Unidades,Cooperación,ING-45-002,DATO FICTICIO
+45,2026-11-28,ENOS,Agua,Agua en funda,500 ml,369,Fundas,Cooperación,ING-45-002,DATO FICTICIO
+45,2026-11-23,ENOS,Artículos de aseo,Detergente en polvo,500 g,64,Fundas,Institución pública,ING-45-003,DATO FICTICIO
+45,2026-11-23,ENOS,Pañales,Crema antipañalitis,Tubo 60 g,69,Unidades,Institución pública,ING-45-003,DATO FICTICIO
+46,2026-11-25,Campaña,Alimentos no perecibles,Sardina,Lata 425 g,245,Latas,Empresa privada,ING-46-001,DATO FICTICIO
+46,2026-11-25,Campaña,Agua,Agua embotellada,6 litros (galón),169,Unidades,Empresa privada,ING-46-001,DATO FICTICIO
+46,2026-12-06,Campaña,Agua,Agua embotellada,20 litros (bidón),62,Unidades,Institución pública,ING-46-002,DATO FICTICIO
+46,2026-12-06,Campaña,Pañales,Pañales para adulto,G,27,Paquetes,Institución pública,ING-46-002,DATO FICTICIO
+46,2026-12-06,Campaña,Alimentos no perecibles,Aceite,500 ml,24,Botellas,Institución pública,ING-46-002,DATO FICTICIO
+46,2026-11-22,ENOS,Agua,Agua embotellada,20 litros (bidón),48,Unidades,Ciudadanía,ING-46-003,DATO FICTICIO
+46,2026-11-22,ENOS,Alimentos no perecibles,Atún,Lata 170 g,23,Latas,Ciudadanía,ING-46-003,DATO FICTICIO
+46,2026-11-22,ENOS,Alimentos no perecibles,Leche,UHT 1 litro,33,Unidades,Ciudadanía,ING-46-003,DATO FICTICIO
+46,2026-11-22,ENOS,Alimentos no perecibles,Aceite,1 litro,69,Botellas,Ciudadanía,ING-46-003,DATO FICTICIO
+46,2026-11-27,ENOS,Alimentos no perecibles,Avena,1 kg,49,Fundas,Cooperación,ING-46-004,DATO FICTICIO
+46,2026-11-27,ENOS,Pañales,Crema antipañalitis,Tubo 60 g,63,Unidades,Cooperación,ING-46-004,DATO FICTICIO
+46,2026-11-21,ENOS,Artículos de aseo,Toallas sanitarias,Normal,242,Paquetes,Ciudadanía,ING-46-005,DATO FICTICIO
+46,2026-11-21,ENOS,Alimentos no perecibles,Aceite,1 litro,77,Botellas,Ciudadanía,ING-46-005,DATO FICTICIO
+46,2026-11-21,ENOS,Agua,Agua en funda,500 ml,248,Fundas,Ciudadanía,ING-46-005,DATO FICTICIO
+46,2026-11-21,ENOS,Artículos de aseo,Crema dental,Niño 50 ml,158,Unidades,Ciudadanía,ING-46-005,DATO FICTICIO
+46,2026-11-21,ENOS,Alimentos no perecibles,Arveja seca,500 g,87,Fundas,Ciudadanía,ING-46-005,DATO FICTICIO
+47,2026-12-05,ENOS,Agua,Agua en funda,500 ml,176,Fundas,Cooperación,ING-47-001,DATO FICTICIO
+47,2026-12-05,ENOS,Alimentos no perecibles,Arveja seca,500 g,247,Fundas,Cooperación,ING-47-001,DATO FICTICIO
+47,2026-12-05,ENOS,Agua,Agua embotellada,1 litro,267,Unidades,Cooperación,ING-47-001,DATO FICTICIO
+47,2026-12-05,ENOS,Alimentos no perecibles,Arveja seca,500 g,173,Fundas,Cooperación,ING-47-001,DATO FICTICIO
+47,2026-11-26,ENOS,Agua,Agua embotellada,3 litros,280,Unidades,Empresa privada,ING-47-002,DATO FICTICIO
+47,2026-11-26,ENOS,Artículos de aseo,Shampoo,2 en 1 400 ml,221,Unidades,Empresa privada,ING-47-002,DATO FICTICIO
+47,2026-11-26,ENOS,Artículos de aseo,Jabón para lavar ropa,Barra,142,Unidades,Empresa privada,ING-47-002,DATO FICTICIO
+47,2026-11-21,ENOS,Pañales,Crema antipañalitis,Tubo 60 g,108,Unidades,Cooperación,ING-47-003,DATO FICTICIO
+47,2026-11-21,ENOS,Artículos de aseo,Papel higiénico,Paquete de 12,120,Paquetes,Cooperación,ING-47-003,DATO FICTICIO
+47,2026-11-21,ENOS,Agua,Agua en funda,500 ml,357,Fundas,Cooperación,ING-47-003,DATO FICTICIO
+47,2026-11-21,ENOS,Pañales,Toallitas húmedas,Paquete de 50,67,Paquetes,Cooperación,ING-47-003,DATO FICTICIO
+47,2026-11-30,ENOS,Agua,Agua embotellada,1 litro,57,Unidades,Organización social,ING-47-004,DATO FICTICIO
+47,2026-11-30,ENOS,Alimentos no perecibles,Aceite,1 litro,72,Botellas,Organización social,ING-47-004,DATO FICTICIO
+47,2026-11-30,ENOS,Artículos de aseo,Toallas sanitarias,Normal,27,Paquetes,Organización social,ING-47-004,DATO FICTICIO
+47,2026-11-30,ENOS,Alimentos no perecibles,Arroz,1 kg,214,Fundas,Organización social,ING-47-004,DATO FICTICIO
+47,2026-11-27,ENOS,Alimentos no perecibles,Avena,400 g,261,Fundas,Institución pública,ING-47-005,DATO FICTICIO
+47,2026-11-27,ENOS,Alimentos no perecibles,Lenteja,1 kg,92,Fundas,Institución pública,ING-47-005,DATO FICTICIO
+47,2026-11-27,ENOS,Alimentos no perecibles,Harina,1 kg,252,Fundas,Institución pública,ING-47-005,DATO FICTICIO
+48,2026-12-01,Campaña,Artículos de aseo,Alcohol en gel 70 %,250 ml,229,Unidades,Ciudadanía,ING-48-001,DATO FICTICIO
+48,2026-12-01,Campaña,Artículos de aseo,Detergente en polvo,500 g,155,Fundas,Ciudadanía,ING-48-001,DATO FICTICIO
+48,2026-12-01,Campaña,Artículos de aseo,Desodorante,Neutro,64,Unidades,Ciudadanía,ING-48-001,DATO FICTICIO
+48,2026-12-01,Campaña,Artículos de aseo,Cepillo dental,Niño,124,Unidades,Ciudadanía,ING-48-001,DATO FICTICIO
+48,2026-12-01,Campaña,Artículos de aseo,Desinfectante,1 litro,110,Botellas,Ciudadanía,ING-48-001,DATO FICTICIO
+48,2026-11-28,Campaña,Alimentos no perecibles,Sal,1 kg,100,Fundas,Empresa privada,ING-48-002,DATO FICTICIO
+48,2026-11-28,Campaña,Agua,Agua en funda,500 ml,278,Fundas,Empresa privada,ING-48-002,DATO FICTICIO
+48,2026-12-04,Campaña,Agua,Agua embotellada,6 litros (galón),103,Unidades,Ciudadanía,ING-48-003,DATO FICTICIO
+48,2026-12-04,Campaña,Artículos de aseo,Shampoo,Infantil 200 ml,183,Unidades,Ciudadanía,ING-48-003,DATO FICTICIO
+49,2026-12-07,Campaña,Artículos de aseo,Shampoo,Infantil 200 ml,197,Unidades,Empresa privada,ING-49-001,DATO FICTICIO
+49,2026-12-07,Campaña,Alimentos no perecibles,Aceite,500 ml,115,Botellas,Empresa privada,ING-49-001,DATO FICTICIO
+49,2026-12-07,Campaña,Alimentos no perecibles,Atún,Lata 140 g,176,Latas,Empresa privada,ING-49-001,DATO FICTICIO
+49,2026-12-07,Campaña,Artículos de aseo,Shampoo,Infantil 200 ml,97,Unidades,Empresa privada,ING-49-001,DATO FICTICIO
+49,2026-12-07,Campaña,Agua,Agua embotellada,1 litro,215,Unidades,Empresa privada,ING-49-001,DATO FICTICIO
+49,2026-12-05,ENOS,Alimentos no perecibles,Avena,400 g,225,Fundas,Institución pública,ING-49-002,DATO FICTICIO
+49,2026-12-05,ENOS,Pañales,Pañales para adulto,XG,90,Paquetes,Institución pública,ING-49-002,DATO FICTICIO
+49,2026-12-05,ENOS,Artículos de aseo,Papel higiénico,Paquete de 4,114,Paquetes,Institución pública,ING-49-002,DATO FICTICIO
+49,2026-12-05,ENOS,Enseres del hogar,Juego de cubiertos,Juego de 6,11,Juegos,Institución pública,ING-49-002,DATO FICTICIO
+49,2026-11-29,ENOS,Agua,Agua embotellada,20 litros (bidón),223,Unidades,Organización social,ING-49-003,DATO FICTICIO
+49,2026-11-29,ENOS,Artículos de aseo,Jabón de tocador,Barra 90 g,42,Unidades,Organización social,ING-49-003,DATO FICTICIO
+49,2026-11-29,ENOS,Agua,Agua embotellada,500 ml,386,Unidades,Organización social,ING-49-003,DATO FICTICIO
+49,2026-12-05,Campaña,Artículos de aseo,Alcohol en gel 70 %,250 ml,207,Unidades,Ciudadanía,ING-49-004,DATO FICTICIO
+49,2026-12-05,Campaña,Agua,Agua en funda,500 ml,368,Fundas,Ciudadanía,ING-49-004,DATO FICTICIO
+49,2026-12-05,Campaña,Alimentos no perecibles,Fréjol,1 kg,201,Fundas,Ciudadanía,ING-49-004,DATO FICTICIO
+50,2026-11-25,ENOS,Artículos de aseo,Cepillo dental,Niño,95,Unidades,Institución pública,ING-50-001,DATO FICTICIO
+50,2026-11-25,ENOS,Alimentos no perecibles,Arveja seca,500 g,141,Fundas,Institución pública,ING-50-001,DATO FICTICIO
+50,2026-11-25,ENOS,Enseres del hogar,Tacho de basura con tapa,Mediano,32,Unidades,Institución pública,ING-50-001,DATO FICTICIO
+50,2026-11-25,ENOS,Artículos de aseo,Papel higiénico,Paquete de 12,113,Paquetes,Institución pública,ING-50-001,DATO FICTICIO
+50,2026-12-08,Campaña,Alimentos no perecibles,Aceite,1 litro,118,Botellas,Ciudadanía,ING-50-002,DATO FICTICIO
+50,2026-12-08,Campaña,Enseres del hogar,Ollas,Juego familiar,8,Juegos,Ciudadanía,ING-50-002,DATO FICTICIO
+50,2026-12-08,Campaña,Pañales,Pañales para bebé,XXG,63,Paquetes,Ciudadanía,ING-50-002,DATO FICTICIO
+51,2026-11-20,ENOS,Alimentos no perecibles,Fréjol,500 g,158,Fundas,Institución pública,ING-51-001,DATO FICTICIO
+51,2026-11-20,ENOS,Artículos de aseo,Desodorante,Neutro,86,Unidades,Institución pública,ING-51-001,DATO FICTICIO
+51,2026-11-20,ENOS,Artículos de aseo,Crema dental,Niño 50 ml,81,Unidades,Institución pública,ING-51-001,DATO FICTICIO
+51,2026-11-23,Campaña,Pañales,Pañales para adulto,M,99,Paquetes,Ciudadanía,ING-51-002,DATO FICTICIO
+51,2026-11-23,Campaña,Alimentos no perecibles,Fideos,400 g,63,Fundas,Ciudadanía,ING-51-002,DATO FICTICIO
+51,2026-11-23,Campaña,Alimentos no perecibles,Sal,1 kg,286,Fundas,Ciudadanía,ING-51-002,DATO FICTICIO
+51,2026-11-23,Campaña,Artículos de aseo,Detergente en polvo,1 kg,142,Fundas,Ciudadanía,ING-51-002,DATO FICTICIO
+51,2026-11-21,Campaña,Artículos de aseo,Alcohol en gel 70 %,250 ml,50,Unidades,Organización social,ING-51-003,DATO FICTICIO
+51,2026-11-21,Campaña,Artículos de aseo,Cepillo dental,Adulto,161,Unidades,Organización social,ING-51-003,DATO FICTICIO
+51,2026-11-21,Campaña,Artículos de aseo,Shampoo,Infantil 200 ml,237,Unidades,Organización social,ING-51-003,DATO FICTICIO
+51,2026-11-21,ENOS,Artículos de aseo,Shampoo,2 en 1 400 ml,151,Unidades,Institución pública,ING-51-004,DATO FICTICIO
+51,2026-11-21,ENOS,Artículos de aseo,Cepillo dental,Adulto,205,Unidades,Institución pública,ING-51-004,DATO FICTICIO
+51,2026-11-21,ENOS,Agua,Agua embotellada,6 litros (galón),222,Unidades,Institución pública,ING-51-004,DATO FICTICIO
