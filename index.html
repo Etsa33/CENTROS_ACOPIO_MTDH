@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centros de Acopio · Juntos ante el Fenómeno El Niño · MTDH</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/estilos.css?v=20261211g">
+<link rel="stylesheet" href="assets/css/acopio.css?v=20261211g">
+</head>
+<body class="panel-abierto info-abierta">
+<header class="topbar">
+  <div class="brand">
+    <button class="hamb" id="btnPanel" title="Mostrar u ocultar los filtros" aria-label="Mostrar u ocultar los filtros" aria-expanded="true">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="brand-text">
+      <h1>Centros de Acopio · Juntos ante el Fenómeno El Niño</h1>
+      <p>Viceministerio Estratégico · Subsecretaría de Gestión de Datos y Estudios · Dirección de Gestión de Información y Datos</p>
+    </div>
+  </div>
+  <img class="logo-gob" src="assets/img/logo_encabezado.png" alt="Gobierno del Ecuador · Ministerio de Trabajo y Desarrollo Humano">
+</header>
+
+<main class="escena">
+  <div id="map"></div>
+
+  <!-- ============ PANEL IZQUIERDO (filtros) ============ -->
+  <aside class="panel panel-izq" id="panelIzq" aria-label="Filtros">
+    <section class="card">
+      <h2><span class="dot"></span>Filtros territoriales</h2>
+      <label>Provincia<select id="fProv"><option value="">Todas</option></select></label>
+      <label>Cantón<select id="fCan" disabled><option value="">Todos</option></select></label>
+      <label>Parroquia<select id="fPar" disabled><option value="">Todas</option></select></label>
+      <label>Buscar<input id="fTxt" type="search" placeholder="Dirección, ciudad, distrito…"></label>
+      <p class="note">También puede filtrar haciendo clic en el mapa: provincia → cantón → parroquia.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="dot"></span>Selección por polígono</h2>
+      <div class="btns2">
+        <button class="btn btn-outline sm" id="btnPoli" title="Clic en el mapa para cada vértice; clic en el primero para cerrar">
+          <svg viewBox="0 0 24 24"><path d="M4 7l6-4 10 5-3 11-11 1z"/></svg>Polígono</button>
+        <button class="btn btn-outline sm" id="btnRect" title="Arrastre en el mapa">
+          <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/></svg>Rectángulo</button>
+      </div>
+      <button class="btn btn-outline sm full" id="btnQuitarPoli" disabled style="margin-top:6px">Quitar selección</button>
+      <p class="note" id="notaPoli" style="margin-top:8px">Dibuje un área para seleccionar los centros que contiene. Se combina con los filtros territoriales y la descarga.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="dot"></span>Capas</h2>
+      <label class="chk"><input type="checkbox" id="cCentros" checked><span class="pt pt-acopio"></span>Centros de acopio<b class="n" id="nCentros"></b></label>
+    </section>
+
+    <section class="card">
+      <h2><span class="dot"></span>Mapa base</h2>
+      <div class="seg" id="segBase">
+        <button class="seg-btn active" data-base="osm">OpenStreetMap</button>
+        <button class="seg-btn" data-base="claro">Claro</button>
+        <button class="seg-btn" data-base="sat">Satélite</button>
+      </div>
+    </section>
+
+    <button class="btn btn-yellow full" id="btnXlsx">
+      <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>Descargar Excel
+    </button>
+    <button class="btn btn-outline full" id="btnLimpiar">Limpiar filtros</button>
+  </aside>
+
+  <!-- ============ PANEL DERECHO (indicadores) ============ -->
+  <button class="info-toggle" id="btnInfo" title="Mostrar u ocultar los indicadores" aria-label="Mostrar u ocultar los indicadores">›</button>
+  <aside class="panel panel-der" id="panelDer" aria-label="Indicadores">
+    <div class="ambito" id="ambito">Nivel nacional<small>Ecuador</small></div>
+    <div class="kpis" id="kpis"></div>
+    <div id="transporte"></div>
+
+    <section class="card">
+      <h2><span class="dot"></span><span id="titPlan">Planificación: kits a entregar</span><b class="tot" id="totPlan"></b></h2>
+      <div id="plan"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="dot"></span>Ítems o artículos planificados</h2>
+      <div id="planItems"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="dot"></span><span id="titBarras">Centros por provincia</span><b class="tot" id="totBarras"></b></h2>
+      <div id="barras"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="dot"></span>Ingresos y egresos por categoría</h2>
+      <div id="movCat"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="dot"></span><span id="titArt">Artículos</span></h2>
+      <div id="movArt"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="dot"></span>Listado de centros<b class="tot" id="totLista"></b></h2>
+      <div id="lista" class="lista"></div>
+    </section>
+  </aside>
+
+  <!-- ============ FUENTES Y NOTAS (desplegable) ============ -->
+  <footer class="pie" id="pie">
+    <button class="pie-barra" id="btnPie" aria-expanded="false">
+      <span class="pie-tit">Fuentes:</span>
+      <span class="pie-res">MTDH – Puntos de Donación 2026, transporte y planificación · DPA 2026 MDG · OpenStreetMap</span>
+      <span class="pie-tit">Notas técnicas:</span>
+      <span class="pie-res">Corte 11/12/2026 · Las cifras grandes de transporte son vehículos operativos · Planificación: entrega del MTDH</span>
+      <span class="pie-ico">▲</span>
+    </button>
+    <div class="pie-cuerpo">
+      <h5>Fuentes</h5>
+      <ul>
+        <li><b>Centros de acopio:</b> Ministerio de Trabajo y Desarrollo Humano (MTDH), listado oficial «Punto Donaciones 2026» (53 centros, actualizado al 11 de diciembre de 2026), PDF «Puntos de Donación 2026» y matriz consolidada con codificación DPA.</li>
+        <li><b>Transporte:</b> MTDH, levantamiento de camionetas, camiones y furgonetas por dirección provincial y distrital (formulario Kobo, base final), corte 11 de diciembre de 2026.</li>
+        <li><b>Planificación de entregas:</b> MTDH, planificación territorial de kits e ítems por parroquia y sector, 11 de diciembre de 2026. Es una entrega del MTDH, independiente de los centros de acopio.</li>
+        <li><b>Coordenadas:</b> enlaces de Google Maps del PDF y de la matriz; donde no había enlace válido, cruce de las calles de la dirección en OpenStreetMap.</li>
+        <li><b>División político-administrativa:</b> DPA 2026, Ministerio de Gobierno (MDG), 17.07.2026.</li>
+      </ul>
+      <h5>Notas técnicas</h5>
+      <ul>
+        <li><b>Ingresos y egresos:</b> registros separados por centro de acopio, con N.º de acta y frente (ENOS o Campaña). Se agrupan en las categorías de donación de la campaña «Juntos ante el Fenómeno de El Niño»: agua, alimentos no perecibles, enseres del hogar, artículos de aseo y pañales. Las cantidades se suman en unidades de la presentación registrada (fundas, latas, paquetes, etc.).</li>
+        <li>Mientras no haya registros reales, los ingresos y egresos se muestran en 0.</li>
+        <li><b>Transporte:</b> las cifras grandes suman solo los vehículos operativos; el detalle muestra disponibles, operativos y no operativos. Cada dirección se ubica en el cantón de su sede (las direcciones provinciales, en la capital provincial). Al elegir una parroquia se muestra el transporte de su cantón.</li>
+        <li><b>Planificación:</b> parroquias codificadas con la DPA 2026 (MDG); las parroquias urbanas se asignan a su cabecera cantonal. Por ahora el único ítem registrado es agua.</li>
+        <li>El área dibujada con «Selección por polígono» filtra solo los centros de acopio.</li>
+        <li>Los nombres y datos de contacto de los encargados de los centros (ENOS y Campaña) son de uso interno y no se publican.</li>
+        <li>Corte: 11 de diciembre de 2026.</li>
+      </ul>
+      <h5>Elaboración</h5>
+      <ul><li>Dirección de Gestión de Información y Datos (DGID) – Subsecretaría de Gestión de Datos y Estudios (SGDE) – Viceministerio Estratégico – Ministerio de Trabajo y Desarrollo Humano (MTDH).</li></ul>
+    </div>
+  </footer>
+</main>
+
+<div class="loading" id="loading"><div class="spinner"></div><span id="loadingTxt">Cargando datos…</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script src="assets/js/app.js?v=20261211g"></script>
+</body>
+</html>
