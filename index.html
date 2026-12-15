@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/estilos.css?v=20261215c">
-<link rel="stylesheet" href="assets/css/acopio.css?v=20261215c">
+<link rel="stylesheet" href="assets/css/estilos.css?v=20261215i">
+<link rel="stylesheet" href="assets/css/acopio.css?v=20261215i">
 </head>
 <body class="panel-abierto info-abierta en-inicio">
 <header class="topbar">
@@ -86,7 +86,7 @@
     </section>
 
     <section class="card" data-en="dem">
-      <h2><span class="dot"></span>Mapa de calor</h2>
+      <h2><span class="dot"></span>Mapa coroplético</h2>
       <div class="opc" id="opDem">
         <button data-v="damnificadas">Personas damnificadas</button>
         <button data-v="afectadas">Personas afectadas</button>
@@ -258,8 +258,8 @@
         <li><b>Entregas efectivas:</b> entregas registradas en el sistema. Las familias suman los registros, por lo que una familia con más de una entrega se cuenta más de una vez. El total de kits incluye 1.235 juguetes y bicicletas y 150 galones de agua, tal como constan en la fuente. «Sin entregas registradas» no significa que no hubo ayuda: puede faltar el registro o haberla dado otra institución. Las entregas sin parroquia, o con una que no consta en la DPA 2026, se cuentan solo en su cantón.</li>
         <li><b>Despachos programados:</b> las flechas van del punto de partida al de entrega; no son el recorrido por carretera. El estado se calcula con las fechas programadas y la fecha de consulta; la fuente aún no registra la confirmación de llegada, por lo que no se miden retrasos reales.</li>
         <li><b>Stock disponible:</b> kits disponibles según el reporte (stock inicial + ingresos − egresos). Puede diferir del stock de kits que consta en el registro de bienes SENAE, que es otra fuente.</li>
-        <li><b>Alertas de stock:</b> «Necesita adquirir kits», menos de <span class="p-min">100</span> kits disponibles; «Necesita redistribución», más de <span class="p-max">1.500</span> kits disponibles. Son umbrales referenciales de gestión.</li>
-        <li><b>Cobertura potencial:</b> kits disponibles ÷ kits requeridos × 100, con un máximo de 100 %. Como aún no hay un dato de kits requeridos, se puede elegir entre un mínimo referencial de <span class="p-min">100</span> kits por provincia, que no mide la necesidad real, o un kit por familia damnificada según el SitRep (estimación que no descuenta los kits ya entregados). Semáforo: déficit crítico, menos de 50 %; déficit parcial, de 50 % a menos de 100 %; disponibilidad suficiente, 100 %.</li>
+        <li><b>Alertas de stock:</b> «Necesita adquirir kits», menos de <span class="p-min">100</span> kits disponibles; «Necesita redistribución», más de <span class="p-max">1.500</span> kits disponibles; entre ambos, «Stock suficiente». Son umbrales referenciales de gestión. El mapa, la matriz y los cuadros usan el mismo semáforo de la cobertura potencial.</li>
+        <li><b>Cobertura potencial:</b> kits disponibles ÷ kits requeridos × 100, con un máximo de 100 %. Como aún no hay un dato de kits requeridos, se puede elegir entre un mínimo referencial de <span class="p-min">100</span> kits por provincia, que no mide la necesidad real, o un kit por familia damnificada según el SitRep (estimación que no descuenta los kits ya entregados). Semáforo: déficit crítico (rojo), menos de 50 %; déficit parcial (tomate), de 50 % a menos de 100 %; disponibilidad suficiente (verde), 100 % y hasta <span class="p-max">1.500</span> kits disponibles; para redistribución (morado), 100 % y más de <span class="p-max">1.500</span> kits disponibles.</li>
         <li>El área dibujada con «Selección por polígono» filtra solo los puntos del módulo «Capacidad institucional».</li>
         <li><b>Ruta óptima y ubicación:</b> la ruta se abre en Google Maps, que la calcula con el tráfico del momento. «Mi ubicación» usa el permiso del navegador; este mapa no guarda la posición.</li>
         <li><b>Exposición a amenazas:</b> un punto se considera expuesto cuando está a 200 m o menos de una zona de susceptibilidad baja, media, alta o muy alta; si hay varias, se registra la más alta. Se calcula con las capas originales de inundaciones y de movimientos en masa; no incluye la alerta meteorológica.</li>
@@ -280,6 +280,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
-<script src="assets/js/app.js?v=20261215c"></script>
+<script src="assets/js/app.js?v=20261215i"></script>
 </body>
 </html>
