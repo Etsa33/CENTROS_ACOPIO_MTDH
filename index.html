@@ -8,11 +8,11 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/estilos.css?v=20261219c">
-<link rel="stylesheet" href="assets/css/acopio.css?v=20261219c">
+<link rel="stylesheet" href="assets/css/estilos.css?v=20261219e">
+<link rel="stylesheet" href="assets/css/acopio.css?v=20261219e">
 </head>
 <!-- un-modulo: se ve solo «Capacidad institucional», sin portada ni pestañas. Para volver a los 5 módulos, cambiar «un-modulo» por «en-inicio» -->
-<body class="panel-abierto info-abierta un-modulo">
+<body class="panel-abierto info-abierta un-modulo sin-tr">
 <header class="topbar">
   <div class="brand">
     <button class="hamb" id="btnPanel" title="Mostrar u ocultar los filtros" aria-label="Mostrar u ocultar los filtros" aria-expanded="true">
@@ -43,7 +43,7 @@
     <nav class="mod-lista" aria-label="Módulos de información">
       <a class="mod-t" href="#cap">
         <span class="mod-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M4 20h16M9 20v-6h6v6"/></svg></span>
-        <span class="mod-c"><b>Capacidad institucional</b><span>Centros de acopio, bodegas, direcciones provinciales y transporte, con su responsable y su exposición a amenazas.</span></span>
+        <span class="mod-c"><b>Capacidad institucional</b><span>Centros de acopio, bodegas y direcciones provinciales, con su responsable y su exposición a amenazas.</span></span>
       </a>
       <a class="mod-t" href="#dem">
         <span class="mod-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.200"/><path d="M3 20c0-4 2.500-6.500 6-6.500s6 2.500 6 6.500M16 5.300a3 3 0 0 1 0 5.600M18 14.200c2 .9 3 2.900 3 5.800"/></svg></span>
@@ -236,7 +236,7 @@
       <span class="pie-tit">Fuentes:</span>
       <span class="pie-res">MTDH, bases al 19/12/2026 · <span class="otro">SNGR, SitRep 142 · </span>INAMHI · MAG · DPA 2026 MDG · OpenStreetMap</span>
       <span class="pie-tit">Notas técnicas:</span>
-      <span class="pie-res"><span class="otro">Cada módulo tiene su propia fecha de corte · Mínimo referencial: <span class="p-min">100</span> kits por provincia</span><span class="solo-uno">Los bienes en traslado no se suman al stock · Transporte, corte 11/12/2026</span></span>
+      <span class="pie-res"><span class="otro">Cada módulo tiene su propia fecha de corte · Mínimo referencial: <span class="p-min">100</span> kits por provincia</span><span class="solo-uno">Los bienes en traslado no se suman al stock<span class="tr"> · Transporte, corte 11/12/2026</span></span></span>
       <span class="pie-ico">▲</span>
     </button>
     <div class="pie-cuerpo">
@@ -244,7 +244,7 @@
       <ul>
         <li><b>Centros de acopio:</b> Ministerio de Trabajo y Desarrollo Humano (MTDH), listado oficial «Punto Donaciones 2026» (53 centros, actualizado al 11 de diciembre de 2026), PDF «Puntos de Donación 2026» y matriz consolidada con codificación DPA.</li>
         <li><b>Bienes en centros de acopio:</b> MTDH, aplicativo «Juntos ante el Fenómeno de El Niño», corte 19 de diciembre de 2026, 11:25.</li>
-        <li><b>Transporte:</b> MTDH, levantamiento de camionetas, camiones y furgonetas por dirección provincial y distrital (formulario Kobo, base final), corte 11 de diciembre de 2026.</li>
+        <li class="tr"><b>Transporte:</b> MTDH, levantamiento de camionetas, camiones y furgonetas por dirección provincial y distrital (formulario Kobo, base final), corte 11 de diciembre de 2026.</li>
         <li class="otro"><b>Personas damnificadas y afectadas:</b> Secretaría Nacional de Gestión de Riesgos (SNGR), SitRep n.º 142 – Lluvias con incidencia del Evento El Niño, del 29 de agosto al 13 de diciembre de 2026, 10:30.</li>
         <li class="otro"><b>Stock comprometido:</b> MTDH, planificación de entregas de ayuda humanitaria (ENOS), corte 14 de diciembre de 2026, 19:51.</li>
         <li class="otro"><b>SENAE y rutas FedEx:</b> MTDH, registro de bienes por provincia y transporte, del 16 al 22 de diciembre de 2026, y matriz de movilización de retiro y entrega (corte 15 de diciembre de 2026).</li>
@@ -252,14 +252,14 @@
         <li class="otro"><b>Stock disponible y brechas:</b> MTDH, reporte de kits disponibles por provincia, generado el 15 de diciembre de 2026, 12:48. Información referencial, elaborada con los datos reportados desde territorio.</li>
         <li><b>Coordenadas:</b> enlaces de Google Maps del PDF y de la matriz; donde no había enlace válido, cruce de las calles de la dirección en OpenStreetMap.</li>
         <li><b>División político-administrativa:</b> DPA 2026, Ministerio de Gobierno (MDG), 17.07.2026.</li>
-        <li><b>Alerta meteorológica:</b> INAMHI, advertencia n.º 92 (lluvias, tormentas y viento), del 4 al 7 de diciembre de 2026. Alertas vigentes: servicios.inamhi.gob.ec/alertas.</li>
+        <li><b>Alerta meteorológica:</b> INAMHI, advertencia n.º 93 (lluvias, tormentas y viento), del 15 de diciembre de 2026, 18:00, al 19 de diciembre de 2026, 18:00. Donde las zonas de la fuente se superponen, se muestra el nivel más alto. Alertas vigentes: servicios.inamhi.gob.ec/alertas.</li>
         <li><b>Susceptibilidad a inundaciones:</b> Ministerio de Agricultura y Ganadería (MAG – CGINA) con la Secretaría Nacional de Gestión de Riesgos: Mapa de susceptibilidad a inundaciones del Ecuador continental (diciembre 2023; primera edición 2024).</li>
         <li><b>Susceptibilidad a movimientos en masa:</b> Secretaría Nacional de Gestión de Riesgos (SNGR), 2011.</li>
       </ul>
       <h5>Notas técnicas</h5>
       <ul>
         <li><b>Bienes en centros de acopio:</b> el total suma envases de agua, kits de alimentos y toldos. Los bienes en traslado van de un centro a otro: no son entregas a la población. Ya se descontaron del stock del centro de origen y aún no se suman al del destino; la salida y la entrada son los mismos bienes y se cuentan una sola vez.<span class="otro"> Es una fuente distinta del reporte de kits por provincia del módulo «Disponibilidad de bienes».</span> Cada número es el del listado oficial de centros; cuando varios se taparían, el mapa los separa y una línea los une a su ubicación. El área de la esfera es proporcional a los bienes en stock (o por recibir, si el centro no tiene stock); las cantidades pequeñas comparten un tamaño mínimo para que se lea el número. La curva une los dos centros del traslado; no es el recorrido por carretera.</li>
-        <li><b>Transporte:</b> las cifras grandes suman solo los vehículos operativos; el detalle muestra disponibles, operativos y no operativos. Cada dirección se ubica en el cantón de su sede (las direcciones provinciales, en la capital provincial). Al elegir una parroquia se muestra el transporte de su cantón.</li>
+        <li class="tr"><b>Transporte:</b> las cifras grandes suman solo los vehículos operativos; el detalle muestra disponibles, operativos y no operativos. Cada dirección se ubica en el cantón de su sede (las direcciones provinciales, en la capital provincial). Al elegir una parroquia se muestra el transporte de su cantón.</li>
         <li class="otro"><b>Personas afectadas y damnificadas:</b> categorías del SitRep de la SNGR; la suma de ambas son las personas impactadas, y el mapa coroplético puede mostrar la suma o cada categoría por separado. Son cifras acumuladas desde el 29 de agosto de 2026 y están sujetas a variación. El mapa muestra cantidades absolutas, no tasas por habitante.</li>
         <li class="otro"><b>Stock comprometido:</b> cantidades planificadas para entrega. Las parroquias urbanas se asignan a su cabecera cantonal (DPA 2026, MDG). El total suma unidades de distinto tipo (kits, botellas, electrodomésticos): para comparar territorios, elija un grupo.</li>
         <li class="otro"><b>SENAE:</b> suma la «cantidad registrada» por provincia, separada en «Camión FedEx» y «No se transporta» (incluye el stock de kits que ya está en la provincia); «Ya enviado» va aparte. Suma unidades de distinto tipo tal como constan en la fuente.</li>
@@ -272,7 +272,7 @@
         <li><b>Ruta óptima y ubicación:</b> la ruta se abre en Google Maps, que la calcula con el tráfico del momento. «Mi ubicación» usa el permiso del navegador; este mapa no guarda la posición.</li>
         <li><b>Exposición a amenazas:</b> un punto se considera expuesto cuando está a 200 m o menos de una zona de susceptibilidad baja, media, alta o muy alta; si hay varias, se registra la más alta. Se calcula con las capas originales de inundaciones y de movimientos en masa; no incluye la alerta meteorológica.</li>
         <li><b>«Sin evaluar»:</b> la capa de inundaciones no asigna categoría a gran parte de las zonas urbanas (las registra como «no aplicable»). En esos puntos no se puede afirmar que no haya exposición.</li>
-        <li><b>Capas de amenaza:</b> son de referencia y no modifican los indicadores. La alerta meteorológica es un pronóstico con vigencia definida; cuando esa vigencia termina, el mapa la marca como «vencida». El nivel de alerta de cada punto es el de la zona de la advertencia que lo contiene.</li>
+        <li><b>Capas de amenaza:</b> son de referencia y no modifican los indicadores. La alerta meteorológica es un pronóstico con vigencia definida; cuando esa vigencia termina, el mapa la marca como «vencida». El nivel de alerta de cada punto es el de la zona de la advertencia que lo contiene o, si está en la orilla, el de la zona que está a unos 20 m.</li>
         <li><b>Responsables:</b> se muestra solo el nombre del responsable institucional de cada punto, sin datos de contacto.</li>
       </ul>
       <h5>Elaboración</h5>
@@ -287,6 +287,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
-<script src="assets/js/app.js?v=20261219c"></script>
+<script src="assets/js/app.js?v=20261219e"></script>
 </body>
 </html>

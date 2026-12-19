@@ -16,6 +16,7 @@
   const estado = { mod: 'cap', dem: 'impactadas', bie: 'asis', asis: 'comp', grupo: '', bre: 'alertas', req: 'min', det: '', prov: '', can: '', par: '', cen: null, txt: '', sel: null, poli: null, cat: 'Alimentos no perecibles' };
   // mínimo referencial de kits por provincia y umbral de redistribución: se cambian en data/parametros.csv, sin tocar este archivo
   let MIN_KITS = 100, MAX_KITS = 1500;
+  const VER_TRANSPORTE = false; // transporte retirado; para volver a mostrarlo: true, publicar data/transporte.csv y quitar la clase «sin-tr» en index.html
   let STOCK = [], TRASLADOS = [], PUNTOS = [], RUTAS = [], SENAE = [], SENAE_DET = [], capaPuntos, capaBase, capaExtra, capaRutas, CENTROS = [], TRANS = [], COMP = [], DISP = [], DEMANDA = [], ENTR = [], CAP = [], TERR = [], map, capa, limites, base, dibujo, herramienta, capaDpa;
   // vista activa: cap | dem | comp | senae | disp | desp | bre
   const SOLO = document.body.classList.contains('un-modulo'); // solo el primer módulo: sin portada ni pestañas, y sin cargar los datos de los demás
@@ -407,8 +408,11 @@
   async function alertaEn(c) {
     alertaGj ||= json(CAPAS.advertencia.url).catch((e) => { alertaGj = null; throw e; });
     const gj = await alertaGj;
-    const en = (pol) => dentro(c.lat, c.lon, pol[0].map(([x, y]) => ({ lat: y, lng: x }))) && !pol.slice(1).some((h) => dentro(c.lat, c.lon, h.map(([x, y]) => ({ lat: y, lng: x }))));
-    const niv = new Set(gj.features.filter(({ geometry: g }) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).some(en)).map((f) => f.properties.level));
+    const nivEn = (la, lo) => { const en = (pol) => dentro(la, lo, pol[0].map(([x, y]) => ({ lat: y, lng: x }))) && !pol.slice(1).some((h) => dentro(la, lo, h.map(([x, y]) => ({ lat: y, lng: x }))));
+      return gj.features.filter(({ geometry: g }) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).some(en)).map((f) => f.properties.level); };
+    let niv = new Set(nivEn(c.lat, c.lon));
+    // punto justo en la orilla, fuera del borde dibujado: toma la zona que está a unos 20 m
+    if (!['Muy Alto', 'Alto', 'Medio'].some((k) => niv.has(k))) niv = new Set([...niv, ...[[1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [0.7, -0.7], [-0.7, 0.7], [-0.7, -0.7]].flatMap(([a, b]) => nivEn(c.lat + a * 0.00018, c.lon + b * 0.00018))]);
     const p = gj.features[0].properties, n = ['Muy Alto', 'Alto', 'Medio'].find((x) => niv.has(x));
     const t = `${n ? `nivel ${n.toLowerCase()}` : 'fuera de las zonas de la advertencia'}${niv.has('Crecida') ? ', en zona de crecida' : ''}`;
     return vencida(p) ? `<span class="venc">Sin alerta vigente en el mapa.</span> Última cargada: n.º ${esc(p.no)}, ${t} (venció el ${esc(fechaHora(p.end).slice(0, 10))})`
@@ -545,8 +549,8 @@
     const ve = (t) => sumaN(tr.filter((r) => tipo(r) === t), 'operativos');
     const st = stockSel(), sv = (k) => sumaN(st, k);
     kpis([[sv('stock_total'), 'Bienes en stock en centros de acopio'], [sv('total_en_traslado'), 'Bienes en traslado, por recibir', 'tomate'], [n('Centro de acopio'), 'Centros de acopio'], [st.filter((s) => s.stock_total).length, 'Centros de acopio con stock', 'k2'], [n('Dirección provincial'), 'Direcciones provinciales', 'k2'], [n('Bodega'), 'Bodegas', 'k6'],
-      [ve('camioneta'), 'Camionetas operativas', 'k3'], [ve('camion'), 'Camiones operativos', 'k3 k5'], [ve('furgoneta'), 'Furgonetas operativas', 'k6']]);
-    pintarNombres(); pintarDetalle(); pintarBienes(st, n('Centro de acopio')); pintarTransporte(tr);
+      ...(VER_TRANSPORTE ? [[ve('camioneta'), 'Camionetas operativas', 'k3'], [ve('camion'), 'Camiones operativos', 'k3 k5'], [ve('furgoneta'), 'Furgonetas operativas', 'k6']] : [])]);
+    pintarNombres(); pintarDetalle(); pintarBienes(st, n('Centro de acopio')); if (VER_TRANSPORTE) pintarTransporte(tr);
     const porCanton = !!estado.prov, base = CAP.filter(enProv), nom = new Map(), m = new Map();
     base.forEach((c) => { const k = porCanton ? c.cod_canton : c.cod_prov; nom.set(k, titulo(porCanton ? c.canton_dpa : c.provincia_dpa)); m.set(k, (m.get(k) || 0) + 1); });
     $('titBarras').textContent = porCanton ? 'Puntos por cantón' : 'Puntos por provincia';
@@ -1185,7 +1189,7 @@
         const p = k === 'advertencia' && d.datos.features[0].properties;
         return p ? `${d.fuente} n.º ${p.no} (vigencia: ${fechaHora(p.start)} – ${fechaHora(p.end)}${vencida(p) ? ', VENCIDA' : ''})` : d.fuente;
       });
-      const fte = { cap: `MTDH, centros de acopio, bodegas, direcciones provinciales y transporte (bases al 15/12/2026; transporte, corte 11/12/2026)${STOCK.length ? `; bienes en centros de acopio, aplicativo «Juntos ante el Fenómeno de El Niño» (corte ${corteStock()})` : ''}`, dem: `SNGR, SitRep n.º ${DEMANDA[0]?.sitrep} (corte ${fecha(DEMANDA[0]?.fecha_corte)}) y MTDH, registro de entregas ENOS (24/09 al 14/12/2026)`,
+      const fte = { cap: `MTDH, centros de acopio, bodegas y direcciones provinciales (bases al 15/12/2026)${VER_TRANSPORTE ? '; transporte (corte 11/12/2026)' : ''}${STOCK.length ? `; bienes en centros de acopio, aplicativo «Juntos ante el Fenómeno de El Niño» (corte ${corteStock()})` : ''}`, dem: `SNGR, SitRep n.º ${DEMANDA[0]?.sitrep} (corte ${fecha(DEMANDA[0]?.fecha_corte)}) y MTDH, registro de entregas ENOS (24/09 al 14/12/2026)`,
         comp: 'MTDH, planificación de entregas ENOS (corte 14/12/2026)', senae: 'MTDH, registro de bienes y matriz de movilización (corte 15/12/2026)', disp: 'MTDH, reporte de kits disponibles (15/12/2026)',
         desp: 'MTDH, matriz de movilización (corte 15/12/2026)',
         bre: `MTDH, reporte de kits disponibles (15/12/2026); ${reqFam() ? `requeridos: 1 kit por familia damnificada, SNGR, SitRep n.º ${DEMANDA[0]?.sitrep}` : `mínimo referencial de ${MIN_KITS} kits por provincia`}` }[vista()];
@@ -1358,7 +1362,7 @@
           ['Cobertura potencial (%)', 'cob', 12], ['Semáforo', '_sem', 24], ['Alerta de stock', '_al', 26], ['Kits que faltan para el mínimo', 'falta', 14], [`Kits sobre ${MAX_KITS}`, 'exced', 12],
           ['Familias damnificadas (SitRep)', '_fam', 14], ['Cobertura con 1 kit por familia damnificada (%)', '_cobf', 16], ['Semáforo por familias', '_semf', 26]], VERDE],
       ];
-      for (const [nombre, filas, cm, color] of SOLO ? extra.slice(0, 3) : extra) {
+      for (const [nombre, filas, cm, color] of (SOLO ? extra.slice(0, 3) : extra).filter((e) => VER_TRANSPORTE || e[0] !== 'TRANSPORTE')) {
         const wm = wb.addWorksheet(nombre, { views: [{ showGridLines: false }] });
         cm.forEach(([h, , w], j) => {
           const cell = wm.getCell(1, j + 1); cell.value = h; wm.getColumn(j + 1).width = w;
@@ -1472,7 +1476,7 @@
       const otro = (u) => (SOLO ? [] : csv(u));
       const [gj, prov, can, par, tr, dm, co, di, rs, pe, ru, se, sd, en, pm, sc, tc] = await Promise.all([json('data/centros_acopio.geojson'), json('data/dpa_provincias.geojson'),
         json('data/dpa_cantones.geojson'), json('data/dpa_parroquias_centros.geojson'),
-        csv('data/transporte.csv'), otro('data/demanda_sitrep.csv'), otro('data/stock_comprometido.csv'), otro('data/stock_disponible.csv'), csv('data/responsables.csv'),
+        VER_TRANSPORTE ? csv('data/transporte.csv') : [], otro('data/demanda_sitrep.csv'), otro('data/stock_comprometido.csv'), otro('data/stock_disponible.csv'), csv('data/responsables.csv'),
         json('data/puntos_entrega.geojson').catch(() => ({ features: [] })), otro('data/rutas_fedex.csv'), otro('data/articulos_senae.csv'), otro('data/articulos_senae_detalle.csv'), otro('data/entregas_efectivas.csv'), otro('data/parametros.csv'), csv('data/stock_centros.csv'), csv('data/traslados_centros.csv')]);
       const par1 = (k, d) => { const n = Number(pm.find((x) => x.parametro === k)?.valor); return n > 0 ? n : d; };
       MIN_KITS = par1('minimo_kits', MIN_KITS); MAX_KITS = par1('redistribucion_kits', MAX_KITS);

@@ -294,3 +294,4 @@ body.en-inicio .escena{position:absolute;inset:0;z-index:-1;visibility:hidden}
 .ln-tras{width:22px;height:3px;background:#C46A00;border-radius:2px}
 .tras{margin:8px 0;padding:8px 8px 8px 22px;background:#FFF6DE;border-radius:8px;font-size:11px;line-height:1.4}
 .bie-res{margin:0 0 8px;padding:8px 10px;background:#EEE9F6;border-radius:8px;font-size:11.5px}.bie-res b{color:#4B1786}
+.sin-tr .tr,.sin-tr #transporte{display:none} /* transporte retirado */

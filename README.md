@@ -13,7 +13,7 @@ La página abre en una portada con los cinco módulos.
 
 | Módulo (`#` en la dirección) | Qué muestra | Datos |
 |---|---|---|
-| Capacidad institucional (`#cap`) | Los 53 centros de acopio numerados, con esferas donde hay bienes en stock o en traslado y su resumen de cantidades; bodegas, direcciones provinciales y transporte; a la derecha, horario, responsable, exposición y alerta INAMHI del punto | `centros_acopio.geojson`, `stock_centros.csv`, `puntos_entrega.geojson`, `responsables.csv`, `transporte.csv` |
+| Capacidad institucional (`#cap`) | Los 53 centros de acopio numerados, con esferas donde hay bienes en stock o en traslado y su resumen de cantidades; bodegas y direcciones provinciales; a la derecha, horario, responsable, exposición y alerta INAMHI del punto | `centros_acopio.geojson`, `stock_centros.csv`, `puntos_entrega.geojson`, `responsables.csv` |
 | Asistencia humanitaria entregada (`#dem`) | Coropleta de personas damnificadas y afectadas por provincia, juntas o por separado (SitRep SNGR), y esferas proporcionales con los kits entregados (provincia, cantón, parroquia); mes, origen, tipo y comparación con las familias damnificadas | `demanda_sitrep.csv`, `entregas_efectivas.csv` |
 | Disponibilidad de bienes (`#bie`) | Stock comprometido (provincia, cantón, parroquia), SENAE y stock disponible | `stock_comprometido.csv`, `articulos_senae*.csv`, `rutas_fedex.csv`, `stock_disponible.csv` |
 | Movilización y distribución (`#mov`) | Despachos FedEx programados con su cronograma y rutas con flechas | `rutas_fedex.csv` |
@@ -28,7 +28,7 @@ La página abre en una portada con los cinco módulos.
 
 - Filtros por **provincia, cantón y parroquia** (DPA 2026 – MDG), desde el panel o con clic en el mapa, y buscador. SENAE, despachos, stock disponible y brechas se filtran por provincia; en asistencia humanitaria, el SitRep llega a provincia y las entregas a parroquia.
 - Centros de acopio **numerados (1 a 53)**: si se taparían, el mapa los separa y una línea los une a su ubicación; **selección por polígono o rectángulo** dibujado en el mapa.
-- **Descarga en Excel** por tema: `CAPACIDAD_INSTITUCIONAL`, `BIENES_CENTROS_ACOPIO`, `TRANSPORTE`, `DEMANDA_SITREP`, `STOCK_COMPROMETIDO`, `ENTREGAS_EFECTIVAS`, `DESPACHOS`, `BRECHAS` (incluye el stock disponible) y `SENAE`.
+- **Descarga en Excel** por tema: `CAPACIDAD_INSTITUCIONAL`, `BIENES_CENTROS_ACOPIO`, `TRASLADOS`, `DEMANDA_SITREP`, `STOCK_COMPROMETIDO`, `ENTREGAS_EFECTIVAS`, `DESPACHOS`, `BRECHAS` (incluye el stock disponible) y `SENAE`.
 - **Ruta óptima** entre dos lugares (se abre en Google Maps, sin clave) y botón **Mi ubicación** (necesita `https` o `localhost`).
 - **Exposición a amenazas** de cada centro (inundaciones y movimientos en masa, hasta 200 m, categoría más alta) en la ficha y en el Excel.
 - **Descarga del mapa** en PNG e impresión, con indicadores, leyenda y fuentes.
@@ -55,9 +55,9 @@ Para verlo en local: `python -m http.server 8000` y abrir `http://localhost:8000
 | `data/demanda_sitrep.csv`, `data/stock_comprometido.csv`, `data/stock_disponible.csv`, `data/entregas_efectivas.csv`, `data/responsables.csv` | Datos de los módulos (script 17) |
 | `data/ingresos.csv`, `data/egresos.csv`, `data/planificacion*.csv`, `data/stock_kits.csv` | Versión anterior: el mapa ya no los usa |
 | `data/catalogo_articulos.csv` | Categorías, artículos, presentaciones y unidades |
-| `data/transporte.csv` | Camionetas y camiones disponibles, operativos y no operativos por dirección provincial o distrital (script 13) |
+| `data/transporte.csv` | (Retirado de la versión actual: `VER_TRANSPORTE` en `app.js`.) Camionetas y camiones disponibles, operativos y no operativos por dirección provincial o distrital (script 13) |
 | `data/puntos_entrega.geojson`, `data/rutas_fedex.csv`, `data/articulos_senae.csv`, `data/articulos_senae_detalle.csv` | Puntos de entrega y/o partida (direcciones provinciales y bodegas), rutas FedEx y Artículos SENAE por provincia, tipo de registro y transporte (script 16; sin contactos). El detalle, con el artículo o concepto, es la base completa de la Consulta y va en la hoja SENAE de la descarga en Excel |
-| `data/advertencia_inamhi.geojson` | Alerta del INAMHI. Para actualizarla, reemplazar el archivo con los mismos campos (`no`, `type`, `start`, `end`, `level`) y el número y las fechas en las fuentes de `index.html`; la leyenda se actualiza sola |
+| `data/advertencia_inamhi.geojson` | Alerta del INAMHI. Para actualizarla, ejecutar `scripts/19_alerta_inamhi.py` con el archivo `meteo_warnings_no_XX.geojson` y cambiar el número y las fechas en las fuentes de `index.html`; la leyenda se actualiza sola |
 | `data/susc_*` | Susceptibilidad a inundaciones y a movimientos en masa, a partir de `GEOPORTAL_MTDH/data` y de las capas originales (script 15); las categorías debajo de media van apagadas |
 | `data/dpa_*.geojson` | Límites de provincias, cantones y parroquias (DPA MDG 17.07.2026), simplificados como cobertura sin huecos ni traslapes (script 11) |
 | `docs/Matriz_registro_centros_acopio.xlsx` | **Matriz para solicitar los registros** a las provincias |
