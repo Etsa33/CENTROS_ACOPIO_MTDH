@@ -1,0 +1,25 @@
+fecha_corte,hora_corte,cod_prov,provincia_dpa,tipo_kit,stock_disponible,estado_stock
+2026-12-11,12:00,01,AZUAY,Vestimenta,500,Disponible
+2026-12-11,12:00,02,BOLÍVAR,Vestimenta,144,Disponible
+2026-12-11,12:00,03,CAÑAR,Vestimenta,0,En proceso de envío
+2026-12-11,12:00,04,CARCHI,Vestimenta,547,Disponible
+2026-12-11,12:00,06,CHIMBORAZO,Vestimenta,602,Disponible
+2026-12-11,12:00,05,COTOPAXI,Vestimenta,2340,Disponible
+2026-12-11,12:00,07,EL ORO,Vestimenta,1000,Disponible
+2026-12-11,12:00,08,ESMERALDAS,Vestimenta,18,Disponible
+2026-12-11,12:00,20,GALÁPAGOS,Vestimenta,882,Disponible
+2026-12-11,12:00,09,GUAYAS,Vestimenta,1035,Disponible
+2026-12-11,12:00,10,IMBABURA,Vestimenta,769,Disponible
+2026-12-11,12:00,11,LOJA,Vestimenta,141,Disponible
+2026-12-11,12:00,12,LOS RÍOS,Vestimenta,1000,Disponible
+2026-12-11,12:00,13,MANABÍ,Vestimenta,1500,Disponible
+2026-12-11,12:00,14,MORONA SANTIAGO,Vestimenta,158,Disponible
+2026-12-11,12:00,15,NAPO,Vestimenta,0,En proceso de envío
+2026-12-11,12:00,22,ORELLANA,Vestimenta,0,En proceso de envío
+2026-12-11,12:00,16,PASTAZA,Vestimenta,0,En proceso de envío
+2026-12-11,12:00,17,PICHINCHA,Vestimenta,0,En proceso de envío
+2026-12-11,12:00,24,SANTA ELENA,Vestimenta,91,Disponible
+2026-12-11,12:00,23,SANTO DOMINGO DE LOS TSÁCHILAS,Vestimenta,150,Disponible
+2026-12-11,12:00,21,SUCUMBÍOS,Vestimenta,1134,Disponible
+2026-12-11,12:00,18,TUNGURAHUA,Vestimenta,0,En proceso de envío
+2026-12-11,12:00,19,ZAMORA CHINCHIPE,Vestimenta,0,En proceso de envío
