@@ -1,0 +1,85 @@
+cod_prov,provincia_dpa,tipo_registro,transporte,punto_retiro,cantidad
+01,AZUAY,Abastecimiento de kits de ropa,No se transporta,,0
+01,AZUAY,Lavadoras pendientes de retirar,Camión FedEx,B-UIO,2
+01,AZUAY,Pedido de direcciones provinciales,Camión FedEx,B-UIO,73
+01,AZUAY,Stock de kits de ropa,No se transporta,,500
+02,BOLÍVAR,Abastecimiento de kits de ropa,Camión FedEx,B-GYE,300
+02,BOLÍVAR,Artículo SENAE,Camión FedEx,B-GYE,1205
+02,BOLÍVAR,Artículo SENAE,Camión FedEx,B-UIO,972
+02,BOLÍVAR,Stock de kits de ropa,No se transporta,,144
+03,CAÑAR,Abastecimiento de kits de ropa,Camión FedEx,DP-01,200
+03,CAÑAR,Lavadoras pendientes de retirar,Camión FedEx,B-UIO,1
+03,CAÑAR,Stock de kits de ropa,No se transporta,,0
+04,CARCHI,Abastecimiento de kits de ropa,No se transporta,,0
+04,CARCHI,Lavadoras pendientes de retirar,Camión FedEx,B-UIO,1
+04,CARCHI,Stock de kits de ropa,No se transporta,,547
+05,COTOPAXI,Abastecimiento de kits de ropa,No se transporta,,0
+05,COTOPAXI,Artículo SENAE,Camión FedEx,B-UIO,895
+05,COTOPAXI,Stock de kits de ropa,No se transporta,,2340
+06,CHIMBORAZO,Abastecimiento de kits de ropa,No se transporta,,0
+06,CHIMBORAZO,Artículo SENAE,Camión FedEx,B-GYE,1205
+06,CHIMBORAZO,Artículo SENAE,Camión FedEx,B-UIO,956
+06,CHIMBORAZO,Stock de kits de ropa,No se transporta,,602
+07,EL ORO,Abastecimiento de kits de ropa,No se transporta,,0
+07,EL ORO,Artículo SENAE,Camión FedEx,B-GYE,1350
+07,EL ORO,Artículo SENAE,Camión FedEx,B-UIO,1053
+07,EL ORO,Stock de kits de ropa,No se transporta,,1000
+08,ESMERALDAS,Abastecimiento de kits de ropa,No se transporta,,0
+08,ESMERALDAS,Artículo SENAE,Camión FedEx,B-GYE,1360
+08,ESMERALDAS,Artículo SENAE,Camión FedEx,B-UIO,1069
+08,ESMERALDAS,Lavadoras pendientes de retirar,Camión FedEx,B-UIO,4
+08,ESMERALDAS,Stock de kits de ropa,No se transporta,,18
+09,GUAYAS,Abastecimiento de kits de ropa,No se transporta,,0
+09,GUAYAS,Artículo SENAE,Camión FedEx,B-UIO,540
+09,GUAYAS,Artículo SENAE,No se transporta,,45910
+09,GUAYAS,Stock de kits de ropa,No se transporta,,1035
+10,IMBABURA,Abastecimiento de kits de ropa,No se transporta,,0
+10,IMBABURA,Stock de kits de ropa,No se transporta,,769
+11,LOJA,Abastecimiento de kits de ropa,No se transporta,,0
+11,LOJA,Lavadoras pendientes de retirar,Camión FedEx,B-UIO,1
+11,LOJA,Pedido de direcciones provinciales,Camión FedEx,B-UIO,2
+11,LOJA,Stock de kits de ropa,No se transporta,,141
+12,LOS RÍOS,Abastecimiento de kits de ropa,Camión FedEx,DP-13,500
+12,LOS RÍOS,Artículo SENAE,Camión FedEx,B-GYE,1257
+12,LOS RÍOS,Artículo SENAE,Camión FedEx,B-UIO,1052
+12,LOS RÍOS,Stock de kits de ropa,No se transporta,,1000
+13,MANABÍ,Abastecimiento de kits de ropa,No se transporta,,0
+13,MANABÍ,Artículo SENAE,Camión FedEx,B-GYE,1340
+13,MANABÍ,Artículo SENAE,Camión FedEx,B-UIO,1070
+13,MANABÍ,Stock de kits de ropa,No se transporta,,1500
+14,MORONA SANTIAGO,Abastecimiento de kits de ropa,No se transporta,,0
+14,MORONA SANTIAGO,Lavadoras pendientes de retirar,Camión FedEx,B-UIO,2
+14,MORONA SANTIAGO,Pedido de direcciones provinciales,Camión FedEx,B-UIO,2
+14,MORONA SANTIAGO,Stock de kits de ropa,No se transporta,,158
+15,NAPO,Abastecimiento de kits de ropa,Camión FedEx,DP-17,200
+15,NAPO,Lavadoras pendientes de retirar,Camión FedEx,B-UIO,1
+15,NAPO,Pedido de direcciones provinciales,Camión FedEx,B-UIO,10
+15,NAPO,Stock de kits de ropa,No se transporta,,0
+16,PASTAZA,Abastecimiento de kits de ropa,Camión FedEx,DP-17,200
+16,PASTAZA,Lavadoras pendientes de retirar,Camión FedEx,B-UIO,1
+16,PASTAZA,Pedido de direcciones provinciales,Camión FedEx,B-UIO,8
+16,PASTAZA,Stock de kits de ropa,No se transporta,,0
+17,PICHINCHA,Abastecimiento de kits de ropa,Camión FedEx,DP-17,300
+17,PICHINCHA,Lavadoras pendientes de retirar,Camión FedEx,B-UIO,4
+17,PICHINCHA,Pedido de direcciones provinciales,Camión FedEx,B-UIO,2
+17,PICHINCHA,Stock de kits de ropa,No se transporta,,0
+18,TUNGURAHUA,Abastecimiento de kits de ropa,Camión FedEx,DP-17,200
+18,TUNGURAHUA,Stock de kits de ropa,No se transporta,,0
+19,ZAMORA CHINCHIPE,Abastecimiento de kits de ropa,Camión FedEx,DP-07,200
+19,ZAMORA CHINCHIPE,Lavadoras pendientes de retirar,Camión FedEx,B-UIO,1
+19,ZAMORA CHINCHIPE,Stock de kits de ropa,No se transporta,,100
+21,SUCUMBÍOS,Abastecimiento de kits de ropa,No se transporta,,0
+21,SUCUMBÍOS,Stock de kits de ropa,No se transporta,,1134
+22,ORELLANA,Abastecimiento de kits de ropa,Camión FedEx,DP-17,200
+22,ORELLANA,Lavadoras pendientes de retirar,Camión FedEx,B-UIO,1
+22,ORELLANA,Pedido de direcciones provinciales,Camión FedEx,B-UIO,51
+22,ORELLANA,Stock de kits de ropa,No se transporta,,0
+23,SANTO DOMINGO DE LOS TSÁCHILAS,Abastecimiento de kits de ropa,Camión FedEx,DP-17,500
+23,SANTO DOMINGO DE LOS TSÁCHILAS,Artículo SENAE,Camión FedEx,B-GYE,1305
+23,SANTO DOMINGO DE LOS TSÁCHILAS,Artículo SENAE,Camión FedEx,B-UIO,1077
+23,SANTO DOMINGO DE LOS TSÁCHILAS,Lavadoras pendientes de retirar,Camión FedEx,B-UIO,2
+23,SANTO DOMINGO DE LOS TSÁCHILAS,Stock de kits de ropa,No se transporta,,150
+24,SANTA ELENA,Artículo SENAE,Camión FedEx,B-GYE,1350
+24,SANTA ELENA,Artículo SENAE,Camión FedEx,B-UIO,1056
+24,SANTA ELENA,Kit de ropa enviado,Ya enviado,,500
+24,SANTA ELENA,Stock de kits de ropa,No se transporta,,91

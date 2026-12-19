@@ -1,0 +1,20 @@
+fecha_corte,hora_corte,n,cod_prov,provincia_dpa,centro,agua_envases,kits_alimentos,toldos,stock_total,agua_en_traslado,kits_en_traslado,toldos_en_traslado,total_en_traslado,agua_salida,kits_salida,toldos_salida,total_salida
+2026-12-19,11:25,1,01,AZUAY,Cuenca,0,9,0,9,0,0,0,0,0,0,0,0
+2026-12-19,11:25,7,06,CHIMBORAZO,Riobamba (Dirección Provincial),16,0,0,16,0,0,0,0,0,0,0,0
+2026-12-19,11:25,9,18,TUNGURAHUA,Ambato (Mariano Castillo),1,0,0,1,0,0,0,0,0,0,0,0
+2026-12-19,11:25,10,18,TUNGURAHUA,Ambato (Pareja Diezcanseco),1,0,0,1,0,0,0,0,0,0,0,0
+2026-12-19,11:25,18,09,GUAYAS,El Empalme,2,6,0,8,0,0,0,0,0,0,0,0
+2026-12-19,11:25,19,23,SANTO DOMINGO DE LOS TSÁCHILAS,Santo Domingo,19,18,0,37,0,0,0,0,0,0,0,0
+2026-12-19,11:25,22,07,EL ORO,Pasaje,2,0,0,2,0,0,0,0,0,0,0,0
+2026-12-19,11:25,26,11,LOJA,Loja,0,45,0,45,0,0,0,0,0,0,0,0
+2026-12-19,11:25,29,12,LOS RÍOS,Quevedo,213,1,0,214,0,0,0,0,0,0,0,0
+2026-12-19,11:25,31,19,ZAMORA CHINCHIPE,Yantzaza,30,0,0,30,0,0,0,0,0,0,0,0
+2026-12-19,11:25,32,15,NAPO,Tena,1,0,0,1,0,0,0,0,0,0,0,0
+2026-12-19,11:25,34,16,PASTAZA,Puyo,0,8,0,8,0,0,0,0,0,0,0,0
+2026-12-19,11:25,35,17,PICHINCHA,Quito,3,0,0,3,0,0,0,0,0,0,0,0
+2026-12-19,11:25,36,17,PICHINCHA,Quito Sur,2,0,5,7,0,0,0,0,0,0,0,0
+2026-12-19,11:25,37,17,PICHINCHA,Quito Norte,6,0,0,6,0,0,0,0,0,0,0,0
+2026-12-19,11:25,50,13,MANABÍ,Portoviejo,1056,0,0,1056,0,0,0,0,1364,150,0,1514
+2026-12-19,11:25,51,13,MANABÍ,Bahía de Caráquez,0,0,0,0,260,50,0,310,0,0,0,0
+2026-12-19,11:25,52,13,MANABÍ,Chone,0,0,0,0,864,50,0,914,0,0,0,0
+2026-12-19,11:25,53,13,MANABÍ,Manta,335,80,0,415,240,50,0,290,0,0,0,0
