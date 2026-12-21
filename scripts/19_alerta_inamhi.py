@@ -8,6 +8,9 @@ from shapely.geometry import mapping, shape
 
 raiz, base = pathlib.Path(sys.argv[1]), sys.argv[2]
 F = json.load(open(base, encoding='utf-8-sig'))['features']
+sin = [f for f in F if not f['properties'].get('level')]  # zonas sin nivel (en el mapa del INAMHI van en blanco): no tienen advertencia
+if sin: print(len(sin), 'zonas sin nivel, se omiten')
+F = [f for f in F if f['properties'].get('level')]
 P = F[0]['properties']
 assert len({(f['properties']['no'], f['properties']['start'], f['properties']['end']) for f in F}) == 1, 'hay más de una advertencia'
 NIV = ['Muy Alto', 'Alto', 'Medio']
