@@ -6,11 +6,10 @@
 <meta name="robots" content="noindex">
 <title>Revisión · Sistema de Monitoreo Territorial de la Respuesta Institucional – MTDH</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/estilos.css?v=20261222c">
-<link rel="stylesheet" href="assets/css/acopio.css?v=20261222c">
+<link rel="stylesheet" href="assets/css/estilos.css?v=20261222d">
+<link rel="stylesheet" href="assets/css/acopio.css?v=20261222d">
 </head>
 <!-- generado por scripts/20_revision.py a partir de index.html: no editar a mano -->
 <body class="panel-abierto info-abierta en-inicio sin-tr">
@@ -146,24 +145,13 @@
       <p class="note">También puede hacer clic en un punto del mapa para ponerlo como destino.</p>
     </section>
 
-    <section class="card" data-en="cap">
-      <h2><span class="dot"></span>Selección por polígono</h2>
-      <div class="btns2">
-        <button class="btn btn-outline sm" id="btnPoli" title="Clic en el mapa para cada vértice; clic en el primero para cerrar">
-          <svg viewBox="0 0 24 24"><path d="M4 7l6-4 10 5-3 11-11 1z"/></svg>Polígono</button>
-        <button class="btn btn-outline sm" id="btnRect" title="Arrastre en el mapa">
-          <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/></svg>Rectángulo</button>
-      </div>
-      <button class="btn btn-outline sm full" id="btnQuitarPoli" disabled style="margin-top:6px">Quitar selección</button>
-      <p class="note" id="notaPoli" style="margin-top:8px">Dibuje un área para seleccionar los puntos que contiene. Se combina con los filtros territoriales y la descarga.</p>
-    </section>
-
     <section class="card">
       <h2><span class="dot"></span>Capas</h2>
       <div data-en="cap">
         <label class="chk"><input type="checkbox" id="cCentros" checked><span class="pt pt-stock"></span>Centros de acopio<b class="n" id="nCentros"></b></label>
         <label class="chk"><input type="checkbox" id="cBodegas"><span class="pt pt-par"></span>Bodegas<b class="n" id="nBodegas"></b></label>
         <label class="chk"><input type="checkbox" id="cDirecciones"><span class="pt pt-ent"></span>Direcciones provinciales<b class="n" id="nDirecciones"></b></label>
+        <label class="chk"><input type="checkbox" id="cCoro" checked><span class="sw" style="background:linear-gradient(90deg,#D3CEF2,#A297E0,#6A5CC0);border-color:#6A5CC0"></span>Stock total por territorio</label>
         <p class="note">Las bodegas y direcciones provinciales se suman a los totales solo si las marca.</p>
         <hr class="sep">
       </div>
@@ -174,7 +162,6 @@
       <h2><span class="dot"></span>Mapa base</h2>
       <div class="seg" id="segBase">
         <button class="seg-btn active" data-base="osm">OpenStreetMap</button>
-        <button class="seg-btn" data-base="calles">Calles</button>
         <button class="seg-btn" data-base="oscuro">Oscuro</button>
         <button class="seg-btn" data-base="sat">Satélite</button>
       </div>
@@ -236,16 +223,16 @@
   <footer class="pie" id="pie">
     <button class="pie-barra" id="btnPie" aria-expanded="false">
       <span class="pie-tit">Fuentes:</span>
-      <span class="pie-res">MTDH, bases al 19/12/2026 · <span class="otro">SNGR, SitRep 142 · </span>INAMHI · MAG · DPA 2026 MDG · OpenStreetMap</span>
+      <span class="pie-res">MTDH, bases al 22/12/2026 · <span class="otro">SNGR, SitRep 142 · </span>INAMHI · MAG · DPA 2026 MDG · OpenStreetMap</span>
       <span class="pie-tit">Notas técnicas:</span>
-      <span class="pie-res"><span class="otro">Cada módulo tiene su propia fecha de corte · Mínimo referencial: <span class="p-min">100</span> kits por provincia</span><span class="solo-uno">Los bienes en traslado no se suman al stock<span class="tr"> · Transporte, corte 11/12/2026</span></span></span>
+      <span class="pie-res"><span class="otro">Cada módulo tiene su propia fecha de corte · Mínimo referencial: <span class="p-min">100</span> kits por provincia</span><span class="solo-uno">Stock = ingresos − egresos<span class="tr"> · Transporte, corte 11/12/2026</span></span></span>
       <span class="pie-ico">▲</span>
     </button>
     <div class="pie-cuerpo">
       <h5>Fuentes</h5>
       <ul>
         <li><b>Centros de acopio:</b> Ministerio de Trabajo y Desarrollo Humano (MTDH), listado oficial «Punto Donaciones 2026» (53 centros, actualizado al 11 de diciembre de 2026), PDF «Puntos de Donación 2026» y matriz consolidada con codificación DPA.</li>
-        <li><b>Bienes en centros de acopio:</b> MTDH, aplicativo «Juntos ante el Fenómeno de El Niño», corte 19 de diciembre de 2026, 11:25.</li>
+        <li><b>Bienes en centros de acopio:</b> MTDH, aplicativo «Juntos ante el Fenómeno de El Niño», corte 22 de diciembre de 2026, 14:00.</li>
         <li class="tr"><b>Transporte:</b> MTDH, levantamiento de camionetas, camiones y furgonetas por dirección provincial y distrital (formulario Kobo, base final), corte 11 de diciembre de 2026.</li>
         <li class="otro"><b>Personas damnificadas y afectadas:</b> Secretaría Nacional de Gestión de Riesgos (SNGR), SitRep n.º 142 – Lluvias con incidencia del Evento El Niño, del 29 de agosto al 13 de diciembre de 2026, 10:30.</li>
         <li class="otro"><b>Stock comprometido:</b> MTDH, planificación de entregas de ayuda humanitaria (ENOS), corte 14 de diciembre de 2026, 19:51.</li>
@@ -260,7 +247,8 @@
       </ul>
       <h5>Notas técnicas</h5>
       <ul>
-        <li><b>Bienes en centros de acopio:</b> el total suma envases de agua, kits de alimentos y toldos. Los bienes en traslado van de un centro a otro: no son entregas a la población. Ya se descontaron del stock del centro de origen y aún no se suman al del destino; la salida y la entrada son los mismos bienes y se cuentan una sola vez.<span class="otro"> Es una fuente distinta del reporte de kits por provincia del módulo «Disponibilidad de bienes».</span> Cada número es el del listado oficial de centros; cuando varios se taparían, el mapa los separa y una línea los une a su ubicación. Todas las esferas tienen el mismo tamaño y el color indica si el centro tiene bienes; las cantidades están en el panel derecho. La curva une los dos centros del traslado; no es el recorrido por carretera.</li>
+        <li><b>Bienes en centros de acopio:</b> stock = ingresos − egresos. Los bienes se agrupan en agua, kits de alimentos, alimentos no perecibles, vestimenta, enseres de cama, aseo, juguetes, toldos y otros; el total suma unidades de distinto tipo e incluye solo los bienes que tienen un grupo asignado. Los ingresos y egresos incluyen los traslados entre centros de acopio. El pastel muestra, de todo lo que ingresó, qué porcentaje egresó y qué porcentaje sigue en stock.<span class="otro"> Es una fuente distinta del reporte de kits por provincia del módulo «Disponibilidad de bienes».</span></li>
+        <li><b>Mapa de centros de acopio:</b> cada número es el del listado oficial; cuando varios se taparían, el mapa los separa y una línea los une a su ubicación. Todas las esferas tienen el mismo tamaño y el color indica si el centro tiene bienes en stock. El color del territorio muestra el stock total de sus centros: por provincia y, al filtrar, por cantón o parroquia. Son cantidades absolutas, no tasas por habitante.</li>
         <li class="tr"><b>Transporte:</b> las cifras grandes suman solo los vehículos operativos; el detalle muestra disponibles, operativos y no operativos. Cada dirección se ubica en el cantón de su sede (las direcciones provinciales, en la capital provincial). Al elegir una parroquia se muestra el transporte de su cantón.</li>
         <li class="otro"><b>Personas afectadas y damnificadas:</b> categorías del SitRep de la SNGR; la suma de ambas son las personas impactadas, y el mapa coroplético puede mostrar la suma o cada categoría por separado. Son cifras acumuladas desde el 29 de agosto de 2026 y están sujetas a variación. El mapa muestra cantidades absolutas, no tasas por habitante.</li>
         <li class="otro"><b>Stock comprometido:</b> cantidades planificadas para entrega. Las parroquias urbanas se asignan a su cabecera cantonal (DPA 2026, MDG). El total suma unidades de distinto tipo (kits, botellas, electrodomésticos): para comparar territorios, elija un grupo.</li>
@@ -270,7 +258,6 @@
         <li class="otro"><b>Stock disponible:</b> kits disponibles según el reporte (stock inicial + ingresos − egresos). Puede diferir del stock de kits que consta en el registro de bienes SENAE, que es otra fuente.</li>
         <li class="otro"><b>Alertas de stock:</b> «Necesita adquirir kits», menos de <span class="p-min">100</span> kits disponibles; «Necesita redistribución», más de <span class="p-max">1.500</span> kits disponibles; entre ambos, «Stock suficiente». Son umbrales referenciales de gestión. El mapa, la matriz y los cuadros usan el mismo semáforo de la cobertura potencial.</li>
         <li class="otro"><b>Cobertura potencial:</b> kits disponibles ÷ kits requeridos × 100, con un máximo de 100 %. Como aún no hay un dato de kits requeridos, se puede elegir entre un mínimo referencial de <span class="p-min">100</span> kits por provincia, que no mide la necesidad real, o un kit por familia damnificada según el SitRep (estimación que no descuenta los kits ya entregados). Semáforo: déficit crítico (rojo), menos de 50 %; déficit parcial (tomate), de 50 % a menos de 100 %; disponibilidad suficiente (verde), 100 % y hasta <span class="p-max">1.500</span> kits disponibles; para redistribución (morado), 100 % y más de <span class="p-max">1.500</span> kits disponibles.</li>
-        <li>El área dibujada con «Selección por polígono» filtra solo los puntos<span class="otro"> del módulo «Capacidad institucional»</span>.</li>
         <li><b>Ruta óptima y ubicación:</b> la ruta se abre en Google Maps, que la calcula con el tráfico del momento. «Mi ubicación» usa el permiso del navegador; este mapa no guarda la posición.</li>
         <li><b>Exposición a amenazas:</b> un punto se considera expuesto cuando está a 200 m o menos de una zona de susceptibilidad baja, media, alta o muy alta; si hay varias, se registra la más alta. Se calcula con las capas originales de inundaciones y de movimientos en masa; no incluye la alerta meteorológica.</li>
         <li><b>«Sin evaluar»:</b> la capa de inundaciones no asigna categoría a gran parte de las zonas urbanas (las registra como «no aplicable»). En esos puntos no se puede afirmar que no haya exposición.</li>
@@ -286,9 +273,8 @@
 <div class="loading" id="loading"><div class="spinner"></div><span id="loadingTxt">Cargando datos…</span></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
-<script src="assets/js/app.js?v=20261222c"></script>
+<script src="assets/js/app.js?v=20261222d"></script>
 </body>
 </html>

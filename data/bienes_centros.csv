@@ -1,0 +1,135 @@
+n,tipo_bien,bien,ingresos,egresos,stock_total
+1,Agua,Agua (envases),351,0,351
+1,Kits de alimentos,Kits de alimentos,9,0,9
+2,Agua,Agua (envases),32,0,32
+2,Aseo,Papel higiénico,16,0,16
+2,Aseo,Pañales,100,0,100
+2,Aseo,Toallas,20,0,20
+4,Vestimenta,Kits de vestimenta,5,0,5
+4,Enseres de cama,Edredones,1,0,1
+4,Enseres de cama,Sábanas,2,0,2
+6,Agua,Agua (envases),10,0,10
+7,Agua,Agua (envases),16,0,16
+8,Agua,Agua (envases),486,0,486
+8,Kits de alimentos,Kits de alimentos,142,0,142
+8,Alimentos no perecibles,Aceite,24,0,24
+8,Alimentos no perecibles,Atún,31,0,31
+8,Alimentos no perecibles,Avena,12,0,12
+8,Alimentos no perecibles,Azúcar,16,0,16
+8,Alimentos no perecibles,Fideos,114,0,114
+8,Alimentos no perecibles,Otros alimentos,63,0,63
+8,Vestimenta,Botas de caucho,2,0,2
+8,Vestimenta,Ropa,109,0,109
+8,Aseo,Jabón,22,0,22
+8,Aseo,Papel higiénico,58,0,58
+8,Aseo,Pasta dental,6,0,6
+8,Aseo,Pañitos húmedos,5,0,5
+8,Otros,Repelente,1,0,1
+9,Agua,Agua (envases),89,0,89
+9,Kits de alimentos,Kits de alimentos,35,0,35
+9,Vestimenta,Kits de vestimenta,30,0,30
+9,Otros,Otros bienes,100,0,100
+9,Otros,Repelente,3,0,3
+10,Agua,Agua (envases),22,0,22
+10,Kits de alimentos,Kits de alimentos,5,0,5
+10,Vestimenta,Botas de caucho,2,0,2
+10,Vestimenta,Kits de vestimenta,10,0,10
+10,Aseo,Kits de aseo,4,0,4
+10,Otros,Otros bienes,100,0,100
+10,Otros,Repelente,3,0,3
+11,Kits de alimentos,Kits de alimentos,10,0,10
+13,Agua,Agua (envases),2438,0,2438
+13,Kits de alimentos,Kits de alimentos,11,0,11
+14,Agua,Agua (envases),318,0,318
+15,Agua,Agua (envases),64,0,64
+16,Kits de alimentos,Kits de alimentos,1,0,1
+17,Agua,Agua (envases),8,0,8
+18,Agua,Agua (envases),22,0,22
+18,Kits de alimentos,Kits de alimentos,8,0,8
+19,Agua,Agua (envases),69,0,69
+19,Kits de alimentos,Kits de alimentos,1,7,-6
+19,Vestimenta,Kits de vestimenta,6,0,6
+19,Aseo,Alcohol,24,0,24
+19,Aseo,Desinfectante,11,0,11
+19,Aseo,Jabón,4,0,4
+19,Aseo,Toallas,1,0,1
+20,Agua,Agua (envases),34,0,34
+20,Kits de alimentos,Kits de alimentos,1,0,1
+20,Vestimenta,Ropa,7,0,7
+20,Otros,Platos,1,0,1
+21,Agua,Agua (envases),9,0,9
+22,Agua,Agua (envases),10,0,10
+26,Agua,Agua (envases),315,0,315
+26,Kits de alimentos,Kits de alimentos,77,0,77
+26,Aseo,Kits de aseo,2,0,2
+26,Juguetes,Juguetes,20,0,20
+26,Otros,Otros bienes,80,0,80
+28,Agua,Agua (envases),770,0,770
+28,Alimentos no perecibles,Aceite,3,0,3
+28,Alimentos no perecibles,Atún,16,0,16
+28,Alimentos no perecibles,Avena,6,0,6
+28,Alimentos no perecibles,Azúcar,7,0,7
+28,Alimentos no perecibles,Fideos,11,0,11
+28,Alimentos no perecibles,Otros alimentos,43,0,43
+28,Vestimenta,Ropa,129,0,129
+28,Juguetes,Juguetes,72,0,72
+29,Agua,Agua (envases),803,803,0
+29,Kits de alimentos,Kits de alimentos,31,19,12
+29,Alimentos no perecibles,Otros alimentos,20,0,20
+29,Vestimenta,Calzado,5,0,5
+29,Vestimenta,Kits de vestimenta,22,0,22
+29,Vestimenta,Ropa,20,0,20
+29,Aseo,Pañales,10,0,10
+29,Aseo,Pañitos húmedos,1,0,1
+29,Juguetes,Juguetes,17,0,17
+29,Otros,Otros bienes,6,0,6
+30,Agua,Agua (envases),80,0,80
+31,Agua,Agua (envases),30,0,30
+32,Agua,Agua (envases),1,0,1
+33,Agua,Agua (envases),113,0,113
+33,Kits de alimentos,Kits de alimentos,1,0,1
+33,Vestimenta,Botas de caucho,3,0,3
+33,Vestimenta,Kits de vestimenta,8,0,8
+34,Agua,Agua (envases),414,0,414
+34,Vestimenta,Ropa,50,0,50
+35,Agua,Agua (envases),232,0,232
+36,Agua,Agua (envases),165,0,165
+36,Toldos,Toldos,5,0,5
+37,Agua,Agua (envases),567,0,567
+37,Kits de alimentos,Kits de alimentos,50,0,50
+39,Agua,Agua (envases),80,0,80
+40,Kits de alimentos,Kits de alimentos,25,0,25
+40,Vestimenta,Ropa,20,0,20
+41,Agua,Agua (envases),15,0,15
+41,Kits de alimentos,Kits de alimentos,12,0,12
+41,Vestimenta,Botas de caucho,6,0,6
+42,Agua,Agua (envases),36,0,36
+42,Otros,Repelente,12,0,12
+44,Agua,Agua (envases),167,0,167
+44,Alimentos no perecibles,Aceite,1,0,1
+44,Alimentos no perecibles,Atún,10,0,10
+44,Alimentos no perecibles,Avena,3,0,3
+44,Alimentos no perecibles,Fideos,5,0,5
+44,Alimentos no perecibles,Otros alimentos,24,0,24
+44,Vestimenta,Calzado,1,0,1
+44,Vestimenta,Medias,5,0,5
+44,Vestimenta,Ropa,150,0,150
+44,Aseo,Cepillos de dientes,2,0,2
+44,Aseo,Jabón,6,0,6
+44,Aseo,Papel higiénico,6,0,6
+44,Aseo,Pasta dental,1,0,1
+44,Aseo,Toallas,1,0,1
+44,Juguetes,Juguetes,1,0,1
+45,Agua,Agua (envases),8,0,8
+47,Agua,Agua (envases),89,0,89
+48,Agua,Agua (envases),5,0,5
+49,Agua,Agua (envases),24,0,24
+50,Agua,Agua (envases),2420,1604,816
+50,Kits de alimentos,Kits de alimentos,151,150,1
+51,Agua,Agua (envases),676,110,566
+51,Kits de alimentos,Kits de alimentos,77,0,77
+51,Toldos,Toldos,4,0,4
+52,Agua,Agua (envases),890,864,26
+52,Kits de alimentos,Kits de alimentos,186,50,136
+53,Agua,Agua (envases),675,575,100
+53,Kits de alimentos,Kits de alimentos,80,0,80

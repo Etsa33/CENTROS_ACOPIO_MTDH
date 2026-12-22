@@ -48,8 +48,6 @@ input[type=search]:focus{border-color:var(--azul);box-shadow:0 0 0 3px rgba(69,6
 #kpis{grid-template-columns:repeat(2,1fr)}
 #kpis>.kpi:last-child:nth-child(odd){grid-column:1/-1}
 #kpis .kpi-v{font-size:18px}
-/* selección por polígono */
-.btns2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .btn.sm svg{width:14px;height:14px}
 
 /* agrupación de puntos (markercluster) en colores MTDH */
@@ -123,7 +121,7 @@ body.panel-abierto .hamb span:nth-child(2){opacity:1}
 .vb-lb{font-size:8.5px;overflow-wrap:normal;word-break:normal;hyphens:none}
 .mov-tot.uno{grid-template-columns:1fr}
 
-/* mapa base: cuatro opciones en 2 x 2 */
+/* mapa base */
 #segBase{display:grid;grid-template-columns:1fr 1fr;gap:2px}
 /* mapa oscuro: centros en amarillo con borde blanco para que contrasten */
 .base-oscura{background:#2b2b2f!important}
@@ -246,7 +244,6 @@ body.en-inicio .escena{position:absolute;inset:0;z-index:-1;visibility:hidden}
 .al-g p{margin:0 0 4px;font-size:10.5px;color:var(--tx-2)}
 .it .sem{margin-right:6px}
 .kpi.rojo{background:#fff;color:#B3121A;border:2px solid #E04A55}
-.kpi.tomate{background:#fff;color:#B85309;border:2px solid #F48B34}
 .kpi.morado{background:#fff;color:#7A3E9D;border:2px solid #B57EDC}
 .kpi.verde{background:#fff;color:#1F7A45;border:2px solid #45AD6F}
 @media (max-width:760px){.mod-lista{grid-template-columns:1fr;grid-template-rows:none;gap:12px;flex:none;max-height:none}.mod-c b{font-size:17px}.mod-c span{font-size:13.5px}.mod-t,.mod-t:nth-child(n+4){grid-column:auto;flex-direction:row}.mod-ic,.mod-t:nth-child(n+4) .mod-ic{flex:0 0 84px}.mod-ic svg{width:40px;height:40px}.inicio h2{font-size:26px}.ini-cont{padding-top:24px}}
@@ -262,18 +259,15 @@ body.en-inicio .escena{position:absolute;inset:0;z-index:-1;visibility:hidden}
 /* centros de acopio con sus bienes (módulo Capacidad institucional) */
 .ec{background:none;border:0}.ec svg{display:block;overflow:visible}
 .esf-c.m{width:26px}
-.esf-s,.esf-t{width:18px;height:18px;box-shadow:0 0 0 1px rgba(59,15,107,.45)}
+.esf-s{width:18px;height:18px;box-shadow:0 0 0 1px rgba(59,15,107,.45)}
 .esf-s{background:radial-gradient(circle at 35% 30%,#CDB4F5,#6A2FB5 45%,#3B0F6B)}
-.esf-t{background:radial-gradient(circle at 35% 30%,#FFE9A8,#F5A000 45%,#A86400);box-shadow:0 0 0 1px rgba(168,100,0,.45)}
 .pt-stock{background:#6A2FB5;border:2px solid #fff;box-shadow:0 0 0 1px #6A2FB5}
-.pt-tras{background:#F5A000;border:2px solid #fff;box-shadow:0 0 0 1px #A86400}
-.pt-sin{width:10px;height:10px;background:#F3F3F6;border:1.5px solid #8A8A9A}
+.pt-sin{width:10px;height:10px;background:#F3F3F6;border:1.5px solid #6C63C7}
 .ln-guia{position:relative;width:20px;height:1.5px;background:#1F2330}
 .ln-guia::before{content:"";position:absolute;left:-2px;top:-2px;width:5.5px;height:5.5px;border-radius:50%;background:#ED1C26}
 .bie-tab tbody tr[data-n]{cursor:pointer}.bie-tab tbody tr[data-n]:hover{background:#f4f1fc}
 .bie-tab td:last-child{font-weight:800}
 .bie-tab .num{display:inline-block;min-width:20px;margin-right:5px;padding:1px 3px;border-radius:9px;background:#6A2FB5;color:#fff;font-size:9px;font-weight:800;text-align:center}
-.bie-tab.tra .num{background:#F5A000;color:#2B1A00}
 /* listado de centros por provincia (panel izquierdo) */
 #btnTodos{margin-top:8px}#btnTodos[hidden]{display:none}
 .nombres{max-height:380px;overflow-y:auto;margin:8px -4px 0;padding:0 4px}
@@ -284,15 +278,40 @@ body.en-inicio .escena{position:absolute;inset:0;z-index:-1;visibility:hidden}
 .nc:hover{background:#f4f1fc}.nc.sel{background:var(--azul-soft);box-shadow:inset 3px 0 0 var(--amarillo)}
 .nc span{min-width:0}.nc b{display:block;font-weight:600}.nc small{display:block;color:var(--tx-2);font-size:10px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nc.sel small{white-space:normal}
-.nc i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:9.5px;font-weight:500;color:#4B4F5C;background:#F3F3F6;box-shadow:inset 0 0 0 1.5px #8A8A9A}
-.nc i.s{background:#6A2FB5;color:#fff;font-weight:800;box-shadow:none}.nc i.t{background:#F5A000;color:#2B1A00;font-weight:800;box-shadow:none}
+.nc i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:9.5px;font-weight:500;color:#454193;background:#F5F3FC;box-shadow:inset 0 0 0 1.5px #6C63C7}
+.nc i.s{background:#6A2FB5;color:#fff;font-weight:800;box-shadow:none}
 /* solo el primer módulo: sin portada, pestañas ni textos de los demás */
 .un-modulo .modulos,.un-modulo .inicio,.un-modulo .otro,body:not(.un-modulo) .solo-uno{display:none}
 /* traslados entre centros */
-.esf-r{border-color:#F5A000;border-width:3px}
-.nc i.s.r{box-shadow:0 0 0 2.5px #F5A000}
-.ln-tras{width:22px;height:3px;background:#C46A00;border-radius:2px}
-.tras{margin:8px 0;padding:8px 8px 8px 22px;background:#FFF6DE;border-radius:8px;font-size:11px;line-height:1.4}
 .bie-res{margin:0 0 8px;padding:8px 10px;background:#EEE9F6;border-radius:8px;font-size:11.5px}.bie-res b{color:#4B1786}
 .sin-tr .tr,.sin-tr #transporte{display:none} /* transporte retirado */
-.esf-0{width:18px;height:18px;background:#F3F3F6;border:0;box-shadow:inset 0 0 0 1.5px #8A8A9A}
+.esf-0{width:18px;height:18px;background:#F5F3FC;border:1.6px solid #6C63C7;box-shadow:none}
+/* centro seleccionado: aro turquesa */
+.esf-sel{width:18px;height:18px;border-radius:50%;box-sizing:border-box;border:3px solid #00FFFF;box-shadow:0 0 0 1px #007C89;background:#fff}
+/* ingresos − egresos = stock */
+.resta{width:100%;border-collapse:collapse;margin:2px 0 8px;font-size:12px;font-variant-numeric:tabular-nums}
+.resta td{padding:4px 8px;color:#1F2330}.resta td:last-child{text-align:right;font-weight:700}
+.resta tr.t td{border-top:2px solid var(--azul);font-weight:800;color:#4B1786;background:#F4F1FC}
+/* desplegables de la ventana y del panel */
+details.mas{margin-top:8px}
+details.mas>summary{display:flex;align-items:center;justify-content:center;gap:7px;list-style:none;cursor:pointer;padding:6px 8px;border-radius:7px;color:var(--azul);background:var(--azul-soft);font-size:11.5px;font-weight:700}
+details.mas>summary::-webkit-details-marker,.gb summary::-webkit-details-marker{display:none}
+details.mas>summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+details.mas[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+details.mas>.resta{margin-top:8px}
+.caja-t{max-height:300px;overflow-y:auto;margin-top:6px}
+/* grupos de bienes */
+.gb{margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.gb-f{display:grid;grid-template-columns:1fr 44px 42px 44px;gap:4px;align-items:center;padding:5px 3px;border-bottom:1px solid #f1f0f7;font-size:11px;color:#1F2330}
+.gb-f b{text-align:right;font-weight:600}.gb-f b:last-child{font-weight:800}
+.gb-c{padding:2px 3px;font-size:9px;font-weight:700;color:#4b4f5c;border-bottom-color:#e6e4f3}.gb-c b,.gb-c b:last-child{font-weight:700}
+.gb summary{list-style:none;cursor:pointer;font-weight:700}.gb summary:hover{background:#f4f1fc}
+.gb summary>span{position:relative;padding-left:14px;line-height:1.25}.gb summary>span::before{content:"";position:absolute;left:1px;top:4px;width:5px;height:5px;border:solid var(--azul);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}
+.gb details[open]>summary>span::before{transform:rotate(45deg)}.gb details[open]>summary{background:#EEE9F6}
+.gb-d{padding-left:17px;color:#4b4f5c;background:#FAF9FE}
+.gb-t{border-top:1px solid #d9d6ea;border-bottom:0}.gb-t span,.gb-t b{font-weight:800}
+/* pastel de egresos y stock */
+.pastel{display:flex;align-items:center;gap:10px;margin:2px 0 10px}.pastel svg{flex:none}.pastel>div{flex:1;min-width:0}
+.pastel p{margin:0 0 5px;font-size:10.5px;font-weight:700;color:#4b4f5c}
+.pa-f{display:grid;grid-template-columns:10px 1fr auto 40px;gap:5px;white-space:nowrap;align-items:center;padding:2px 0;font-size:11.5px;color:#1F2330}
+.pa-f i{width:10px;height:10px;border-radius:2px}.pa-f small{text-align:right;color:var(--tx-2);font-size:10.5px}
