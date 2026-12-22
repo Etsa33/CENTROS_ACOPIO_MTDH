@@ -170,7 +170,7 @@
     const v = vista(), es = (x) => (campo === 'par' ? x.cod_poligono || x.cod_parroquia : x[campo]) === k, uno = (L) => L.find((x) => x.cod_prov === k);
     const fin = (partes, vacio = 'Sin datos') => ({ hay: partes.length > 0, txt: partes.length ? `${partes.join('<br>')}<br><i>clic para filtrar</i>` : vacio });
     if (v === 'cap') {
-      const P = CAP.filter(es), n = (t) => P.filter((x) => x.tipo === t).length, ve = campo === 'par' ? [] : TRANS.filter(es);
+      const P = CAP.filter((x) => incluye(x.tipo) && es(x)), n = (t) => P.filter((x) => x.tipo === t).length, ve = campo === 'par' ? [] : TRANS.filter(es);
       const c = n('Centro de acopio'), b = n('Bodega'), d = n('Dirección provincial');
       const nn = new Set(P.map((x) => x.n)), st = STOCK.filter((x) => x.ns.some((q) => nn.has(q))), su = sumaN(st, 'stock_total'), tt = sumaN(st, 'total_en_traslado');
       return fin([c && `${c} centro(s) de acopio`, su && `<b>${nf.format(su)} bienes en stock</b>`, tt && `${nf.format(tt)} bienes en traslado`, b && `${b} bodega(s)`, d && `${d} dirección provincial`, ve.length && `${nf.format(sumaN(ve, 'operativos'))} vehículo(s) operativo(s)`].filter(Boolean));
@@ -199,10 +199,13 @@
     }
     return s;
   }
+  // bodegas y direcciones provinciales entran en los totales, listados y descargas solo si se marcan en «Capas»
+  const incluye = (tipo) => (tipo === 'Bodega' ? $('cBodegas').checked : tipo === 'Dirección provincial' ? $('cDirecciones').checked : true);
+  const tiposVer = () => ['centros de acopio', ...(incluye('Bodega') ? ['bodegas'] : []), ...(incluye('Dirección provincial') ? ['direcciones provinciales'] : [])].join(', ').replace(/, ([^,]*)$/, ' y $1');
   function filtrados(tipo, sinCentro) { // puntos de capacidad institucional dentro del filtro, la búsqueda y el área dibujada
     const t = norm(estado.txt), pol = poligonoSel();
     const anillo = estado.poli && estado.poli.getLatLngs()[0];
-    return CAP.filter((c) => (!tipo || c.tipo === tipo) && (sinCentro || !estado.cen || c.n === estado.cen) && enProvCan(c) &&
+    return CAP.filter((c) => (tipo ? c.tipo === tipo : incluye(c.tipo)) && (sinCentro || !estado.cen || c.n === estado.cen) && enProvCan(c) &&
       (!estado.par || (c.tipo === 'Centro de acopio' ? parKey(c) === estado.par : c.cod_parroquia === pol)) &&
       (!t || norm([c.nombre, c.direccion, c.ciudad, c.parroquia_pdf, c.parroquia_dpa, c.canton_dpa, c.prov_distrito, c.provincia_dpa, c.responsable].join(' ')).includes(t)) &&
       (!anillo || dentro(c.lat, c.lon, anillo)));
@@ -323,7 +326,7 @@
       (c ? `<defs><radialGradient id="gc-${tipoE}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${c[0]}"/><stop offset=".45" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient></defs>` : '') +
       (sel ? `<circle r="${r + (recibe ? 5 : 3)}" fill="none" stroke="#ED1C26" stroke-width="3"/>` : '') +
       (recibe ? `<circle r="${r + 1.8}" fill="none" stroke="#F5A000" stroke-width="3.6"/>` : '') +
-      `<circle r="${r}" fill="${c ? `url(#gc-${tipoE})` : '#F3F3F6'}" stroke="${c ? '#fff' : '#8A8A9A'}" stroke-width="${c ? 1.5 : 0.8}"/>` +
+      `<circle r="${r}" fill="${c ? `url(#gc-${tipoE})` : '#F3F3F6'}" stroke="${c ? '#fff' : '#8A8A9A'}" stroke-width="1.5"/>` +
       `<text y="${fs * 0.36}" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="${fs}" font-weight="${c ? 800 : 500}" fill="${c ? c[3] : '#4B4F5C'}">${txt}</text></svg>`;
   }
   const tipoE = (s) => (s ? (s.stock_total ? 's' : 't') : '');
@@ -419,7 +422,7 @@
   }
   function pintarDetalle() {
     const c = CAP.find((x) => x.id === estado.det);
-    if (!c) { $('detalle').innerHTML = '<p class="empty">Haga clic en un centro de acopio, bodega o dirección provincial para ver su horario, responsable y exposición a amenazas.</p>'; return; }
+    if (!c) { $('detalle').innerHTML = '<p class="empty">Haga clic en un punto del mapa para ver su horario, responsable y exposición a amenazas.</p>'; return; }
     const f = (k, v) => (v ? `<dt>${k}</dt><dd>${v}</dd>` : '');
     const enRio = c.tipo === 'Centro de acopio' && !c.stock && stockDe(c.n);
     $('detalle').innerHTML = `<div class="det"><h3>${c.n ? `${c.n}. ` : ''}${esc(c.nombre)}</h3><p class="tp">${esc(titulo(c.canton_dpa))} · ${esc(titulo(c.provincia_dpa))}</p>${c.tipo !== 'Centro de acopio' ? '' : c.stock ? tablaBienes(c.stock) + trasHtml(c.n) : `<p class="note" style="margin-bottom:8px">${enRio ? `Riobamba registra ${nf.format(enRio.stock_total)} bienes; la fuente no precisa en cuál de sus tres centros.` : 'Sin bienes registrados.'}</p>`}<dl>` +
@@ -547,15 +550,16 @@
     const lista = filtrados(), n = (t) => lista.filter((c) => c.tipo === t).length, tr = TRANS.filter(enProvCan);
     const ve = (t) => sumaN(tr.filter((r) => tipo(r) === t), 'operativos');
     const st = stockSel(), sv = (k) => sumaN(st, k);
-    kpis([[sv('stock_total'), 'Bienes en stock en centros de acopio'], [sv('total_en_traslado'), 'Bienes en traslado, por recibir', 'tomate'], [n('Centro de acopio'), 'Centros de acopio'], [st.filter((s) => s.stock_total).length, 'Centros de acopio con stock', 'k2'], [n('Dirección provincial'), 'Direcciones provinciales', 'k2'], [n('Bodega'), 'Bodegas', 'k6'],
+    kpis([[sv('stock_total'), 'Bienes en stock en centros de acopio'], [sv('total_en_traslado'), 'Bienes en traslado, por recibir', 'tomate'], [n('Centro de acopio'), 'Centros de acopio'], [st.filter((s) => s.stock_total).length, 'Centros de acopio con stock', 'k2'], ...(incluye('Dirección provincial') ? [[n('Dirección provincial'), 'Direcciones provinciales', 'k2']] : []), ...(incluye('Bodega') ? [[n('Bodega'), 'Bodegas', 'k6']] : []),
       ...(VER_TRANSPORTE ? [[ve('camioneta'), 'Camionetas operativas', 'k3'], [ve('camion'), 'Camiones operativos', 'k3 k5'], [ve('furgoneta'), 'Furgonetas operativas', 'k6']] : [])]);
     pintarNombres(); pintarDetalle(); pintarBienes(st, n('Centro de acopio')); if (VER_TRANSPORTE) pintarTransporte(tr);
-    const porCanton = !!estado.prov, base = CAP.filter(enProv), nom = new Map(), m = new Map();
+    const porCanton = !!estado.prov, base = CAP.filter((c) => incluye(c.tipo) && enProv(c)), nom = new Map(), m = new Map();
     base.forEach((c) => { const k = porCanton ? c.cod_canton : c.cod_prov; nom.set(k, titulo(porCanton ? c.canton_dpa : c.provincia_dpa)); m.set(k, (m.get(k) || 0) + 1); });
-    $('titBarras').textContent = porCanton ? 'Puntos por cantón' : 'Puntos por provincia';
+    $('titBarras').textContent = `${tiposVer() === 'centros de acopio' ? 'Centros de acopio' : 'Puntos'} por ${porCanton ? 'cantón' : 'provincia'}`;
+    $('titLista').textContent = tiposVer() === 'centros de acopio' ? 'Listado de centros de acopio' : 'Listado de puntos';
     $('totBarras').textContent = `Total: ${nf.format(base.length)}`;
     $('barras').innerHTML = barras([...m].sort((a, b) => b[1] - a[1] || nom.get(a[0]).localeCompare(nom.get(b[0]), 'es')).map(([k, v]) => [k, nom.get(k), v, '#454193']), porCanton ? estado.can : estado.prov) +
-      '<p class="note">Suma centros de acopio, bodegas y direcciones provinciales.</p>';
+      (tiposVer() === 'centros de acopio' ? '' : `<p class="note">Suma ${tiposVer()}.</p>`);
     document.querySelectorAll('#barras .bar').forEach((b) => (b.onclick = () => { const a = porCanton ? 'can' : 'prov'; fijar(a, b.dataset.k === estado[a] ? '' : b.dataset.k); }));
     $('totLista').textContent = `Total: ${nf.format(lista.length)}`;
     const cl = { Bodega: 'pt-par', 'Dirección provincial': 'pt-ent' }, clase = (c) => cl[c.tipo] || (c.stock ? (c.stock.stock_total ? 'pt-stock' : 'pt-tras') : 'pt-sin');
@@ -848,7 +852,7 @@
   }
   // abre un punto desde el panel derecho
   function abrirPunto(id) {
-    if (vista() === 'cap' && !mkPunto.has(id)) { const c = $(id.startsWith('B-') ? 'cBodegas' : 'cDirecciones'); if (!c.checked) { c.checked = true; pintarPuntosEntrega(); pintarLeyenda(); } }
+    if (vista() === 'cap' && !mkPunto.has(id)) { const c = $(id.startsWith('B-') ? 'cBodegas' : 'cDirecciones'); if (!c.checked) { c.checked = true; actualizar(false); } }
     const m = mkPunto.get(id) || mkExtra.get(id); if (!m) return;
     map.closePopup();
     map.flyTo(m.getLatLng(), Math.max(map.getZoom(), 9), { duration: 0.6 });
@@ -1188,7 +1192,7 @@
         const p = k === 'advertencia' && d.datos.features[0].properties;
         return p ? `${d.fuente} n.º ${p.no} (vigencia: ${fechaHora(p.start)} – ${fechaHora(p.end)}${vencida(p) ? ', VENCIDA' : ''})` : d.fuente;
       });
-      const fte = { cap: `MTDH, centros de acopio, bodegas y direcciones provinciales (bases al 15/12/2026)${VER_TRANSPORTE ? '; transporte (corte 11/12/2026)' : ''}${STOCK.length ? `; bienes en centros de acopio, aplicativo «Juntos ante el Fenómeno de El Niño» (corte ${corteStock()})` : ''}`, dem: `SNGR, SitRep n.º ${DEMANDA[0]?.sitrep} (corte ${fecha(DEMANDA[0]?.fecha_corte)}) y MTDH, registro de entregas ENOS (24/09 al 14/12/2026)`,
+      const fte = { cap: `MTDH, ${tiposVer()} (bases al 15/12/2026)${VER_TRANSPORTE ? '; transporte (corte 11/12/2026)' : ''}${STOCK.length ? `; bienes en centros de acopio, aplicativo «Juntos ante el Fenómeno de El Niño» (corte ${corteStock()})` : ''}`, dem: `SNGR, SitRep n.º ${DEMANDA[0]?.sitrep} (corte ${fecha(DEMANDA[0]?.fecha_corte)}) y MTDH, registro de entregas ENOS (24/09 al 14/12/2026)`,
         comp: 'MTDH, planificación de entregas ENOS (corte 14/12/2026)', senae: 'MTDH, registro de bienes y matriz de movilización (corte 15/12/2026)', disp: 'MTDH, reporte de kits disponibles (15/12/2026)',
         desp: 'MTDH, matriz de movilización (corte 15/12/2026)',
         bre: `MTDH, reporte de kits disponibles (15/12/2026); ${reqFam() ? `requeridos: 1 kit por familia damnificada, SNGR, SitRep n.º ${DEMANDA[0]?.sitrep}` : `mínimo referencial de ${MIN_KITS} kits por provincia`}` }[vista()];
@@ -1299,7 +1303,7 @@
       const ncol = cols.length;
       const borde = { style: 'thin', color: { argb: 'FFB9A9DA' } };
       const bordes = { top: borde, left: borde, bottom: borde, right: borde };
-      ws.getCell(1, 1).value = 'Capacidad institucional: centros de acopio, bodegas y direcciones provinciales – MTDH';
+      ws.getCell(1, 1).value = `Capacidad institucional: ${tiposVer()} – MTDH`;
       ws.getCell(1, 1).font = { name: 'Arial', size: 14, bold: true, color: { argb: AZUL } };
       const amb = $('ambito').innerText.split(/\n+/).map((s) => s.replace(/^·\s*/, '').trim()).filter(Boolean).join(' · ');
       ws.getCell(2, 1).value = `Fuentes: MTDH, bases al 15/12/2026; codificación DPA 2026 (MDG). Coordenadas WGS84 (EPSG:4326). Selección: ${amb}${estado.cen ? ` · centro de acopio n.º ${estado.cen}` : ''}${estado.txt ? ` · búsqueda «${estado.txt}»` : ''}. Descargado: ${new Date().toLocaleDateString('es-EC')}.`;
@@ -1450,7 +1454,10 @@
     $('fPar').onchange = () => fijar('par', $('fPar').value);
     let t; $('fTxt').oninput = () => { clearTimeout(t); t = setTimeout(() => { estado.txt = $('fTxt').value.trim(); estado.cen = null; actualizar(true); }, 250); };
     $('cEntr').onchange = () => { pintarEntregas(); pintarLeyenda(); };
-    ['cCentros', 'cBodegas', 'cDirecciones'].forEach((id) => ($(id).onchange = () => actualizar(false)));
+    ['cCentros', 'cBodegas', 'cDirecciones'].forEach((id) => ($(id).onchange = () => {
+      const p = PUNTOS.find((x) => x.id === estado.det); if (p && !incluye(p.tipo)) { estado.det = ''; map.closePopup(); } // el punto elegido deja de mostrarse
+      actualizar(false); pintarNotaPoli();
+    }));
     document.querySelectorAll('#modulos [data-mod]').forEach((b) => (b.onclick = () => (location.hash = b.dataset.mod)));
     $('btnInicio').onclick = () => (location.hash = 'inicio');
     $('fReq').options[0].textContent = `Mínimo de ${MIN_KITS} por provincia`; $('fReq').onchange = () => { estado.req = $('fReq').value; cambiarVista(); };

@@ -267,7 +267,7 @@ body.en-inicio .escena{position:absolute;inset:0;z-index:-1;visibility:hidden}
 .esf-t{background:radial-gradient(circle at 35% 30%,#FFE9A8,#F5A000 45%,#A86400);box-shadow:0 0 0 1px rgba(168,100,0,.45)}
 .pt-stock{background:#6A2FB5;border:2px solid #fff;box-shadow:0 0 0 1px #6A2FB5}
 .pt-tras{background:#F5A000;border:2px solid #fff;box-shadow:0 0 0 1px #A86400}
-.pt-sin{width:10px;height:10px;background:#F3F3F6;border:1px solid #8A8A9A}
+.pt-sin{width:10px;height:10px;background:#F3F3F6;border:1.5px solid #8A8A9A}
 .ln-guia{position:relative;width:20px;height:1.5px;background:#1F2330}
 .ln-guia::before{content:"";position:absolute;left:-2px;top:-2px;width:5.5px;height:5.5px;border-radius:50%;background:#ED1C26}
 .bie-tab tbody tr[data-n]{cursor:pointer}.bie-tab tbody tr[data-n]:hover{background:#f4f1fc}
@@ -284,7 +284,7 @@ body.en-inicio .escena{position:absolute;inset:0;z-index:-1;visibility:hidden}
 .nc:hover{background:#f4f1fc}.nc.sel{background:var(--azul-soft);box-shadow:inset 3px 0 0 var(--amarillo)}
 .nc span{min-width:0}.nc b{display:block;font-weight:600}.nc small{display:block;color:var(--tx-2);font-size:10px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nc.sel small{white-space:normal}
-.nc i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:9.5px;font-weight:500;color:#4B4F5C;background:#F3F3F6;box-shadow:inset 0 0 0 1px #8A8A9A}
+.nc i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:9.5px;font-weight:500;color:#4B4F5C;background:#F3F3F6;box-shadow:inset 0 0 0 1.5px #8A8A9A}
 .nc i.s{background:#6A2FB5;color:#fff;font-weight:800;box-shadow:none}.nc i.t{background:#F5A000;color:#2B1A00;font-weight:800;box-shadow:none}
 /* solo el primer módulo: sin portada, pestañas ni textos de los demás */
 .un-modulo .modulos,.un-modulo .inicio,.un-modulo .otro,body:not(.un-modulo) .solo-uno{display:none}
@@ -295,4 +295,4 @@ body.en-inicio .escena{position:absolute;inset:0;z-index:-1;visibility:hidden}
 .tras{margin:8px 0;padding:8px 8px 8px 22px;background:#FFF6DE;border-radius:8px;font-size:11px;line-height:1.4}
 .bie-res{margin:0 0 8px;padding:8px 10px;background:#EEE9F6;border-radius:8px;font-size:11.5px}.bie-res b{color:#4B1786}
 .sin-tr .tr,.sin-tr #transporte{display:none} /* transporte retirado */
-.esf-0{width:18px;height:18px;background:#F3F3F6;border:0;box-shadow:inset 0 0 0 1px #8A8A9A}
+.esf-0{width:18px;height:18px;background:#F3F3F6;border:0;box-shadow:inset 0 0 0 1.5px #8A8A9A}
