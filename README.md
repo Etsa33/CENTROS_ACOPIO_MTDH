@@ -15,7 +15,7 @@ La página abre en una portada con los cinco módulos.
 
 | Módulo (`#` en la dirección) | Qué muestra | Datos |
 |---|---|---|
-| Capacidad institucional (`#cap`) | Los 53 centros de acopio numerados, con esferas donde hay bienes en stock o en traslado y su resumen de cantidades; bodegas y direcciones provinciales; a la derecha, horario, responsable, exposición y alerta INAMHI del punto | `centros_acopio.geojson`, `stock_centros.csv`, `puntos_entrega.geojson`, `responsables.csv` |
+| Capacidad institucional (`#cap`) | Los 53 centros de acopio numerados, con esferas donde hay bienes en stock o en traslado y su resumen de cantidades; bodegas y direcciones provinciales, que entran en los totales, listados y descargas solo si se marcan en «Capas»; a la derecha, horario, responsable, exposición y alerta INAMHI del punto | `centros_acopio.geojson`, `stock_centros.csv`, `puntos_entrega.geojson`, `responsables.csv` |
 | Asistencia humanitaria entregada (`#dem`) | Coropleta de personas damnificadas y afectadas por provincia, juntas o por separado (SitRep SNGR), y esferas proporcionales con los kits entregados (provincia, cantón, parroquia); mes, origen, tipo y comparación con las familias damnificadas | `demanda_sitrep.csv`, `entregas_efectivas.csv` |
 | Disponibilidad de bienes (`#bie`) | Stock comprometido (provincia, cantón, parroquia), SENAE y stock disponible | `stock_comprometido.csv`, `articulos_senae*.csv`, `rutas_fedex.csv`, `stock_disponible.csv` |
 | Movilización y distribución (`#mov`) | Despachos FedEx programados con su cronograma y rutas con flechas | `rutas_fedex.csv` |

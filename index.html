@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/estilos.css?v=20261222b">
-<link rel="stylesheet" href="assets/css/acopio.css?v=20261222b">
+<link rel="stylesheet" href="assets/css/estilos.css?v=20261222c">
+<link rel="stylesheet" href="assets/css/acopio.css?v=20261222c">
 </head>
 <!-- un-modulo: se ve solo «Capacidad institucional», sin portada ni pestañas. Para volver a los 5 módulos, cambiar «un-modulo» por «en-inicio» -->
 <body class="panel-abierto info-abierta un-modulo sin-tr">
@@ -163,6 +163,7 @@
         <label class="chk"><input type="checkbox" id="cCentros" checked><span class="pt pt-stock"></span>Centros de acopio<b class="n" id="nCentros"></b></label>
         <label class="chk"><input type="checkbox" id="cBodegas"><span class="pt pt-par"></span>Bodegas<b class="n" id="nBodegas"></b></label>
         <label class="chk"><input type="checkbox" id="cDirecciones"><span class="pt pt-ent"></span>Direcciones provinciales<b class="n" id="nDirecciones"></b></label>
+        <p class="note">Las bodegas y direcciones provinciales se suman a los totales solo si las marca.</p>
         <hr class="sep">
       </div>
       <div id="capasAmenaza"></div>
@@ -198,8 +199,8 @@
     <section class="card" data-en="cap"><h2><span class="dot"></span>Punto seleccionado</h2><div id="detalle"></div></section>
     <section class="card" data-en="cap"><h2><span class="dot"></span>Bienes en centros de acopio</h2><div id="bienes"></div></section>
     <div id="transporte" data-en="cap"></div>
-    <section class="card" data-en="cap"><h2><span class="dot"></span><span id="titBarras">Puntos por provincia</span><b class="tot" id="totBarras"></b></h2><div id="barras"></div></section>
-    <section class="card" data-en="cap"><h2><span class="dot"></span>Listado de puntos<b class="tot" id="totLista"></b></h2><div id="lista" class="lista"></div></section>
+    <section class="card" data-en="cap"><h2><span class="dot"></span><span id="titBarras">Centros de acopio por provincia</span><b class="tot" id="totBarras"></b></h2><div id="barras"></div></section>
+    <section class="card" data-en="cap"><h2><span class="dot"></span><span id="titLista">Listado de centros de acopio</span><b class="tot" id="totLista"></b></h2><div id="lista" class="lista"></div></section>
 
     <!-- Asistencia humanitaria entregada -->
     <section class="card" data-en="dem"><h2><span class="dot"></span><span id="titDem"></span></h2><div id="barDem"></div></section>
@@ -287,6 +288,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
-<script src="assets/js/app.js?v=20261222b"></script>
+<script src="assets/js/app.js?v=20261222c"></script>
 </body>
 </html>
