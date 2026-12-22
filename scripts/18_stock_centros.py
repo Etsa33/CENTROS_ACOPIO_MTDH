@@ -1,44 +1,63 @@
-# Bienes y traslados de los centros de acopio (base «Base_geografica_centros_acopio_DD-MM-AAAA.xlsx», hojas Centros_mapa y Traslados_mapa)
-# -> data/stock_centros.csv y data/traslados_centros.csv
-# Uso: python -I scripts/18_stock_centros.py . <Base_geografica_centros_acopio.xlsx>
-# id_centro es el n.º del listado oficial (1 a 53). Un traslado aparece como salida en el origen y entrada en el destino: son los mismos bienes.
-import csv, json, pathlib, sys, unicodedata
-from datetime import datetime
-import openpyxl
+# Bienes de los centros de acopio: base del aplicativo en JSON (una fila por centro y código de bien)
+# -> data/stock_centros.csv (totales por centro) y data/bienes_centros.csv (detalle por grupo y bien)
+# Uso: python -I scripts/18_stock_centros.py . <Base_centros_acopio.json> "2026-12-22 14:00"
+# stock = ingresos - egresos. Los códigos «J26-…» no tienen nombre de bien: quedan fuera hasta tener el catálogo.
+import csv, json, pathlib, re, sys
+from collections import OrderedDict
 
-raiz, base = pathlib.Path(sys.argv[1]), sys.argv[2]
+ORDEN = ['Agua', 'Kits de alimentos', 'Alimentos no perecibles', 'Vestimenta', 'Enseres de cama', 'Aseo', 'Juguetes', 'Toldos', 'Otros']
+PENDIENTE = 'Por validar (J26)'
+# código (sin el _2, _3… final) -> (tipo_bien agregado, bien). Los códigos vienen cortados: donde no hay certeza va un nombre general
+CATALOGO = {
+    'AGUA': ('Agua', 'Agua (envases)'), 'KIT_ALIMENTOS': ('Kits de alimentos', 'Kits de alimentos'), 'DD_ALI_KIT_ALIMENTAC': ('Kits de alimentos', 'Kits de alimentos'),
+    'TOLDOS': ('Toldos', 'Toldos'), 'BOTAS': ('Vestimenta', 'Botas de caucho'), 'DD_VES_KIT_VESTIMENT': ('Vestimenta', 'Kits de vestimenta'),
+    'P_VESTIMENTA_ROPA': ('Vestimenta', 'Ropa'), 'P_VESTIMENTA_ZAPA': ('Vestimenta', 'Calzado'), 'P_VESTIMENTA_MEDI': ('Vestimenta', 'Medias'),
+    'DD_CAM_EDREDON': ('Enseres de cama', 'Edredones'), 'DD_CAM_SABANAS': ('Enseres de cama', 'Sábanas'), 'DD_JUGUETES': ('Juguetes', 'Juguetes'),
+    'KIT_ASEO': ('Aseo', 'Kits de aseo'), 'DD_ASE_KIT_ASEO': ('Aseo', 'Kits de aseo'), 'DD_ASE_ALCOHOL': ('Aseo', 'Alcohol'), 'DD_ASE_DESINFECTANTE': ('Aseo', 'Desinfectante'),
+    'DD_ASE_JABON': ('Aseo', 'Jabón'), 'P_ASEO_JABON_DE_B': ('Aseo', 'Jabón'), 'P_ASEO_JABON_DE_R': ('Aseo', 'Jabón'), 'DD_ASE_PANALES': ('Aseo', 'Pañales'),
+    'DD_ASE_PAPEL_HIGIENI': ('Aseo', 'Papel higiénico'), 'DD_ASE_TOALLAS': ('Aseo', 'Toallas'), 'P_ASEO_CEPILLOS_D': ('Aseo', 'Cepillos de dientes'),
+    'P_ASEO_PANITOS_HU': ('Aseo', 'Pañitos húmedos'), 'P_ASEO_PASTA_DENT': ('Aseo', 'Pasta dental'),
+    'P_ALIMENTACION_AC': ('Alimentos no perecibles', 'Aceite'), 'P_ALIMENTACION_AT': ('Alimentos no perecibles', 'Atún'), 'P_ALIMENTACION_AV': ('Alimentos no perecibles', 'Avena'),
+    'P_ALIMENTACION_AZ': ('Alimentos no perecibles', 'Azúcar'), 'P_ALIMENTACION_FI': ('Alimentos no perecibles', 'Fideos'),
+    'REPELENTE': ('Otros', 'Repelente'), 'DD_COC_PLATOS': ('Otros', 'Platos'), 'DD_OTROS': ('Otros', 'Otros bienes'),
+}
 NOM = {7: 'Riobamba (Dirección Provincial)', 9: 'Ambato (Mariano Castillo)', 10: 'Ambato (Pareja Diezcanseco)', 36: 'Quito Sur', 37: 'Quito Norte'}
-sin = lambda s: unicodedata.normalize('NFD', s).encode('ascii', 'ignore').decode().upper()
-wb = openpyxl.load_workbook(base, data_only=True)
-def hoja(h):
-    f = list(wb[h].iter_rows(values_only=True))
-    return [dict(zip(f[0], r)) for r in f[1:] if r[0]]
-def guardar(nombre, filas):
-    with open(raiz / 'data' / nombre, 'w', encoding='utf-8', newline='') as h:
-        w = csv.DictWriter(h, filas[0]); w.writeheader(); w.writerows(filas)
 
-centros = {f['properties']['n']: f['properties'] for f in json.loads((raiz / 'data/centros_acopio.geojson').read_text(encoding='utf-8-sig'))['features']}
-out = []
-for f in hoja('Centros_mapa'):
-    n = int(f['id_centro']); c = centros[n]; v = {}
-    assert f['codigo_centro'] == f'PD26-{n:03d}', f
-    assert sin(c['provincia_dpa']).startswith(sin(f['provincia'])) and sin(c['ciudad']) in sin(f['centro']), (f['centro'], c['ciudad'])
-    for o, d in (('stock', 'stock'), ('entrada', 'en_traslado'), ('salida', 'salida')):
-        p = [int(f[f'{o}_{q}'] or 0) for q in ('agua', 'kits', 'toldos', 'total')]
-        assert sum(p[:3]) == p[3], (n, o)
-        v |= dict(zip(('agua_envases', 'kits_alimentos', 'toldos', 'stock_total') if o == 'stock' else (f'agua_{d}', f'kits_{d}', f'toldos_{d}', f'total_{d}'), p))
-    k = f['corte'] if isinstance(f['corte'], datetime) else datetime.strptime(str(f['corte'])[:16], '%d/%m/%Y %H:%M')
-    out.append({'fecha_corte': k.strftime('%Y-%m-%d'), 'hora_corte': k.strftime('%H:%M'), 'n': n, 'cod_prov': c['cod_prov'], 'provincia_dpa': c['provincia_dpa'], 'centro': NOM.get(n, c['ciudad']), **v})
-assert len({o['n'] for o in out}) == len(out)
-tras = []
-for f in hoja('Traslados_mapa'):
-    if f['estado'] != 'ABIERTO': continue
-    a, b = (int(f[k][-3:]) for k in ('codigo_origen', 'codigo_destino')); q = [int(f[k] or 0) for k in ('agua', 'kits', 'toldos', 'total_pendiente')]
-    assert sum(q[:3]) == q[3] and a in centros and b in centros, f
-    tras.append({'origen': a, 'destino': b, 'fecha_despacho': f['fecha_despacho'].strftime('%Y-%m-%d'), 'agua': q[0], 'kits': q[1], 'toldos': q[2], 'total': q[3]})
-# el detalle de traslados debe cuadrar con las entradas y salidas de cada centro
-for o in out:
-    assert sum(t['total'] for t in tras if t['destino'] == o['n']) == o['total_en_traslado'], o
-    assert sum(t['total'] for t in tras if t['origen'] == o['n']) == o['total_salida'], o
-guardar('stock_centros.csv', out); guardar('traslados_centros.csv', tras)
-print(len(out), 'centros; stock', sum(o['stock_total'] for o in out), 'en', sum(o['stock_total'] > 0 for o in out), 'centros y', len({o['cod_prov'] for o in out if o['stock_total']}), 'provincias; traslado', sum(t['total'] for t in tras), out[0]['fecha_corte'], out[0]['hora_corte'])
+def clasificar(codigo):
+    if not codigo: return None
+    if codigo.startswith('J26-'): return PENDIENTE, codigo
+    k = re.sub(r'_\d+$', '', codigo)
+    if k in CATALOGO: return CATALOGO[k]
+    return ('Alimentos no perecibles', 'Otros alimentos') if k.startswith('P_ALIMENTACION') else ('Otros', 'Otros bienes')
+
+def main():
+    raiz, base, corte = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3].split()
+    filas = json.loads(pathlib.Path(base).read_text(encoding='utf-8-sig'))
+    centros = {f['properties']['n']: f['properties'] for f in json.loads((raiz / 'data/centros_acopio.geojson').read_text(encoding='utf-8-sig'))['features']}
+    tot, det = OrderedDict((n, [0, 0, 0]) for n in sorted(centros)), {}
+    for f in filas:
+        n = f['centro_id']; c = centros[n]
+        assert f['centro_codigo'] == f'PD26-{n:03d}', f
+        # códigos DPA: la base los trae sin el cero inicial; deben ser los mismos de la matriz validada
+        assert (f"{f['provincia_id']:02d}", f"{f['canton_id']:04d}", f"{f['parroquia_id']:06d}") == (c['cod_prov'], c['cod_canton'], c['cod_parroquia']), f
+        v = [f['total_ingreso'], f['total_egreso'], f['total_stock']]
+        assert v[0] - v[1] == v[2] and f['ingreso_directo'] + f['ingreso_traslado'] == v[0] and f['egreso_territorio'] + f['egreso_traslado'] == v[1], f
+        t = clasificar(f['grupo'])
+        if not t or t[0] == PENDIENTE: continue
+        for d in (tot[n], det.setdefault((n, *t), [0, 0, 0])):
+            for i in range(3): d[i] += v[i]
+    def guardar(nombre, L):
+        with open(raiz / 'data' / nombre, 'w', encoding='utf-8', newline='') as h:
+            w = csv.DictWriter(h, L[0]); w.writeheader(); w.writerows(L)
+    dpa = lambda c: {k: c[k] for k in ('cod_prov', 'provincia_dpa', 'cod_canton', 'canton_dpa', 'cod_parroquia', 'parroquia_dpa', 'cod_poligono')}
+    val = lambda v: dict(zip(('ingresos', 'egresos', 'stock_total'), v))
+    S = [{'fecha_corte': corte[0], 'hora_corte': corte[1], 'n': n, 'codigo': f'PD26-{n:03d}', 'centro': NOM.get(n, centros[n]['ciudad']), **dpa(centros[n]), **val(v)} for n, v in tot.items()]
+    B = [{'n': n, 'tipo_bien': t, 'bien': b, **val(v)} for (n, t, b), v in sorted(det.items(), key=lambda x: (x[0][0], ORDEN.index(x[0][1]), x[0][2]))]
+    guardar('stock_centros.csv', S); guardar('bienes_centros.csv', B)
+    s = lambda k: sum(x[k] for x in S)
+    assert all(s(k) == sum(b[k] for b in B) for k in ('ingresos', 'egresos', 'stock_total'))
+    print('ingresos', s('ingresos'), '- egresos', s('egresos'), '= stock', s('stock_total'), 'en', sum(x['stock_total'] > 0 for x in S), 'centros y', len({x['cod_prov'] for x in S if x['stock_total'] > 0}), 'provincias')
+    for t in ORDEN: print(f'  {t}:', *(sum(b[k] for b in B if b['tipo_bien'] == t) for k in ('ingresos', 'egresos', 'stock_total')))
+    print('  negativos:', [b for b in B if b['stock_total'] < 0])
+
+if __name__ == '__main__': main()

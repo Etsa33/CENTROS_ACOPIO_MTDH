@@ -7,7 +7,7 @@
 Plan de Actuación: Juntos ante el Fenómeno de El Niño. Mapa web (Leaflet, estático), demo para GitHub Pages
 antes de pasar al servidor institucional con usuario y contraseña.
 
-Elaboración: DGID – SGDE – MTDH. Bases al 19 de diciembre de 2026.
+Elaboración: DGID – SGDE – MTDH. Bases al 22 de diciembre de 2026.
 
 ## Módulos
 
@@ -15,7 +15,7 @@ La página abre en una portada con los cinco módulos.
 
 | Módulo (`#` en la dirección) | Qué muestra | Datos |
 |---|---|---|
-| Capacidad institucional (`#cap`) | Los 53 centros de acopio numerados, con esferas donde hay bienes en stock o en traslado y su resumen de cantidades; bodegas y direcciones provinciales, que entran en los totales, listados y descargas solo si se marcan en «Capas»; a la derecha, horario, responsable, exposición y alerta INAMHI del punto | `centros_acopio.geojson`, `stock_centros.csv`, `puntos_entrega.geojson`, `responsables.csv` |
+| Capacidad institucional (`#cap`) | Los 53 centros de acopio numerados, con esferas moradas donde hay bienes en stock, coropleta del stock total por provincia (cantón o parroquia al filtrar) e ingresos, egresos y stock por grupo de bienes; bodegas y direcciones provinciales, que entran en los totales, listados y descargas solo si se marcan en «Capas»; a la derecha, horario, responsable, exposición y alerta INAMHI del punto | `centros_acopio.geojson`, `stock_centros.csv`, `puntos_entrega.geojson`, `responsables.csv` |
 | Asistencia humanitaria entregada (`#dem`) | Coropleta de personas damnificadas y afectadas por provincia, juntas o por separado (SitRep SNGR), y esferas proporcionales con los kits entregados (provincia, cantón, parroquia); mes, origen, tipo y comparación con las familias damnificadas | `demanda_sitrep.csv`, `entregas_efectivas.csv` |
 | Disponibilidad de bienes (`#bie`) | Stock comprometido (provincia, cantón, parroquia), SENAE y stock disponible | `stock_comprometido.csv`, `articulos_senae*.csv`, `rutas_fedex.csv`, `stock_disponible.csv` |
 | Movilización y distribución (`#mov`) | Despachos FedEx programados con su cronograma y rutas con flechas | `rutas_fedex.csv` |
@@ -29,12 +29,12 @@ La página abre en una portada con los cinco módulos.
 ## Funciones
 
 - Filtros por **provincia, cantón y parroquia** (DPA 2026 – MDG), desde el panel o con clic en el mapa, y buscador. SENAE, despachos, stock disponible y brechas se filtran por provincia; en asistencia humanitaria, el SitRep llega a provincia y las entregas a parroquia.
-- Centros de acopio **numerados (1 a 53)**: si se taparían, el mapa los separa y una línea los une a su ubicación; **selección por polígono o rectángulo** dibujado en el mapa.
-- **Descarga en Excel** por tema: `CAPACIDAD_INSTITUCIONAL`, `BIENES_CENTROS_ACOPIO`, `TRASLADOS`, `DEMANDA_SITREP`, `STOCK_COMPROMETIDO`, `ENTREGAS_EFECTIVAS`, `DESPACHOS`, `BRECHAS` (incluye el stock disponible) y `SENAE`.
+- Centros de acopio **numerados (1 a 53)**: si se taparían, el mapa los separa y una línea los une a su ubicación. Al hacer clic se abre su ficha (ubicación, «Cómo llegar» y, al desplegar, ingresos − egresos = stock) y el centro queda con un aro turquesa.
+- **Descarga en Excel** por tema: `CAPACIDAD_INSTITUCIONAL`, `BIENES_CENTROS_ACOPIO`, `BIENES_DETALLE`, `DEMANDA_SITREP`, `STOCK_COMPROMETIDO`, `ENTREGAS_EFECTIVAS`, `DESPACHOS`, `BRECHAS` (incluye el stock disponible) y `SENAE`.
 - **Ruta óptima** entre dos lugares (se abre en Google Maps, sin clave) y botón **Mi ubicación** (necesita `https` o `localhost`).
 - **Exposición a amenazas** de cada centro (inundaciones y movimientos en masa, hasta 200 m, categoría más alta) en la ficha y en el Excel.
 - **Descarga del mapa** en PNG e impresión, con indicadores, leyenda y fuentes.
-- **Mapas base:** OpenStreetMap, Calles, Oscuro y Satélite. Google Maps exige clave de API con facturación.
+- **Mapas base:** OpenStreetMap, Oscuro y Satélite. Google Maps exige clave de API con facturación.
 - **Capas de amenaza** (apagadas al inicio): alerta meteorológica del INAMHI, susceptibilidad a inundaciones y a movimientos en masa.
 - La validación de las coordenadas es **de uso interno**: no aparece en el mapa ni en los datos publicados.
 
@@ -53,7 +53,7 @@ Para verlo en local: `python -m http.server 8000` y abrir `http://localhost:8000
 | `index.html`, `assets/` | Página, estilos y lógica del mapa |
 | `data/centros_acopio.geojson` | **Capa que usa el mapa** (53 centros del listado oficial «Punto Donaciones 2026-1»; solo campos públicos, script 12) |
 | `data/centros_acopio.csv` | La misma tabla para revisar |
-| `data/stock_centros.csv`, `data/traslados_centros.csv` | Bienes en stock y por recibir de cada centro de acopio, y traslados abiertos entre centros (script 18) |
+| `data/stock_centros.csv`, `data/bienes_centros.csv` | Ingresos, egresos y stock de cada centro de acopio, con sus códigos DPA, y detalle por grupo de bienes (script 18) |
 | `data/demanda_sitrep.csv`, `data/stock_comprometido.csv`, `data/stock_disponible.csv`, `data/entregas_efectivas.csv`, `data/responsables.csv` | Datos de los módulos (script 17) |
 | `data/ingresos.csv`, `data/egresos.csv`, `data/planificacion*.csv`, `data/stock_kits.csv` | Versión anterior: el mapa ya no los usa |
 | `data/catalogo_articulos.csv` | Categorías, artículos, presentaciones y unidades |
@@ -81,7 +81,7 @@ python -I scripts/13_transporte_planificacion.py . <base_transporte.xlsx> <plani
 python -I scripts/14_stock_kits.py . <stock_kits.xlsx> "<ORGANIZACION_TERRITORIAL_PARROQUIAL.shp>"   # stock de kits (entorno geo)
 python -I scripts/16_puntos_entrega.py . <Matriz_Movilizacion_retiro_y_entrega.xlsx> <Registro_bienes_por_provincia_y_transporte.xlsx>   # puntos de entrega y/o partida, rutas y Artículos SENAE
 python -I scripts/17_modulos.py . <carpeta de bases del día> <inundaciones.shp> <movma_2011.shp> "<ORGANIZACION_TERRITORIAL_PARROQUIAL.shp>"   # datos de los módulos y matriz unificada (entorno geo; siempre después del 16)
-python -I scripts/18_stock_centros.py . <Base_geografica_centros_acopio_DD-MM-AAAA.xlsx>   # bienes por centro de acopio
+python -I scripts/18_stock_centros.py . <Base_centros_acopio.json> "AAAA-MM-DD HH:MM"   # bienes por centro de acopio y fecha de corte
 ```
 
 **Interno y público.** Los scripts 04, 05, 08 y 10 trabajan con `../01_auxiliares/centros_acopio_interno.geojson`
