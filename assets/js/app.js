@@ -235,7 +235,7 @@
     // borde oscuro debajo + ámbar intenso encima: se distingue sobre mapa claro, OSM y satélite
     if (f.length) limites.sel = L.featureGroup([
       L.geoJSON(f, { pane: 'dpa', interactive: false, style: { color: '#1F2330', weight: 7, opacity: 0.55, fill: false } }),
-      L.geoJSON(f, { pane: 'dpa', interactive: false, style: { color: '#FFB000', weight: 3.5, opacity: 1, fill: true, fillColor: '#FFB000', fillOpacity: 0.07 } }),
+      L.geoJSON(f, { pane: 'dpa', interactive: false, style: { color: '#FFB000', weight: 3.5, opacity: 1, fill: true, fillColor: '#FFB000', fillOpacity: SOLO ? 0 : 0.07 } }),
     ]).addTo(map);
   }
 
@@ -486,7 +486,7 @@
     if (!(ing > 0) || egr < 0 || egr > ing) return '';
     const p = egr / ing, pc = (x) => `${(100 * x).toLocaleString('es-EC', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`, G = 2 * Math.PI, pt = (a) => `${(40 * Math.sin(a)).toFixed(2)} ${(-40 * Math.cos(a)).toFixed(2)}`;
     const parte = (a, b, col, t) => (b - a >= 0.99999 ? `<circle r="40" fill="${col}"><title>${t}</title></circle>` : b > a ? `<path d="M0 0L${pt(a * G)}A40 40 0 ${b - a > 0.5 ? 1 : 0} 1 ${pt(b * G)}Z" fill="${col}" stroke="#fff" stroke-width="2"><title>${t}</title></path>` : '');
-    const F = [['#E07B00', 'Egresos', egr, p], ['#6A4FB3', 'En stock', ing - egr, 1 - p]];
+    const F = [[SOLO ? '#7A1F12' : '#E07B00', 'Egresos', egr, p], [SOLO ? '#EE9A3A' : '#6A4FB3', 'En stock', ing - egr, 1 - p]];
     return `<div class="pastel"><svg xmlns="http://www.w3.org/2000/svg" width="92" height="92" viewBox="-42 -42 84 84" role="img" aria-label="Egresos ${pc(p)}, en stock ${pc(1 - p)}">${parte(0, p, F[0][0], `Egresos: ${nf.format(egr)} (${pc(p)})`)}${parte(p, 1, F[1][0], `En stock: ${nf.format(ing - egr)} (${pc(1 - p)})`)}</svg>` +
       `<div><p>De ${nf.format(ing)} bienes ingresados</p>${F.map(([col, t, v, q]) => `<div class="pa-f"><i style="background:${col}"></i><span>${t}</span><b>${pc(q)}</b><small>${nf.format(v)}</small></div>`).join('')}</div></div>`;
   }
@@ -661,6 +661,17 @@
   const RAMPA = { impactadas: ['#F4A79D', '#D64B3C', '#7F1710'], damnificadas: ['#F4A79D', '#D64B3C', '#7F1710'], afectadas: ['#FBC081', '#E87F1E', '#8A4204'], comp: ['#BBA9E4', '#7C5FC2', '#3B2478'], disp: ['#90CDD5', '#2E8E9E', '#0B4A57'], cap: ['#D3CEF2', '#A297E0', '#6A5CC0'] };
   const CORTES = { cap: () => [[1, '1 – 100'], [101, '101 – 1.000'], [1001, 'Más de 1.000']], dem: () => [[1, '1 – 1.000'], [1001, '1.001 – 15.000'], [15001, 'Más de 15.000']], comp: () => [[1, '1 – 20'], [21, '21 – 50'], [51, 'Más de 50']],
     disp: () => [[1, `1 – ${nf.format(MIN_KITS - 1)}`], [MIN_KITS, `${nf.format(MIN_KITS)} – ${nf.format(MAX_KITS)}`], [MAX_KITS + 1, `Más de ${nf.format(MAX_KITS)}`]] };
+  // mapa de centros de acopio (un módulo): amarillo a marrón, blanco sin stock y cortes naturales de Jenks
+  const RAMPA_CEN = ['#FFFFB2', '#FBCB6B', '#EE9A3A', '#B45A1C', '#6B0F0F'];
+  function jenks(datos, k) { // máximo de cada clase, con la menor variación posible dentro de las clases (Fisher-Jenks)
+    const v = [...datos].sort((a, b) => a - b), n = v.length; k = Math.min(k, new Set(v).size); if (!k) return [];
+    const S = [0], Q = [0]; v.forEach((x, i) => { S.push(S[i] + x); Q.push(Q[i] + x * x); });
+    const sse = (i, j) => Q[j] - Q[i] - (S[j] - S[i]) ** 2 / (j - i); // valores i … j-1
+    const C = [Array(n + 1).fill(Infinity)], D = [[]]; C[0][0] = 0;
+    for (let c = 1; c <= k; c++) { C.push(Array(n + 1).fill(Infinity)); D.push([]); for (let j = c; j <= n; j++) for (let i = c - 1; i < j; i++) { const t = C[c - 1][i] + sse(i, j); if (t < C[c][j]) { C[c][j] = t; D[c][j] = i; } } }
+    const out = []; for (let c = k, j = n; c > 0; j = D[c][j], c--) out.unshift(v[j - 1]);
+    return [...new Set(out)];
+  }
   function coroSpec() {
     const v = vista(), clas = (f, r, cero = '0') => { const c = f(); return { clases: [{ txt: cero, color: 'transparent' }, ...c.map(([, txt], i) => ({ txt, color: r[i] }))], color: (x) => (x > 0 ? r[c.reduce((a, [m], i) => (x >= m ? i : a), 0)] : 'transparent') }; };
     const prov = (L, k) => new Map(L.map((r) => [r.cod_prov, Number(r[k])]));
@@ -668,6 +679,11 @@
       if (!$('cCoro').checked) return null;
       const [niv, campo, ck, feats] = estado.can ? ['parroquia', 'DPA_PARROQ', 'cod_poligono', DPA.par.features.filter((f) => f.properties.DPA_CANTON === estado.can)]
         : estado.prov ? ['cantón', 'DPA_CANTON', 'cod_canton', DPA.can.features.filter((f) => f.properties.DPA_PROVIN === estado.prov)] : ['provincia', 'DPA_PROVIN', 'cod_prov', DPA.prov.features];
+      if (SOLO) { // cortes con todos los territorios del mismo nivel: el color significa lo mismo en cualquier provincia
+        const tot = sumarPor(STOCK, (r) => r[ck], 'stock_total'), max = jenks([...tot.values()].filter((x) => x > 0), 5), col = max.length === 5 ? RAMPA_CEN : RAMPA_CEN.slice(0, max.length);
+        return { titulo: `Stock total por ${niv}`, campo, feats, val: new Map(feats.map((f) => [f.properties[campo], tot.get(f.properties[campo]) || 0])), color: (x) => (x > 0 ? col[max.findIndex((m) => x <= m)] : '#FFFFFF'),
+          clases: [{ txt: 'Sin stock', color: '#FFFFFF' }, ...max.map((m, i) => { const a = i ? max[i - 1] + 1 : 1; return { txt: a === m ? nf.format(m) : `${nf.format(a)} – ${nf.format(m)}`, color: col[i] }; })] };
+      }
       return { titulo: `Stock total por ${niv}`, campo, feats, val: sumarPor(STOCK, (r) => r[ck], 'stock_total'), ...clas(CORTES.cap, RAMPA.cap, 'Sin stock') };
     }
     if (v === 'dem') return { titulo: DEM_TXT[estado.dem], campo: 'DPA_PROVIN', feats: DPA.prov.features, val: prov(DEMANDA, estado.dem), ...clas(CORTES.dem, RAMPA[estado.dem]) };
@@ -687,7 +703,7 @@
   }
   let capaCoro, rendCoro;
   // en capacidad institucional se aclara al acercarse, para que se vean las calles
-  const opCoro = () => { const z = map.getZoom(); return vista() !== 'cap' ? 0.85 : z >= 13 ? 0.12 : z >= 11 ? 0.35 : 0.7; };
+  const opCoro = () => { const z = map.getZoom(); return vista() !== 'cap' ? 0.85 : z >= 13 ? 0.12 : z >= 11 ? 0.35 : SOLO ? 0.85 : 0.7; };
   function pintarCoro() {
     if (capaCoro) { map.removeLayer(capaCoro); capaCoro = null; }
     const e = coroSpec(); if (!e) return;
