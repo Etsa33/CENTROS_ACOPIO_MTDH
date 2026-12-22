@@ -318,3 +318,13 @@ details.mas>.resta{margin-top:8px}
 /* muestra de la coropleta de stock en «Capas» */
 .sw-coro{background:linear-gradient(90deg,#D3CEF2,#A297E0,#6A5CC0);border-color:#6A5CC0}
 .un-modulo .sw-coro{background:linear-gradient(90deg,#FFFFB2,#EE9A3A,#6B0F0F);border-color:#B45A1C}
+/* franja superior de datos generales: íconos de línea, un solo color */
+.franja,.kpi-ic{display:none}.kpi-t{display:block}
+.un-modulo .franja{display:block;flex:none;padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--line);z-index:1060}
+.franja #kpis{display:flex;gap:10px}
+.franja #kpis>.kpi{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:12px;padding:9px 14px;text-align:left;background:#fff;color:var(--azul);border:1px solid var(--line);border-bottom:3px solid var(--azul);box-shadow:0 1px 4px rgba(20,24,60,.07)}
+.franja .kpi-ic{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:10px;background:#F0EEF8}
+.franja .kpi-ic svg{width:22px;height:22px;fill:none;stroke:var(--azul);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.franja #kpis .kpi-v{font-size:21px;line-height:1.1}.franja .kpi-l{font-size:11px;color:var(--tx-2);opacity:1}
+@media (max-width:1100px){.franja #kpis>.kpi{gap:9px;padding:8px 10px}.franja .kpi-ic{width:32px;height:32px}.franja #kpis .kpi-v{font-size:18px}.franja .kpi-l{font-size:10px}}
+@media (max-width:760px){.un-modulo .franja{padding:6px 8px}.franja #kpis{flex-wrap:wrap;gap:6px}.franja #kpis>.kpi{flex:1 1 30%;padding:5px 7px;border-bottom-width:2px}.franja .kpi-ic{display:none}.franja #kpis .kpi-v{font-size:15px}.franja .kpi-l{font-size:9px;line-height:1.2;margin-top:1px}}

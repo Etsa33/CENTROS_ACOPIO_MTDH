@@ -51,7 +51,7 @@
   }
 
   function iniciarMapa() {
-    map = L.map('map', { zoomControl: false, minZoom: 4, zoomSnap: 0.5 }).setView([-1.6, -83.6], 6);
+    map = L.map('map', { zoomControl: false, minZoom: 4, zoomSnap: SOLO ? 0.25 : 0.5 }).setView([-1.6, -83.6], 6);
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
     L.control.zoom({ position: 'topleft', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(map);
     L.control.scale({ position: 'bottomleft', imperial: false }).addTo(map);
@@ -91,6 +91,7 @@
     d.className = 'legend centro';
     d.innerHTML = '<div class="lg-h"><span>Leyenda</span><button title="Minimizar o expandir la leyenda">–</button></div><div class="lg-b"></div>';
     lgBody = d.querySelector('.lg-b');
+    if (SOLO && innerWidth < 1100) { d.classList.add('min'); d.querySelector('button').textContent = '+'; } // en pantallas medianas y celulares no tapa el país
     d.querySelector('.lg-h').onclick = () => {
       d.classList.toggle('min');
       d.querySelector('button').textContent = d.classList.contains('min') ? '+' : '–';
@@ -387,7 +388,7 @@
   function pintarPuntos(ajustar) {
     capa.clearLayers(); marcadores.clear();
     const lista = filtrados('Centro de acopio'), todos = filtrados();
-    nodos = lista; const mg = margenes(), lg = document.querySelector('.legend.centro'), pad = { autoPanPaddingTopLeft: [mg.paddingTopLeft[0] - 8, innerWidth < 760 ? 112 : 12], autoPanPaddingBottomRight: [mg.paddingBottomRight[0] - 8, cabeLeyenda() ? lg.offsetHeight + 45 : 12] }; // la ventana no queda debajo de los paneles, los botones ni la leyenda
+    nodos = lista; const mg = margenes(), lg = document.querySelector('.legend.centro'), pad = { autoPanPaddingTopLeft: [mg.paddingTopLeft[0] - 8, innerWidth < 760 ? 112 : SOLO ? 64 : 12], autoPanPaddingBottomRight: [mg.paddingBottomRight[0] - 8, cabeLeyenda() ? lg.offsetHeight + 45 : 12] }; // la ventana no queda debajo de los paneles, los botones ni la leyenda
     nodos.forEach((c) => {
       const con = conStock(c), m = L.marker([c.lat, c.lon], { icon: icono(c, estado.sel === c.n), riseOnHover: true, zIndexOffset: estado.sel === c.n ? 9000 : con ? 5000 : 0, alt: `Centro de acopio ${c.n}, ${c.ciudad}` })
         .bindTooltip(`<b>${c.n}. ${esc(c.ciudad)}</b><br>${con ? `${nf.format(c.stock.stock_total)} bienes en stock` : 'Sin bienes registrados'}`, { className: 'tt', direction: 'top', offset: [0, -10] })
@@ -412,7 +413,14 @@
     return { paddingTopLeft: [izq + 20, 20], paddingBottomRight: [der + 20, 60], duration: 0.6 };
   }
   // vista nacional: todo el país con Galápagos, por encima de la leyenda
+  let continente;
   function verPais(animar) {
+    if (SOLO) { // sin Galápagos, que no tiene centros; a la derecha queda espacio para la leyenda
+      continente ||= L.geoJSON({ type: 'FeatureCollection', features: DPA.prov.features.filter(({ properties: { DPA_PROVIN: k } }) => +k >= 1 && +k <= 24 && k !== '20') }).getBounds();
+      const m = margenes(), pc = innerWidth >= 760, o = { paddingTopLeft: [m.paddingTopLeft[0] - 8, 12], paddingBottomRight: [m.paddingBottomRight[0] + (innerWidth >= 1100 ? 90 : pc ? 6 : -10), pc ? 12 : 60], duration: 0.6 };
+      if (animar) map.flyToBounds(continente, o); else map.fitBounds(continente, { ...o, animate: false });
+      return;
+    }
     const op = margenes(), lg = document.querySelector('.legend.centro');
     op.paddingTopLeft[0] -= 10; op.paddingBottomRight[0] -= 10;
     op.paddingBottomRight[1] = Math.max(60, Math.min(lg.offsetHeight + 30, map.getSize().y * 0.5));
@@ -449,7 +457,9 @@
 
     ({ cap: panelCap, dem: panelDem, comp: panelComp, senae: panelSenae, disp: panelDisp, desp: panelDesp, bre: panelBre })[vista()]();
   }
-  const kpis = (L) => ($('kpis').innerHTML = L.map(([v, t, c = '']) => `<div class="kpi ${c}"><span class="kpi-v">${typeof v === 'number' ? nf.format(v) : v}</span><span class="kpi-l">${t}</span></div>`).join(''));
+  const ICO = { caja: '<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>', cajaOk: '<path d="M20 11V8l-8-4-8 4v8l8 4M4 8l8 4 8-4M12 12v8M14.500 17.500l2 2 4-4.500"/>', entra: '<path d="M12 4v10M8 10.500l4 4 4-4M4 15v5h16v-5"/>', sale: '<path d="M12 14.500V4M8 8l4-4 4 4M4 15v5h16v-5"/>',
+    centro: '<path d="M4 20V9l8-5 8 5v11M4 20h16M8 20v-7h8v7M8 16.500h8"/>', oficina: '<path d="M6 20V4h12v16M4 20h16M10 8h.1M14 8h.1M10 12h.1M14 12h.1M10.500 20v-4h3v4"/>', bodega: '<path d="M3 20V9l9-4 9 4v11M3 20h18M7 20v-8h10v8M7 16h10"/>' };
+  const kpis = (L) => ($('kpis').innerHTML = L.map(([v, t, c = '', ic]) => `<div class="kpi ${c}">${ic ? `<span class="kpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24">${ICO[ic]}</svg></span>` : ''}<span class="kpi-t"><span class="kpi-v">${typeof v === 'number' ? nf.format(v) : v}</span><span class="kpi-l">${t}</span></span></div>`).join(''));
   const clicProv = (sel) => document.querySelectorAll(`${sel} [data-k]`).forEach((b) => (b.onclick = () => fijar('prov', b.dataset.k === estado.prov ? '' : b.dataset.k)));
   const marcarLista = () => document.querySelectorAll('#lista .it').forEach((e) => e.classList.toggle('sel', e.dataset.id === estado.det));
   // barras horizontales por territorio: filas [código, nombre, valor, color]
@@ -502,7 +512,7 @@
     const lista = filtrados(), n = (t) => lista.filter((c) => c.tipo === t).length, tr = TRANS.filter(enProvCan);
     const ve = (t) => sumaN(tr.filter((r) => tipo(r) === t), 'operativos');
     const st = stockSel(), sv = (k) => sumaN(st, k);
-    kpis([[sv('stock_total'), 'Bienes en stock en centros de acopio'], [st.filter((s) => s.stock_total > 0).length, 'Centros de acopio con stock', 'k2'], [sv('ingresos'), 'Ingresos de bienes', 'k6'], [sv('egresos'), 'Egresos de bienes', 'k6'], [n('Centro de acopio'), 'Centros de acopio'], ...(incluye('Dirección provincial') ? [[n('Dirección provincial'), 'Direcciones provinciales', 'k2']] : []), ...(incluye('Bodega') ? [[n('Bodega'), 'Bodegas', 'k6']] : []),
+    kpis([[sv('stock_total'), 'Bienes en stock en centros de acopio', '', 'caja'], [st.filter((s) => s.stock_total > 0).length, 'Centros de acopio con stock', 'k2', 'cajaOk'], [sv('ingresos'), 'Ingresos de bienes', 'k6', 'entra'], [sv('egresos'), 'Egresos de bienes', 'k6', 'sale'], [n('Centro de acopio'), 'Centros de acopio', '', 'centro'], ...(incluye('Dirección provincial') ? [[n('Dirección provincial'), 'Direcciones provinciales', 'k2', 'oficina']] : []), ...(incluye('Bodega') ? [[n('Bodega'), 'Bodegas', 'k6', 'bodega']] : []),
       ...(VER_TRANSPORTE ? [[ve('camioneta'), 'Camionetas operativas', 'k3'], [ve('camion'), 'Camiones operativos', 'k3 k5'], [ve('furgoneta'), 'Furgonetas operativas', 'k6']] : [])]);
     pintarNombres(); pintarDetalle(); pintarBienes(st, n('Centro de acopio')); if (VER_TRANSPORTE) pintarTransporte(tr);
     const porCanton = !!estado.prov, base = CAP.filter((c) => incluye(c.tipo) && enProv(c)), nom = new Map(), m = new Map();
@@ -662,7 +672,7 @@
   const CORTES = { cap: () => [[1, '1 – 100'], [101, '101 – 1.000'], [1001, 'Más de 1.000']], dem: () => [[1, '1 – 1.000'], [1001, '1.001 – 15.000'], [15001, 'Más de 15.000']], comp: () => [[1, '1 – 20'], [21, '21 – 50'], [51, 'Más de 50']],
     disp: () => [[1, `1 – ${nf.format(MIN_KITS - 1)}`], [MIN_KITS, `${nf.format(MIN_KITS)} – ${nf.format(MAX_KITS)}`], [MAX_KITS + 1, `Más de ${nf.format(MAX_KITS)}`]] };
   // mapa de centros de acopio (un módulo): amarillo a marrón, blanco sin stock y cortes naturales de Jenks
-  const RAMPA_CEN = ['#FFFFB2', '#FBCB6B', '#EE9A3A', '#B45A1C', '#6B0F0F'];
+  const RAMPA_CEN = ['#FFEC9E', '#EE9A3A', '#7A1F12'];
   function jenks(datos, k) { // máximo de cada clase, con la menor variación posible dentro de las clases (Fisher-Jenks)
     const v = [...datos].sort((a, b) => a - b), n = v.length; k = Math.min(k, new Set(v).size); if (!k) return [];
     const S = [0], Q = [0]; v.forEach((x, i) => { S.push(S[i] + x); Q.push(Q[i] + x * x); });
@@ -680,7 +690,7 @@
       const [niv, campo, ck, feats] = estado.can ? ['parroquia', 'DPA_PARROQ', 'cod_poligono', DPA.par.features.filter((f) => f.properties.DPA_CANTON === estado.can)]
         : estado.prov ? ['cantón', 'DPA_CANTON', 'cod_canton', DPA.can.features.filter((f) => f.properties.DPA_PROVIN === estado.prov)] : ['provincia', 'DPA_PROVIN', 'cod_prov', DPA.prov.features];
       if (SOLO) { // cortes con todos los territorios del mismo nivel: el color significa lo mismo en cualquier provincia
-        const tot = sumarPor(STOCK, (r) => r[ck], 'stock_total'), max = jenks([...tot.values()].filter((x) => x > 0), 5), col = max.length === 5 ? RAMPA_CEN : RAMPA_CEN.slice(0, max.length);
+        const tot = sumarPor(STOCK, (r) => r[ck], 'stock_total'), max = jenks([...tot.values()].filter((x) => x > 0), RAMPA_CEN.length), col = RAMPA_CEN;
         return { titulo: `Stock total por ${niv}`, campo, feats, val: new Map(feats.map((f) => [f.properties[campo], tot.get(f.properties[campo]) || 0])), color: (x) => (x > 0 ? col[max.findIndex((m) => x <= m)] : '#FFFFFF'),
           clases: [{ txt: 'Sin stock', color: '#FFFFFF' }, ...max.map((m, i) => { const a = i ? max[i - 1] + 1 : 1; return { txt: a === m ? nf.format(m) : `${nf.format(a)} – ${nf.format(m)}`, color: col[i] }; })] };
       }
@@ -1159,7 +1169,8 @@
       const altoIzq = Mh + cLeg.height;
       // indicadores: los bloques del panel derecho que alcanzan en la altura del mapa (sin el listado)
       const cPan = await foto($('panelDer'), `width:${AN}px;height:auto;overflow:visible;border:0;box-shadow:none;`, (t) => {
-        t.querySelector('#lista').closest('.card').remove(); if (!estado.det) t.querySelector('#detalle').closest('.card').remove(); t.querySelectorAll('[hidden], details:not([open]) > :not(summary)').forEach((x) => x.remove()); // html2canvas dibuja también lo que está plegado
+        if (SOLO) { t.querySelector('.ambito').after($('kpis').cloneNode(true)); t.querySelectorAll('.otro').forEach((x) => x.remove()); }
+        t.querySelector('#lista')?.closest('.card').remove(); if (!estado.det) t.querySelector('#detalle').closest('.card').remove(); t.querySelectorAll('[hidden], details:not([open]) > :not(summary)').forEach((x) => x.remove()); // html2canvas dibuja también lo que está plegado
         while (t.children.length > 3 && t.offsetHeight > altoIzq / S) t.lastElementChild.remove();
       });
       const W = Mw + cPan.width, bodyH = Math.max(altoIzq, cPan.height), headH = 62 * S;
@@ -1414,6 +1425,7 @@
 
   // ---------------- interfaz ----------------
   function iniciarInterfaz() {
+    if (SOLO) $('franja').appendChild($('kpis')); // datos generales en la parte superior
     const ajustar = () => setTimeout(() => map.invalidateSize(), 260);
     if (window.innerWidth < 760) document.body.classList.remove('panel-abierto', 'info-abierta');
     $('btnPanel').onclick = () => { const ab = document.body.classList.toggle('panel-abierto'); $('btnPanel').setAttribute('aria-expanded', ab); ajustar(); };
