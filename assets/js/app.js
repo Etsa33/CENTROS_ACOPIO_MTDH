@@ -19,7 +19,6 @@
   const VER_TRANSPORTE = false; // transporte retirado; para volver a mostrarlo: true, publicar data/transporte.csv y quitar la clase «sin-tr» en index.html
   let STOCK = [], TRASLADOS = [], PUNTOS = [], RUTAS = [], SENAE = [], SENAE_DET = [], capaPuntos, capaBase, capaExtra, capaRutas, CENTROS = [], TRANS = [], COMP = [], DISP = [], DEMANDA = [], ENTR = [], CAP = [], TERR = [], map, capa, limites, base, dibujo, herramienta, capaDpa;
   // vista activa: cap | dem | comp | senae | disp | desp | bre
-  const IGUALES = document.body.classList.contains('esf-iguales'); // centros de acopio con esferas moradas del mismo tamaño (revision.html)
   const SOLO = document.body.classList.contains('un-modulo'); // solo el primer módulo: sin portada ni pestañas, y sin cargar los datos de los demás
   const vista = () => (estado.mod === 'mov' ? 'desp' : estado.mod !== 'bie' ? estado.mod : estado.bie === 'juntos' ? 'disp' : estado.asis);
   const conRutas = () => ['senae', 'desp'].includes(vista()); // vistas con puntos de partida, entrega y rutas
@@ -110,8 +109,8 @@
     let h = '';
     const v = vista(), esp = coroSpec();
     if (v === 'cap') {
-      if ($('cCentros').checked) h += `<div class="lg-grupo"><h4>Centros de acopio</h4>${[...(IGUALES ? [['<span class="esf esf-s"></span>', 'Centro de acopio']] : [['<span class="esf esf-s"></span>', 'Con bienes en stock'], ['<span class="esf esf-t"></span>', 'Con bienes por recibir (en traslado)']]), ...(!IGUALES && STOCK.some((s) => s.stock_total && s.total_en_traslado) ? [['<span class="esf esf-s esf-r"></span>', 'Con stock y bienes por recibir']] : []), ...(estado.sel && trasDe(estado.sel).length ? [['<span class="ln-tras"></span>', 'Traslado del centro elegido']] : []), ...(IGUALES ? [] : [['<span class="pt pt-sin"></span>', 'Sin bienes registrados']]),
-        ['<span class="ln-guia"></span>', 'Ubicación, si el número va desplazado']].map((x) => `<div class="row"><span class="esf-c m">${x[0]}</span>${x[1]}</div>`).join('')}${IGUALES ? '' : `<div class="vig">Más grande = más bienes (desde ${minEsf()})</div>`}</div>`;
+      if ($('cCentros').checked) h += `<div class="lg-grupo"><h4>Centros de acopio</h4>${[['<span class="esf esf-s"></span>', 'Con bienes en stock'], ['<span class="esf esf-t"></span>', 'Con bienes por recibir (en traslado)'], ...(STOCK.some((s) => s.stock_total && s.total_en_traslado) ? [['<span class="esf esf-s esf-r"></span>', 'Con stock y bienes por recibir']] : []), ...(estado.sel && trasDe(estado.sel).length ? [['<span class="ln-tras"></span>', 'Traslado del centro elegido']] : []), ['<span class="esf esf-0"></span>', 'Sin bienes registrados'],
+        ['<span class="ln-guia"></span>', 'Ubicación, si el número va desplazado']].map((x) => `<div class="row"><span class="esf-c m">${x[0]}</span>${x[1]}</div>`).join('')}</div>`;
       const f = [[$('cBodegas').checked, '<span class="pt pt-par"></span>', 'Bodega'],
         [$('cDirecciones').checked, '<span class="pt pt-ent"></span>', 'Dirección provincial']].filter((x) => x[0]);
       if (f.length) h += `<div class="lg-grupo"><h4>Otros puntos</h4>${f.map((x) => `<div class="row">${x[1]}${x[2]}</div>`).join('')}</div>`;
@@ -316,11 +315,10 @@
   const corteStock = () => (STOCK.length ? `${fecha(STOCK[0].fecha_corte)}, ${STOCK[0].hora_corte}` : '');
   const ESF = { s: ['#CDB4F5', '#6A2FB5', '#3B0F6B', '#fff'], t: ['#FFE9A8', '#F5A000', '#A86400', '#2B1A00'] };
   const escZoom = () => { const z = map.getZoom(); return (z < 6 ? 0.62 : z < 7 ? 0.78 : z < 8 ? 0.95 : 1.15) * (innerWidth < 760 ? 0.85 : 1); };
-  // área proporcional desde 250 bienes; por debajo, un tamaño único para que se lea el número
-  const radioC = (s) => (IGUALES ? 12 : s ? Math.max(13, 30 * Math.sqrt(valStock(s) / Math.max(...STOCK.map(valStock)))) : 7) * escZoom();
-  const minEsf = () => Math.round(((13 / 30) ** 2 * Math.max(...STOCK.map(valStock), 1)) / 50) * 50;
+  // todas las esferas tienen el mismo tamaño; el color dice si hay bienes
+  const radioC = () => 12 * escZoom();
   function svgCentro(txt, r, tipoE, sel, recibe) { // recibe: tiene stock y además bienes por recibir (aro tomate)
-    const g = sel ? (recibe ? 7 : 5) : recibe ? 4 : 2, R = r + g, c = ESF[tipoE], fs = tipoE ? Math.min(15, Math.max(8, r * (txt.length > 2 ? 0.7 : 0.95))) : Math.max(6, r * 1.05);
+    const g = sel ? (recibe ? 7 : 5) : recibe ? 4 : 2, R = r + g, c = ESF[tipoE], fs = Math.min(15, Math.max(8, r * (txt.length > 2 ? 0.7 : 0.95)));
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${2 * R}" height="${2 * R}" viewBox="${-R} ${-R} ${2 * R} ${2 * R}">` +
       (c ? `<defs><radialGradient id="gc-${tipoE}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${c[0]}"/><stop offset=".45" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient></defs>` : '') +
       (sel ? `<circle r="${r + (recibe ? 5 : 3)}" fill="none" stroke="#ED1C26" stroke-width="3"/>` : '') +
@@ -328,10 +326,10 @@
       `<circle r="${r}" fill="${c ? `url(#gc-${tipoE})` : '#F3F3F6'}" stroke="${c ? '#fff' : '#8A8A9A'}" stroke-width="${c ? 1.5 : 0.8}"/>` +
       `<text y="${fs * 0.36}" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="${fs}" font-weight="${c ? 800 : 500}" fill="${c ? c[3] : '#4B4F5C'}">${txt}</text></svg>`;
   }
-  const tipoE = (s) => (IGUALES ? 's' : s ? (s.stock_total ? 's' : 't') : '');
+  const tipoE = (s) => (s ? (s.stock_total ? 's' : 't') : '');
   const desp = new Map(); // n.º -> desplazamiento en píxeles para que los números no se tapen
   function icono(c, sel) {
-    const s = c.stock, rec = !!(!IGUALES && s && s.stock_total && s.total_en_traslado), r = radioC(s), R = r + (sel ? (rec ? 7 : 5) : rec ? 4 : 2), [dx, dy] = desp.get(c.n) || [0, 0];
+    const s = c.stock, rec = !!(s && s.stock_total && s.total_en_traslado), r = radioC(s), R = r + (sel ? (rec ? 7 : 5) : rec ? 4 : 2), [dx, dy] = desp.get(c.n) || [0, 0];
     return L.divIcon({ className: 'ec', html: svgCentro(String(c.n), r, tipoE(s), sel, rec), iconSize: [2 * R, 2 * R], iconAnchor: [R - dx, R - dy], popupAnchor: [dx, dy - r] });
   }
   // separa los números que se taparían en el nivel de acercamiento actual; una línea los une a su ubicación exacta
@@ -521,7 +519,7 @@
   function pintarNombres() {
     const L = filtrados('Centro de acopio', true), caja = $('nombres'), y = caja.scrollTop, g = new Map();
     L.forEach((c) => { if (!g.has(c.cod_prov)) g.set(c.cod_prov, []); g.get(c.cod_prov).push(c); });
-    const cls = (c) => (IGUALES ? 's' : c.stock ? (c.stock.stock_total ? `s${c.stock.total_en_traslado ? ' r' : ''}` : 't') : '');
+    const cls = (c) => (c.stock ? (c.stock.stock_total ? `s${c.stock.total_en_traslado ? ' r' : ''}` : 't') : '');
     const tit = (c) => { const s = c.stock, r = !s && stockDe(c.n); return s ? [s.stock_total && `${nf.format(s.stock_total)} bienes en stock`, s.total_en_traslado && `${nf.format(s.total_en_traslado)} por recibir`].filter(Boolean).join(' · ') : r ? `Riobamba registra ${nf.format(r.stock_total)} bienes; no se precisa en cuál de sus tres centros` : 'Sin bienes registrados'; };
     $('totNombres').textContent = nf.format(L.length);
     $('btnTodos').hidden = !(estado.prov || estado.cen);
@@ -560,7 +558,7 @@
       '<p class="note">Suma centros de acopio, bodegas y direcciones provinciales.</p>';
     document.querySelectorAll('#barras .bar').forEach((b) => (b.onclick = () => { const a = porCanton ? 'can' : 'prov'; fijar(a, b.dataset.k === estado[a] ? '' : b.dataset.k); }));
     $('totLista').textContent = `Total: ${nf.format(lista.length)}`;
-    const cl = { Bodega: 'pt-par', 'Dirección provincial': 'pt-ent' }, clase = (c) => cl[c.tipo] || (IGUALES ? 'pt-stock' : c.stock ? (c.stock.stock_total ? 'pt-stock' : 'pt-tras') : 'pt-sin');
+    const cl = { Bodega: 'pt-par', 'Dirección provincial': 'pt-ent' }, clase = (c) => cl[c.tipo] || (c.stock ? (c.stock.stock_total ? 'pt-stock' : 'pt-tras') : 'pt-sin');
     $('lista').innerHTML = lista.length ? lista.map((c) => `<div class="it" data-id="${esc(c.id)}"><b><span class="pt ${clase(c)}" style="display:inline-block;width:10px;height:10px;margin-right:6px"></span>${c.n ? `${c.n}. ` : ''}${esc(c.nombre)}</b>` +
       `<small>${esc(c.direccion)}${c.horario ? `<br>${esc(c.dias_atencion)} · ${esc(c.horario)}` : ''}</small></div>`).join('') : '<p class="empty">No hay puntos con ese filtro.</p>';
     marcarLista();
