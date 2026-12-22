@@ -2,7 +2,7 @@
 
 > **Versión actual:** se muestra solo el módulo «Capacidad institucional», sin portada ni pestañas. Para volver a los 5 módulos, en `index.html` cambie la clase `un-modulo` de `<body>` por `en-inicio` y publique los datos de los demás módulos.
 >
-> **Ramas:** `main` es producción (solo centros de acopio) y es la que publica GitHub Pages. `test` tiene la versión en revisión: portada, 5 módulos y centros con esferas iguales; se genera con `scripts/20_revision.py`.
+> **Ramas:** `main` es producción (solo centros de acopio) y es la única que se publica en GitHub Pages. `test` es de trabajo y no se publica: portada, 5 módulos y centros con esferas iguales; se genera con `scripts/20_revision.py`.
 
 Plan de Actuación: Juntos ante el Fenómeno de El Niño. Mapa web (Leaflet, estático), demo para GitHub Pages
 antes de pasar al servidor institucional con usuario y contraseña.
