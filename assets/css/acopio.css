@@ -302,7 +302,7 @@ details.mas>.resta{margin-top:8px}
 .caja-t{max-height:300px;overflow-y:auto;margin-top:6px}
 /* grupos de bienes */
 .gb{margin:4px 0 8px;font-variant-numeric:tabular-nums}
-.gb-f{display:grid;grid-template-columns:1fr 44px 42px 44px;gap:4px;align-items:center;padding:5px 3px;border-bottom:1px solid #f1f0f7;font-size:11px;color:#1F2330}
+.gb-f{display:grid;grid-template-columns:minmax(0,1fr) 41px 39px 41px;gap:3px;align-items:center;padding:5px 3px;border-bottom:1px solid #f1f0f7;font-size:11px;color:#1F2330}
 .gb-f b{text-align:right;font-weight:600}.gb-f b:last-child{font-weight:800}
 .gb-c{padding:2px 3px;font-size:9px;font-weight:700;color:#4b4f5c;border-bottom-color:#e6e4f3}.gb-c b,.gb-c b:last-child{font-weight:700}
 .gb summary{list-style:none;cursor:pointer;font-weight:700}.gb summary:hover{background:#f4f1fc}
@@ -311,7 +311,7 @@ details.mas>.resta{margin-top:8px}
 .gb-d{padding-left:17px;color:#4b4f5c;background:#FAF9FE}
 .gb-t{border-top:1px solid #d9d6ea;border-bottom:0}.gb-t span,.gb-t b{font-weight:800}
 /* pastel de egresos y stock */
-.pastel{display:flex;align-items:center;gap:10px;margin:2px 0 10px}.pastel svg{flex:none}.pastel>div{flex:1;min-width:0}
+.pastel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:2px 0 10px}.pastel svg{flex:none}.pastel>div{flex:1 1 155px;min-width:0}
 .pastel p{margin:0 0 5px;font-size:10.5px;font-weight:700;color:#4b4f5c}
 .pa-f{display:grid;grid-template-columns:10px 1fr auto 40px;gap:5px;white-space:nowrap;align-items:center;padding:2px 0;font-size:11.5px;color:#1F2330}
 .pa-f i{width:10px;height:10px;border-radius:2px}.pa-f small{text-align:right;color:var(--tx-2);font-size:10.5px}
