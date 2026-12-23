@@ -326,7 +326,7 @@ details.mas>.resta{margin-top:8px}
 .franja .kpi-ic{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:#F0EEF8}
 .franja #kpis>.kpi:nth-child(even){border-bottom-color:var(--amarillo)}
 .un-modulo .pa-f i{box-sizing:border-box;border:1px solid #6C63C7}
-.al-f,.al-v{display:block}.al-v{margin-top:2px;font-size:10px;font-weight:500;color:var(--tx-2)}
+.al-f,.al-v{display:block}.al-f .sw-exp{box-sizing:border-box;width:16px;height:11px}.al-v{margin-top:2px;font-size:10px;font-weight:500;color:var(--tx-2)}
 .franja .kpi-ic svg{width:17px;height:17px;fill:none;stroke:var(--azul);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .franja #kpis .kpi-v{font-size:16px;line-height:1.1}.franja .kpi-l{font-size:10px;margin-top:1px;line-height:1.2;color:var(--tx-2);opacity:1}
 @media (max-width:1100px){.franja #kpis>.kpi{gap:7px;padding:4px 8px}.franja .kpi-ic{width:24px;height:24px}.franja #kpis .kpi-v{font-size:15px}.franja .kpi-l{font-size:9px}}

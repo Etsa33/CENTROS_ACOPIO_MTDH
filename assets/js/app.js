@@ -370,7 +370,7 @@
     const t = `${n ? `nivel ${n.toLowerCase()}` : 'fuera de las zonas de la advertencia'}${niv.has('Crecida') ? ', en zona de crecida' : ''}`;
     if (SOLO && !vencida(p)) { // mismos colores y nombres que la leyenda
       const cats = CAPAS.advertencia.cats.filter((x) => x[0] === n || (x[0] === 'Crecida' && niv.has('Crecida'))).sort((a, b) => (a[0] === 'Crecida') - (b[0] === 'Crecida'));
-      return (cats.map((x) => `<span class="al-f"><span class="sw-exp" style="${muestra(x)}"></span>${esc(x[1])}</span>`).join('') || '<span class="al-f">Fuera de las zonas de la advertencia</span>') + `<small class="al-v">Advertencia n.º ${esc(p.no)}, hasta el ${esc(fechaHora(p.end))}</small>`;
+      return (cats.map((x) => `<span class="al-f"><span class="sw-exp" style="${muestra(x).replace(/"/g, '&quot;')}"></span>${esc(x[1])}</span>`).join('') || '<span class="al-f">Fuera de las zonas de la advertencia</span>') + `<small class="al-v">Advertencia n.º ${esc(p.no)}, hasta el ${esc(fechaHora(p.end))}</small>`;
     }
     return vencida(p) ? `<span class="venc">Sin alerta vigente en el mapa.</span> Última cargada: n.º ${esc(p.no)}, ${t} (venció el ${esc(fechaHora(p.end).slice(0, 10))})`
       : `${t[0].toUpperCase()}${t.slice(1)} · advertencia n.º ${esc(p.no)}, hasta el ${esc(fechaHora(p.end))}`;
