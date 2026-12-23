@@ -334,7 +334,7 @@
   const expoTxt = (v) => (!v || v === 'Sin evaluar' ? 'Sin evaluar (zona no valorada en la capa)' : v === 'Sin susceptibilidad' ? 'No · sin susceptibilidad' : `Sí · susceptibilidad ${v.toLowerCase()}`);
   function expoHtml(v, k) {
     const c = CAPAS[k].cats.find((x) => x[1] === v);
-    return `${c ? `<span class="sw-exp" style="background:${c[2]}"></span>` : ''}${esc(expoTxt(v))}`;
+    return `${c ? `<span class="sw-exp" style="${SOLO ? muestra(c) : `background:${c[2]}`}"></span>` : ''}${esc(expoTxt(v))}`;
   }
   // ingresos − egresos = stock, en forma de resta
   const resta = (s) => `<table class="resta"><tr><td>Ingresos</td><td>${nf.format(s.ingresos)}</td></tr><tr><td>− Egresos</td><td>${nf.format(s.egresos)}</td></tr><tr class="t"><td>= Stock</td><td>${nf.format(s.stock_total)}</td></tr></table>`;
@@ -352,7 +352,7 @@
     const fila = (k, v) => (v ? `<tr><td>${k}</td><td>${esc(v)}</td></tr>` : '');
     return `<div class="pop"><h3>${c.n ? `${c.n}. ` : ''}${esc(c.nombre)}</h3><table>${fila('Provincia', titulo(c.provincia_dpa))}${fila('Cantón', titulo(c.canton_dpa))}${fila('Parroquia', titulo(c.parroquia_dpa))}${fila('Dirección', c.direccion)}</table>` +
       `<div class="acciones"><a class="a1" href="https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lon}" target="_blank" rel="noopener">Cómo llegar</a></div>` +
-      (c.stock ? `<details class="mas"><summary>Ingresos, egresos y stock</summary>${resta(c.stock)}<p class="sub3">Corte: ${corteStock()}. El detalle por grupo está en el panel derecho.</p></details>` : '') + '</div>';
+      (c.stock && !SOLO ? `<details class="mas"><summary>Ingresos, egresos y stock</summary>${resta(c.stock)}<p class="sub3">Corte: ${corteStock()}. El detalle por grupo está en el panel derecho.</p></details>` : '') + '</div>';
   }
   // al desplegar la ventana crece: se reubica para que no se salga del mapa
   document.addEventListener('toggle', (e) => { if (!e.target.matches?.('.pop details.mas')) return; const p = map._popup; if (p?.isOpen()) { p._updateLayout(); p._updatePosition(); p._adjustPan(); } }, true);
@@ -368,6 +368,10 @@
     if (!['Muy Alto', 'Alto', 'Medio'].some((k) => niv.has(k))) niv = new Set([...niv, ...[[1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [0.7, -0.7], [-0.7, 0.7], [-0.7, -0.7]].flatMap(([a, b]) => nivEn(c.lat + a * 0.00018, c.lon + b * 0.00018))]);
     const p = gj.features[0].properties, n = ['Muy Alto', 'Alto', 'Medio'].find((x) => niv.has(x));
     const t = `${n ? `nivel ${n.toLowerCase()}` : 'fuera de las zonas de la advertencia'}${niv.has('Crecida') ? ', en zona de crecida' : ''}`;
+    if (SOLO && !vencida(p)) { // mismos colores y nombres que la leyenda
+      const cats = CAPAS.advertencia.cats.filter((x) => x[0] === n || (x[0] === 'Crecida' && niv.has('Crecida'))).sort((a, b) => (a[0] === 'Crecida') - (b[0] === 'Crecida'));
+      return (cats.map((x) => `<span class="al-f"><span class="sw-exp" style="${muestra(x)}"></span>${esc(x[1])}</span>`).join('') || '<span class="al-f">Fuera de las zonas de la advertencia</span>') + `<small class="al-v">Advertencia n.º ${esc(p.no)}, hasta el ${esc(fechaHora(p.end))}</small>`;
+    }
     return vencida(p) ? `<span class="venc">Sin alerta vigente en el mapa.</span> Última cargada: n.º ${esc(p.no)}, ${t} (venció el ${esc(fechaHora(p.end).slice(0, 10))})`
       : `${t[0].toUpperCase()}${t.slice(1)} · advertencia n.º ${esc(p.no)}, hasta el ${esc(fechaHora(p.end))}`;
   }
@@ -417,7 +421,7 @@
   function verPais(animar) {
     if (SOLO) { // sin Galápagos, que no tiene centros; a la derecha queda espacio para la leyenda
       continente ||= L.geoJSON({ type: 'FeatureCollection', features: DPA.prov.features.filter(({ properties: { DPA_PROVIN: k } }) => +k >= 1 && +k <= 24 && k !== '20') }).getBounds();
-      const m = margenes(), pc = innerWidth >= 760, o = { paddingTopLeft: [m.paddingTopLeft[0] - 8, 12], paddingBottomRight: [m.paddingBottomRight[0] + (innerWidth >= 1100 ? 90 : pc ? 6 : -10), pc ? 12 : 60], duration: 0.6 };
+      const m = margenes(), pc = innerWidth >= 760, o = { paddingTopLeft: [m.paddingTopLeft[0] - 8, 12], paddingBottomRight: [m.paddingBottomRight[0] + (pc ? -8 : -10), pc ? 12 : 60], duration: 0.6 };
       if (animar) map.flyToBounds(continente, o); else map.fitBounds(continente, { ...o, animate: false });
       return;
     }
@@ -495,8 +499,8 @@
   function pastel(ing, egr) {
     if (!(ing > 0) || egr < 0 || egr > ing) return '';
     const p = egr / ing, pc = (x) => `${(100 * x).toLocaleString('es-EC', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`, G = 2 * Math.PI, pt = (a) => `${(40 * Math.sin(a)).toFixed(2)} ${(-40 * Math.cos(a)).toFixed(2)}`;
-    const parte = (a, b, col, t) => (b - a >= 0.99999 ? `<circle r="40" fill="${col}"><title>${t}</title></circle>` : b > a ? `<path d="M0 0L${pt(a * G)}A40 40 0 ${b - a > 0.5 ? 1 : 0} 1 ${pt(b * G)}Z" fill="${col}" stroke="#fff" stroke-width="2"><title>${t}</title></path>` : '');
-    const F = [[SOLO ? '#7A1F12' : '#E07B00', 'Egresos', egr, p], [SOLO ? '#EE9A3A' : '#6A4FB3', 'En stock', ing - egr, 1 - p]];
+    const parte = (a, b, col, t) => (b - a >= 0.99999 ? `<circle r="40" fill="${col}"${SOLO ? ' stroke="#6C63C7" stroke-width="1.3"' : ''}><title>${t}</title></circle>` : b > a ? `<path d="M0 0L${pt(a * G)}A40 40 0 ${b - a > 0.5 ? 1 : 0} 1 ${pt(b * G)}Z" fill="${col}" stroke="${SOLO ? '#6C63C7' : '#fff'}" stroke-width="${SOLO ? 1.3 : 2}" stroke-linejoin="round"><title>${t}</title></path>` : '');
+    const F = [[SOLO ? '#F4F1FC' : '#E07B00', 'Egresos', egr, p], [SOLO ? '#6A2FB5' : '#6A4FB3', 'En stock', ing - egr, 1 - p]];
     return `<div class="pastel"><svg xmlns="http://www.w3.org/2000/svg" width="92" height="92" viewBox="-42 -42 84 84" role="img" aria-label="Egresos ${pc(p)}, en stock ${pc(1 - p)}">${parte(0, p, F[0][0], `Egresos: ${nf.format(egr)} (${pc(p)})`)}${parte(p, 1, F[1][0], `En stock: ${nf.format(ing - egr)} (${pc(1 - p)})`)}</svg>` +
       `<div><p>De ${nf.format(ing)} bienes ingresados</p>${F.map(([col, t, v, q]) => `<div class="pa-f"><i style="background:${col}"></i><span>${t}</span><b>${pc(q)}</b><small>${nf.format(v)}</small></div>`).join('')}</div></div>`;
   }
@@ -1425,7 +1429,7 @@
 
   // ---------------- interfaz ----------------
   function iniciarInterfaz() {
-    if (SOLO) $('franja').appendChild($('kpis')); // datos generales en la parte superior
+    if (SOLO) { $('franja').appendChild($('kpis')); $('cCoro').checked = false; } // datos generales arriba; el stock por territorio se ve al marcarlo en «Capas»
     const ajustar = () => setTimeout(() => map.invalidateSize(), 260);
     if (window.innerWidth < 760) document.body.classList.remove('panel-abierto', 'info-abierta');
     $('btnPanel').onclick = () => { const ab = document.body.classList.toggle('panel-abierto'); $('btnPanel').setAttribute('aria-expanded', ab); ajustar(); };
