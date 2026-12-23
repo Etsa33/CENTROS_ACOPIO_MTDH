@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '35 0 * * *' # hora UTC: 00:35 = 19:35 (7:35 p. m.) del día anterior en Ecuador continental. GitHub puede retrasarlo unos minutos
   push:
-    branches: [main, integracion-api] # integracion-api solo prueba la consulta: nunca publica
+    branches: [main]
   workflow_dispatch: # botón «Run workflow» para actualizar en cualquier momento
 
 permissions:
