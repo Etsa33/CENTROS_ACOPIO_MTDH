@@ -12,14 +12,14 @@ CATALOGO = {
     'AGUA': ('Agua', 'Agua (envases)'), 'KIT_ALIMENTOS': ('Kits de alimentos', 'Kits de alimentos'), 'DD_ALI_KIT_ALIMENTAC': ('Kits de alimentos', 'Kits de alimentos'),
     'TOLDOS': ('Toldos', 'Toldos'), 'BOTAS': ('Vestimenta', 'Botas de caucho'), 'DD_VES_KIT_VESTIMENT': ('Vestimenta', 'Kits de vestimenta'),
     'P_VESTIMENTA_ROPA': ('Vestimenta', 'Ropa'), 'P_VESTIMENTA_ZAPA': ('Vestimenta', 'Calzado'), 'P_VESTIMENTA_MEDI': ('Vestimenta', 'Medias'),
-    'DD_CAM_EDREDON': ('Enseres de cama', 'Edredones'), 'DD_CAM_SABANAS': ('Enseres de cama', 'Sábanas'), 'DD_JUGUETES': ('Juguetes', 'Juguetes'),
+    'DD_CAM_COBIJAS': ('Enseres de cama', 'Cobijas'), 'P_HOGAR_SABANAS': ('Enseres de cama', 'Sábanas'), 'DD_CAM_EDREDON': ('Enseres de cama', 'Edredones'), 'DD_CAM_SABANAS': ('Enseres de cama', 'Sábanas'), 'DD_JUGUETES': ('Juguetes', 'Juguetes'),
     'KIT_ASEO': ('Aseo', 'Kits de aseo'), 'DD_ASE_KIT_ASEO': ('Aseo', 'Kits de aseo'), 'DD_ASE_ALCOHOL': ('Aseo', 'Alcohol'), 'DD_ASE_DESINFECTANTE': ('Aseo', 'Desinfectante'),
     'DD_ASE_JABON': ('Aseo', 'Jabón'), 'P_ASEO_JABON_DE_B': ('Aseo', 'Jabón'), 'P_ASEO_JABON_DE_R': ('Aseo', 'Jabón'), 'DD_ASE_PANALES': ('Aseo', 'Pañales'),
     'DD_ASE_PAPEL_HIGIENI': ('Aseo', 'Papel higiénico'), 'DD_ASE_TOALLAS': ('Aseo', 'Toallas'), 'P_ASEO_CEPILLOS_D': ('Aseo', 'Cepillos de dientes'),
-    'P_ASEO_PANITOS_HU': ('Aseo', 'Pañitos húmedos'), 'P_ASEO_PASTA_DENT': ('Aseo', 'Pasta dental'),
+    'P_ASEO_PANITOS_HU': ('Aseo', 'Pañitos húmedos'), 'P_ASEO_DEL_HOGAR_': ('Aseo', 'Aseo del hogar'), 'P_ASEO_PASTA_DENT': ('Aseo', 'Pasta dental'),
     'P_ALIMENTACION_AC': ('Alimentos no perecibles', 'Aceite'), 'P_ALIMENTACION_AT': ('Alimentos no perecibles', 'Atún'), 'P_ALIMENTACION_AV': ('Alimentos no perecibles', 'Avena'),
     'P_ALIMENTACION_AZ': ('Alimentos no perecibles', 'Azúcar'), 'P_ALIMENTACION_FI': ('Alimentos no perecibles', 'Fideos'),
-    'REPELENTE': ('Otros', 'Repelente'), 'DD_COC_PLATOS': ('Otros', 'Platos'), 'DD_OTROS': ('Otros', 'Otros bienes'),
+    'REPELENTE': ('Otros', 'Repelente'), 'DD_MAS_COMIDA': ('Otros', 'Comida para mascotas'), 'DD_COC_PLATOS': ('Otros', 'Platos'), 'DD_OTROS': ('Otros', 'Otros bienes'),
 }
 NOM = {7: 'Riobamba (Dirección Provincial)', 9: 'Ambato (Mariano Castillo)', 10: 'Ambato (Pareja Diezcanseco)', 36: 'Quito Sur', 37: 'Quito Norte'}
 
@@ -31,7 +31,7 @@ def clasificar(codigo):
     return ('Alimentos no perecibles', 'Otros alimentos') if k.startswith('P_ALIMENTACION') else ('Otros', 'Otros bienes')
 
 def main():
-    raiz, base, corte = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3].split()
+    raiz, base, corte = pathlib.Path(sys.argv[1]), sys.argv[2], (sys.argv[3].split() + [''])[:2] # la hora puede faltar
     filas = json.loads(pathlib.Path(base).read_text(encoding='utf-8-sig'))
     centros = {f['properties']['n']: f['properties'] for f in json.loads((raiz / 'data/centros_acopio.geojson').read_text(encoding='utf-8-sig'))['features']}
     tot, det = OrderedDict((n, [0, 0, 0]) for n in sorted(centros)), {}

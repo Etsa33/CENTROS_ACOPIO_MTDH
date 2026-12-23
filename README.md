@@ -7,7 +7,7 @@
 Plan de Actuación: Juntos ante el Fenómeno de El Niño. Mapa web (Leaflet, estático), demo para GitHub Pages
 antes de pasar al servidor institucional con usuario y contraseña.
 
-Elaboración: DGID – SGDE – MTDH. Bases al 22 de diciembre de 2026.
+Elaboración: DGID – SGDE – MTDH. Bases al 23 de diciembre de 2026.
 
 ## Módulos
 

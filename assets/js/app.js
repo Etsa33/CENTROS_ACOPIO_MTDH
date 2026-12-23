@@ -284,7 +284,7 @@
   // ---------------- marcadores ----------------
   // centros de acopio: esfera morada con su n.º si tienen bienes en stock y círculo claro con borde morado si no tienen
   const stockSel = () => { const v = new Set(filtrados('Centro de acopio').map((c) => c.n)); return STOCK.filter((s) => v.has(s.n)); };
-  const corteStock = () => (STOCK.length ? `${fecha(STOCK[0].fecha_corte)}, ${STOCK[0].hora_corte}` : '');
+  const corteStock = () => (STOCK.length ? [fecha(STOCK[0].fecha_corte), STOCK[0].hora_corte].filter(Boolean).join(', ') : '');
   const conStock = (c) => !!c.stock && c.stock.stock_total > 0;
   const escZoom = () => { const z = map.getZoom(); return (z < 6 ? 0.62 : z < 7 ? 0.78 : z < 8 ? 0.95 : 1.15) * (innerWidth < 760 ? 0.85 : 1); };
   // todas las esferas tienen el mismo tamaño; el color dice si hay bienes
