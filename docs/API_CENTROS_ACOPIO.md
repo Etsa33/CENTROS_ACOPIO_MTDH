@@ -22,7 +22,7 @@ API (POST) -> JSON temporal -> scripts/18_stock_centros.py -> data/stock_centros
 | Elemento | Valor |
 |---|---|
 | Método | `POST` con cuerpo JSON |
-| Cuerpo | `{"apikey": "<secreto>"}` |
+| Cuerpo | `{"api_key": "<secreto>"}` |
 | Dirección | Secreto `API_URL` de GitHub Actions |
 | Clave | Secreto `API_KEY` de GitHub Actions |
 

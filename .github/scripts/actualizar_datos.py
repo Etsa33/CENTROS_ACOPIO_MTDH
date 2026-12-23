@@ -18,11 +18,11 @@ def consultar():
     if not url.startswith(ESQUEMA): raise Fallo(f'API_URL debe empezar con {ESQUEMA}')
     for i in range(1, INTENTOS + 1):
         try:
-            sol = urllib.request.Request(url, json.dumps({'apikey': clave}).encode(), method='POST',
+            sol = urllib.request.Request(url, json.dumps({'api_key': clave}).encode(), method='POST',
                                          headers={'Content-Type': 'application/json', 'Accept': 'application/json', 'User-Agent': 'actualizacion-datos/1.0'})
             with urllib.request.urlopen(sol, timeout=60) as r: return json.loads(r.read().decode('utf-8-sig'))
         except urllib.error.HTTPError as e:
-            motivo = f'la API respondió con el código HTTP {e.code}'
+            motivo = f'la API respondió con el código HTTP {e.code}' + (' (clave rechazada: revise el secreto API_KEY)' if e.code in (401, 403) else '')
             if e.code < 500 and e.code != 429: raise Fallo(motivo) from None
         except ValueError: raise Fallo('la respuesta de la API no es JSON válido') from None
         except (OSError, http.client.HTTPException) as e: motivo = f'no se pudo conectar con la API ({type(getattr(e, "reason", e)).__name__})'
