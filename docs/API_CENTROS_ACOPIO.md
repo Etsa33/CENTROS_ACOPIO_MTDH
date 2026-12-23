@@ -200,7 +200,7 @@ Una posible causa son bienes que salieron y aún no se registran en el destino. 
 - [ ] Qué responde la API ante un error (clave incorrecta, servicio caído).
 - [ ] Fecha de corte: la respuesta no la trae. Se usa la fecha y hora de Ecuador en que se hace la consulta.
 - [x] Hora de la actualización diaria: 19:35 de Ecuador (`cron` en `publicar.yml`, en hora UTC: 00:35).
-- [ ] `index.html` tiene la fecha de corte escrita a mano (pie de página y fuentes). Debe tomarse de `fecha_corte`.
+- [x] La fecha y hora del pie y de las fuentes salen de `fecha_corte` y `hora_corte` (clase `p-corte` en `index.html`). No se escriben a mano.
 
 ## 9. Probar una respuesta en local
 

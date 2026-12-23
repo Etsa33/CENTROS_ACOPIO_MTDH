@@ -1472,6 +1472,7 @@
         _expI: expoTxt(f.properties.exp_inund), _expM: expoTxt(f.properties.exp_movma) }));
       const numN = (r) => ({ ...r, ...Object.fromEntries(['n', 'ingresos', 'egresos', 'stock_total'].map((k) => [k, Number(r[k]) || 0])) });
       STOCK = sc.map(numN); BIENES = tc.map(numN);
+  if (STOCK.length) document.querySelectorAll('.p-corte').forEach((e) => (e.textContent = corteStock())); // fecha y hora de la última actualización
       const cero = { ingresos: 0, egresos: 0, stock_total: 0 };
       CENTROS.forEach((c) => (c.stock = STOCK.find((s) => s.n === c.n) || cero));
       TRANS = tr; DEMANDA = dm; COMP = co; DISP = di; ENTR = en;
