@@ -73,7 +73,6 @@
     };
     ubic.addTo(map);
     map.createPane('ubicacion'); map.getPane('ubicacion').style.zIndex = 590;
-    map.createPane('guias'); map.getPane('guias').style.zIndex = 595; map.getPane('guias').style.pointerEvents = 'none'; // líneas de los centros desplazados a su ubicación
     map.createPane('rutas'); map.getPane('rutas').style.zIndex = 445; // rutas FedEx (curvas)
     map.createPane('puntos'); map.getPane('puntos').style.zIndex = 610; // puntos de entrega y/o partida, sobre la punta de los pines (SVG: salen en la descarga)
     map.createPane('coro'); map.getPane('coro').style.zIndex = 375; map.getPane('coro').style.pointerEvents = 'none'; // coropletas, debajo de las amenazas
@@ -106,8 +105,7 @@
     let h = '';
     const v = vista(), esp = coroSpec();
     if (v === 'cap') {
-      if ($('cCentros').checked) h += `<div class="lg-grupo"><h4>Centros de acopio</h4>${[['<span class="esf esf-s"></span>', 'Con bienes en stock'], ['<span class="esf esf-0"></span>', 'Sin bienes registrados'], ...(estado.sel ? [['<span class="esf-sel"></span>', 'Centro seleccionado']] : []),
-        ['<span class="ln-guia"></span>', 'Ubicación, si el número va desplazado']].map((x) => `<div class="row"><span class="esf-c m">${x[0]}</span>${x[1]}</div>`).join('')}</div>`;
+      if ($('cCentros').checked) h += `<div class="lg-grupo"><h4>Centros de acopio</h4>${[['<span class="esf esf-s"></span>', 'Con bienes en stock'], ['<span class="esf esf-0"></span>', 'Sin bienes registrados'], ...(estado.sel ? [['<span class="esf-sel"></span>', 'Centro seleccionado']] : [])].map((x) => `<div class="row"><span class="esf-c m">${x[0]}</span>${x[1]}</div>`).join('')}</div>`;
       const f = [[$('cBodegas').checked, '<span class="pt pt-par"></span>', 'Bodega'],
         [$('cDirecciones').checked, '<span class="pt pt-ent"></span>', 'Dirección provincial']].filter((x) => x[0]);
       if (f.length) h += `<div class="lg-grupo"><h4>Otros puntos</h4>${f.map((x) => `<div class="row">${x[1]}${x[2]}</div>`).join('')}</div>`;
@@ -302,10 +300,10 @@
     const r = radioC(), R = r + (sel ? 6 : 2), [dx, dy] = desp.get(c.n) || [0, 0];
     return L.divIcon({ className: 'ec', html: svgCentro(String(c.n), r, conStock(c), sel), iconSize: [2 * R, 2 * R], iconAnchor: [R - dx, R - dy], popupAnchor: [dx, dy - r] });
   }
-  // separa los números que se taparían en el nivel de acercamiento actual; una línea los une a su ubicación exacta
-  let capaGuias, rendGuias, nodos = [];
+  // separa los números que se taparían en el nivel de acercamiento actual; al acercarse, cada uno queda en su ubicación
+  let nodos = [];
   function separar() {
-    if (!capa || !nodos.length) { capaGuias?.clearLayers(); return; }
+    if (!capa || !nodos.length) return;
     const P = nodos.map((c) => map.project([c.lat, c.lon])), r = nodos.map(() => radioC() + 1);
     const Q = P.map((p, i) => [p.x + 0.5 * Math.cos(i * 2.4), p.y + 0.5 * Math.sin(i * 2.4)]), m = r.map((x) => 1 / (x * x));
     for (let it = 0; it < 500; it++) {
@@ -319,15 +317,9 @@
       if (mov < 0.3) break;
       if (it < 350) Q.forEach((q, i) => { q[0] += (P[i].x - q[0]) * 0.03; q[1] += (P[i].y - q[1]) * 0.03; });
     }
-    capaGuias ||= L.layerGroup(); capaGuias.clearLayers(); rendGuias ||= L.svg({ pane: 'guias' });
-    if (map.hasLayer(capa)) capaGuias.addTo(map);
     nodos.forEach((c, i) => {
       let dx = Q[i][0] - P[i].x, dy = Q[i][1] - P[i].y; if (Math.hypot(dx, dy) < 1.5) dx = dy = 0;
       desp.set(c.n, [dx, dy]); marcadores.get(c.n).setIcon(icono(c, estado.sel === c.n));
-      if (Math.hypot(dx, dy) <= r[i]) return; // sin línea si el punto queda dentro de su círculo
-      const o = { pane: 'guias', renderer: rendGuias, interactive: false };
-      L.polyline([[c.lat, c.lon], map.unproject([Q[i][0], Q[i][1]])], { ...o, color: conStock(c) ? '#1F2330' : '#6C63C7', weight: conStock(c) ? 1.4 : 0.9 }).addTo(capaGuias);
-      L.circleMarker([c.lat, c.lon], { ...o, radius: conStock(c) ? 2.8 : 1.8, color: '#fff', weight: 0.6, fillColor: '#ED1C26', fillOpacity: 1 }).addTo(capaGuias);
     });
   }
   // exposición a amenazas (script 15): categoría más alta a 200 m o menos del centro
@@ -1240,7 +1232,6 @@
   function actualizar(ajustar) {
     const ver = vista() === 'cap' && $('cCentros').checked;
     if (ver && !map.hasLayer(capa)) capa.addTo(map); else if (!ver && map.hasLayer(capa)) map.removeLayer(capa);
-    if (!ver && capaGuias) map.removeLayer(capaGuias);
     pintarCoro(); pintarEntregas(); pintarLeyenda(); pintarPuntos(ajustar); pintarPuntosEntrega(); pintarRutas(); pintarPanel(); pintarLeyenda(); }
 
   // ---------------- cambio de módulo y de opciones ----------------

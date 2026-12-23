@@ -263,8 +263,6 @@ body.en-inicio .escena{position:absolute;inset:0;z-index:-1;visibility:hidden}
 .esf-s{background:radial-gradient(circle at 35% 30%,#CDB4F5,#6A2FB5 45%,#3B0F6B)}
 .pt-stock{background:#6A2FB5;border:2px solid #fff;box-shadow:0 0 0 1px #6A2FB5}
 .pt-sin{width:10px;height:10px;background:#F3F3F6;border:1.5px solid #6C63C7}
-.ln-guia{position:relative;width:20px;height:1.5px;background:#1F2330}
-.ln-guia::before{content:"";position:absolute;left:-2px;top:-2px;width:5.5px;height:5.5px;border-radius:50%;background:#ED1C26}
 .bie-tab tbody tr[data-n]{cursor:pointer}.bie-tab tbody tr[data-n]:hover{background:#f4f1fc}
 .bie-tab td:last-child{font-weight:800}
 .bie-tab .num{display:inline-block;min-width:20px;margin-right:5px;padding:1px 3px;border-radius:9px;background:#6A2FB5;color:#fff;font-size:9px;font-weight:800;text-align:center}
