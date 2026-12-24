@@ -106,7 +106,7 @@
     let h = '';
     const v = vista(), esp = coroSpec();
     if (v === 'cap') {
-      if ($('cCentros').checked) h += `<div class="lg-grupo"><h4>Centros de acopio</h4>${[['<span class="esf esf-s"></span>', 'Con bienes en stock'], ['<span class="esf esf-0"></span>', 'Sin bienes registrados'], ...(estado.sel ? [['<span class="esf-sel"></span>', 'Centro seleccionado']] : [])].map((x) => `<div class="row"><span class="esf-c m">${x[0]}</span>${x[1]}</div>`).join('')}</div>`;
+      if ($('cCentros').checked) h += `<div class="lg-grupo"><h4>Centros de acopio</h4>${[['<span class="esf esf-s"></span>', 'Con bienes en stock'], ...(filtrados('Centro de acopio').some(recibio) ? [['<span class="esf esf-r"></span>', 'Con stock y traslados recibidos']] : []), ['<span class="esf esf-0"></span>', 'Sin bienes registrados'], ...(estado.sel ? [['<span class="esf-sel"></span>', 'Centro seleccionado']] : [])].map((x) => `<div class="row"><span class="esf-c m">${x[0]}</span>${x[1]}</div>`).join('')}</div>`;
       const f = [[$('cBodegas').checked, '<span class="pt pt-par"></span>', 'Bodega'],
         [$('cDirecciones').checked, '<span class="pt pt-ent"></span>', 'Dirección provincial']].filter((x) => x[0]);
       if (f.length) h += `<div class="lg-grupo"><h4>Otros puntos</h4>${f.map((x) => `<div class="row">${x[1]}${x[2]}</div>`).join('')}</div>`;
@@ -289,21 +289,22 @@
   const stockSel = () => { const v = new Set(filtrados('Centro de acopio').map((c) => c.n)); return STOCK.filter((s) => v.has(s.n)); };
   const corteStock = () => (STOCK.length ? [fecha(STOCK[0].fecha_corte), STOCK[0].hora_corte].filter(Boolean).join(', ') : '');
   const conStock = (c) => !!c.stock && c.stock.stock_total > 0;
+  const recibio = (c) => REP && conStock(c) && c.stock.tras_recibidos > 0; // ya recibió traslados de otros centros: esfera dorada
   const escZoom = () => { const z = map.getZoom(); return (z < 6 ? 0.62 : z < 7 ? 0.78 : z < 8 ? 0.95 : 1.15) * (innerWidth < 760 ? 0.85 : 1); };
   // todas las esferas tienen el mismo tamaño; el color dice si hay bienes
   const radioC = () => 12 * escZoom();
-  function svgCentro(txt, r, con, sel) { // sel: aro turquesa, como la selección de ArcGIS
+  function svgCentro(txt, r, con, sel, rec) { // sel: aro turquesa, como la selección de ArcGIS
     const R = r + (sel ? 6 : 2), fs = Math.min(15, Math.max(8, r * (txt.length > 2 ? 0.7 : 0.95)));
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${2 * R}" height="${2 * R}" viewBox="${-R} ${-R} ${2 * R} ${2 * R}">` +
-      (con ? '<defs><radialGradient id="gc-s" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#CDB4F5"/><stop offset=".45" stop-color="#6A2FB5"/><stop offset="1" stop-color="#3B0F6B"/></radialGradient></defs>' : '') +
+      (con ? '<defs><radialGradient id="gc-s" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#CDB4F5"/><stop offset=".45" stop-color="#6A2FB5"/><stop offset="1" stop-color="#3B0F6B"/></radialGradient><radialGradient id="gc-r" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFEDB3"/><stop offset=".45" stop-color="#F5B325"/><stop offset="1" stop-color="#C98A00"/></radialGradient></defs>' : '') +
       (sel ? `<circle r="${r + 3}" fill="none" stroke="#007C89" stroke-width="5.6"/><circle r="${r + 2.8}" fill="none" stroke="#00FFFF" stroke-width="4"/>` : '') +
-      `<circle r="${r}" fill="${con ? 'url(#gc-s)' : '#F5F3FC'}" stroke="${con ? '#fff' : '#6C63C7'}" stroke-width="1.6"/>` +
-      `<text y="${fs * 0.36}" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="${fs}" font-weight="${con ? 800 : 600}" fill="${con ? '#fff' : '#454193'}">${txt}</text></svg>`;
+      `<circle r="${r}" fill="${rec ? 'url(#gc-r)' : con ? 'url(#gc-s)' : '#F5F3FC'}" stroke="${con ? '#fff' : '#6C63C7'}" stroke-width="1.6"/>` +
+      `<text y="${fs * 0.36}" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="${fs}" font-weight="${con ? 800 : 600}" fill="${rec ? '#3B2500' : con ? '#fff' : '#454193'}">${txt}</text></svg>`;
   }
   const desp = new Map(); // n.º -> desplazamiento en píxeles para que los números no se tapen
   function icono(c, sel) {
     const r = radioC(), R = r + (sel ? 6 : 2), [dx, dy] = desp.get(c.n) || [0, 0];
-    return L.divIcon({ className: 'ec', html: svgCentro(String(c.n), r, conStock(c), sel), iconSize: [2 * R, 2 * R], iconAnchor: [R - dx, R - dy], popupAnchor: [dx, dy - r] });
+    return L.divIcon({ className: 'ec', html: svgCentro(String(c.n), r, conStock(c), sel, recibio(c)), iconSize: [2 * R, 2 * R], iconAnchor: [R - dx, R - dy], popupAnchor: [dx, dy - r] });
   }
   // separa los números que se taparían en el nivel de acercamiento actual; al acercarse, cada uno queda en su ubicación
   let nodos = [];
@@ -537,7 +538,7 @@
   function pintarNombres() {
     const L = filtrados('Centro de acopio', true), caja = $('nombres'), y = caja.scrollTop, g = new Map();
     L.forEach((c) => { if (!g.has(c.cod_prov)) g.set(c.cod_prov, []); g.get(c.cod_prov).push(c); });
-    const cls = (c) => (conStock(c) ? 's' : ''), tit = (c) => (conStock(c) ? `${nf.format(c.stock.stock_total)} bienes en stock` : 'Sin bienes registrados');
+    const cls = (c) => (recibio(c) ? 's r' : conStock(c) ? 's' : ''), tit = (c) => (conStock(c) ? `${nf.format(c.stock.stock_total)} bienes en stock` : 'Sin bienes registrados');
     $('totNombres').textContent = nf.format(L.length);
     $('btnTodos').hidden = !(estado.prov || estado.cen);
     caja.innerHTML = [...g].sort((a, b) => a[1][0].provincia_dpa.localeCompare(b[1][0].provincia_dpa, 'es')).map(([k, F]) =>
