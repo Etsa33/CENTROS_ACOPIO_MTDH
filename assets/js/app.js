@@ -112,8 +112,8 @@
       if (f.length) h += `<div class="lg-grupo"><h4>Otros puntos</h4>${f.map((x) => `<div class="row">${x[1]}${x[2]}</div>`).join('')}</div>`;
     }
     if (conTras() && estTras.size) {
-      const fl = (c, d) => `<svg width="24" height="10" viewBox="0 0 24 10" style="flex:none"><path d="M1 5H16" stroke="${c}" stroke-width="2.4"${d ? ' stroke-dasharray="4 3"' : ''} stroke-linecap="round"/><path d="M14 0.5L23 5L14 9.500L16.500 5Z" fill="${c}"/></svg>`;
-      h += `<div class="lg-grupo"><h4>Traslados entre centros</h4>${Object.entries(TRAS_EST).filter(([k]) => estTras.has(k)).map(([t, x]) => `<div class="row">${fl(x[1], x[2])}${t}</div>`).join('')}</div>`;
+      const fl = (c, b) => `<svg width="30" height="14" viewBox="0 0 30 14" style="flex:none"><path d="M3 7H18" stroke="${b}" stroke-width="5.200" stroke-linecap="round"/><path d="M15 1L28.500 7L15 13L18 7Z" fill="${c}" stroke="${b}" stroke-width="1.200" stroke-linejoin="round"/><path d="M3 7H19" stroke="${c}" stroke-width="3.400" stroke-linecap="round"/></svg>`;
+      h += `<div class="lg-grupo"><h4>Traslados entre centros</h4>${Object.entries(TRAS_EST).filter(([k]) => estTras.has(k)).map(([t, x]) => `<div class="row">${fl(...x)}${t}</div>`).join('')}</div>`;
     }
     if (conRutas()) {
       h += `<div class="lg-grupo"><h4>${v === 'senae' ? 'SENAE' : 'Despachos'}</h4>` +
@@ -345,7 +345,7 @@
   // flechas de los traslados: del centro de origen al de destino (no son el recorrido por carretera), una por par de centros y estado.
   // Se calculan en píxeles para que nazcan y terminen en el borde de la esfera aunque el mapa la haya separado: se redibujan con cada zoom
   let capaTras, estTras = new Set(); // estTras: estados que se ven, para la leyenda
-  const TRAS_EST = { 'En camino': ['fl-tras', '#E0148A', null], Recibido: ['fl-trasr', '#D99A00', '6 5'] };
+  const TRAS_EST = { 'En camino': ['#E0148A', '#8E0755'], Recibido: ['#FFB400', '#8A5A00'] }; // color y contorno
   const conTras = () => REP && vista() === 'cap' && $('cTras').checked;
   function pintarFlechas() {
     if (!REP) return;
@@ -354,20 +354,28 @@
     const c = CENTROS.find((x) => x.id === estado.det), terr = traslDe(new Set(stockSel().map((s) => s.n))), suyos = c ? traslDe(new Set([c.n])) : [], G = new Map();
     (suyos.length ? suyos : terr).forEach((t) => { estTras.add(t.estado); const k = `${t.n_origen}|${t.n_destino}|${t.estado}`; if (!G.has(k)) G.set(k, []); G.get(k).push(t); });
     const px = (n) => { const x = CENTROS.find((y) => y.n === n), [dx, dy] = desp.get(n) || [0, 0]; return map.project([x.lat, x.lon]).add([dx, dy]); }, radio = (n) => radioC() + (estado.sel === n ? 7 : 2);
-    [...G.values()].sort((a, b) => (a[0].por_recibir > 0) - (b[0].por_recibir > 0)).forEach((T) => {
-      const t = T[0], o = t.n_origen, d = t.n_destino; if (!marcadores.has(o) || !marcadores.has(d)) return;
-      const a = px(o), b = px(d), D = a.distanceTo(b), k = Math.min(0.22 * D, 120), cx = (a.x + b.x) / 2 + ((b.y - a.y) / (D || 1)) * k, cy = (a.y + b.y) / 2 - ((b.x - a.x) / (D || 1)) * k;
-      const P = Array.from({ length: 121 }, (_, i) => { const s = i / 120, u = 1 - s; return L.point(u * u * a.x + 2 * u * s * cx + s * s * b.x, u * u * a.y + 2 * u * s * cy + s * s * b.y); }).filter((p) => p.distanceTo(a) >= radio(o) && p.distanceTo(b) >= radio(d));
-      if (P.length < 2 || P[0].distanceTo(P[P.length - 1]) < 10) return; // esferas casi juntas: la flecha aparece al acercarse
-      const [id, col, raya] = TRAS_EST[t.estado] || TRAS_EST.Recibido, cam = t.por_recibir > 0;
-      const LL = P.map((p) => map.unproject(p)), op = { pane: 'rutas', renderer: rendRutas, noClip: true, smoothFactor: 0 };
-      L.polyline(LL, { ...op, color: '#fff', weight: cam ? 6 : 4.6, opacity: 0.9, interactive: false }).addTo(capaTras); // borde blanco: se distingue de los límites
-      const ln = L.polyline(LL, { ...op, color: col, weight: cam ? 3 : 2.2, opacity: 1, dashArray: raya, lineCap: 'round' })
-        .bindTooltip(`<b>${o}. ${esc(t.origen)} → ${d}. ${esc(t.destino)}</b><br>${esc(t.estado)}: ${nf.format(sumaN(T, 'bienes'))} bienes${T.length > 1 ? ` en ${T.length} traslados` : ''}` +
-          T.map((x) => `<br>${fecha(x.fecha)} · ${nf.format(x.bienes)} bienes${x.por_recibir && x.por_recibir < x.bienes ? ` (faltan por recibir ${nf.format(x.por_recibir)})` : ''}`).join(''), { sticky: true, className: 'tt' }).addTo(capaTras);
-      const svg = rendRutas._container;
-      if (!svg.querySelector('#fl-tras')) svg.insertAdjacentHTML('afterbegin', `<defs>${Object.values(TRAS_EST).map(([i, q]) => `<marker id="${i}" markerUnits="userSpaceOnUse" markerWidth="17" markerHeight="16" viewBox="0 0 17 16" refX="14" refY="8" orient="auto"><path d="M1 1L15 8L1 15L5 8Z" fill="${q}" stroke="#fff" stroke-width="1"/></marker>`).join('')}</defs>`);
-      ln.getElement().setAttribute('marker-end', `url(#${id})`);
+    const F = [...G.values()].filter(([t]) => marcadores.has(t.n_origen) && marcadores.has(t.n_destino)).map((T) => ({ T, a: px(T[0].n_origen), b: px(T[0].n_destino), k: 0.22 }));
+    // varias flechas al mismo centro: se abren en abanico para que no se encimen
+    const D = new Map(); F.forEach((f) => { const d = f.T[0].n_destino; if (!D.has(d)) D.set(d, []); D.get(d).push(f); });
+    D.forEach((S) => {
+      if (S.length < 2) return;
+      const ang = (f) => Math.atan2(f.a.y - f.b.y, f.a.x - f.b.x), a0 = ang(S[0]); S.forEach((f) => { const x = ang(f) - a0; f.g = Math.atan2(Math.sin(x), Math.cos(x)); });
+      S.sort((x, y) => x.g - y.g).forEach((f, i) => { f.k = -0.34 + (0.68 * i) / (S.length - 1); });
+    });
+    F.sort((x, y) => (x.T[0].por_recibir > 0) - (y.T[0].por_recibir > 0)).forEach(({ T, a, b, k }) => {
+      const t = T[0], o = t.n_origen, d = t.n_destino, dist = a.distanceTo(b) || 1, q = Math.sign(k) * Math.min(Math.abs(k) * dist, 120), cx = (a.x + b.x) / 2 + ((b.y - a.y) / dist) * q, cy = (a.y + b.y) / 2 - ((b.x - a.x) / dist) * q;
+      const P = Array.from({ length: 401 }, (_, i) => { const s = i / 400, u = 1 - s; return L.point(u * u * a.x + 2 * u * s * cx + s * s * b.x, u * u * a.y + 2 * u * s * cy + s * s * b.y); }).filter((p) => p.distanceTo(a) >= radio(o) && p.distanceTo(b) >= radio(d));
+      const fin = P[P.length - 1], largo = P.length > 1 ? P[0].distanceTo(fin) : 0;
+      if (largo < 12) return; // esferas casi juntas: la flecha aparece al acercarse
+      const [col, borde] = TRAS_EST[t.estado] || TRAS_EST.Recibido, h = Math.max(11, Math.min(22, largo * 0.5)), w = 2.6 + (h - 11) * 0.17; // punta y grosor según el largo disponible
+      const LP = P.filter((p) => p.distanceTo(fin) >= h * 0.72), base = LP[LP.length - 1] || P[0], m = fin.distanceTo(base) || 1, ux = (fin.x - base.x) / m, uy = (fin.y - base.y) / m;
+      const en = (x, y) => map.unproject(L.point(fin.x - ux * x - uy * y, fin.y - uy * x + ux * y)), punta = [en(0, 0), en(h, h * 0.48), en(h * 0.76, 0), en(h, -h * 0.48)], LL = LP.map((p) => map.unproject(p));
+      const op = { pane: 'rutas', renderer: rendRutas, noClip: true, smoothFactor: 0, opacity: 1, fillOpacity: 1, lineJoin: 'round', lineCap: 'round' };
+      // de abajo hacia arriba: halo blanco, contorno oscuro y color; siempre en línea sólida
+      [[w + 5, '#fff', 5], [w + 1.8, borde, 1.8]].forEach(([g, x, r]) => { L.polyline(LL, { ...op, color: x, weight: g, interactive: false }).addTo(capaTras); L.polygon(punta, { ...op, color: x, fillColor: x, weight: r, interactive: false }).addTo(capaTras); });
+      const txt = `<b>${o}. ${esc(t.origen)} → ${d}. ${esc(t.destino)}</b><br>${esc(t.estado)}: ${nf.format(sumaN(T, 'bienes'))} bienes${T.length > 1 ? ` en ${T.length} traslados` : ''}` +
+        T.map((x) => `<br>${fecha(x.fecha)} · ${nf.format(x.bienes)} bienes${x.por_recibir && x.por_recibir < x.bienes ? ` (faltan por recibir ${nf.format(x.por_recibir)})` : ''}`).join('');
+      [L.polyline(LL, { ...op, color: col, weight: w, className: 'fl-tras' }), L.polygon(punta, { ...op, stroke: false, fillColor: col })].forEach((x) => x.bindTooltip(txt, { sticky: true, className: 'tt' }).addTo(capaTras));
     });
   }
   function pintarTraslados() {
