@@ -112,7 +112,7 @@
       if (f.length) h += `<div class="lg-grupo"><h4>Otros puntos</h4>${f.map((x) => `<div class="row">${x[1]}${x[2]}</div>`).join('')}</div>`;
     }
     if (conTras() && estTras.size) {
-      const fl = (c, b) => `<svg width="30" height="14" viewBox="0 0 30 14" style="flex:none"><path d="M3 7H18" stroke="${b}" stroke-width="3.800" stroke-linecap="round"/><path d="M17 2.500L28 7L17 11.500L19.500 7Z" fill="${c}" stroke="${b}" stroke-width="1.200" stroke-linejoin="round"/><path d="M3 7H19" stroke="${c}" stroke-width="2.400" stroke-linecap="round"/></svg>`;
+      const fl = (c, b) => `<svg width="30" height="14" viewBox="0 0 30 14" style="flex:none"><path d="M3 7H18" stroke="${b}" stroke-width="3.200" stroke-linecap="round"/><path d="M17 2.500L28 7L17 11.500L19.500 7Z" fill="${c}" stroke="${b}" stroke-width="1.200" stroke-linejoin="round"/><path d="M3 7H19" stroke="${c}" stroke-width="2" stroke-linecap="round"/></svg>`;
       h += `<div class="lg-grupo"><h4>Traslados entre centros</h4>${Object.entries(TRAS_EST).filter(([k]) => estTras.has(k)).map(([t, x]) => `<div class="row">${fl(...x)}${t}</div>`).join('')}</div>`;
     }
     if (conRutas()) {
@@ -367,12 +367,12 @@
       const P = Array.from({ length: 401 }, (_, i) => { const s = i / 400, u = 1 - s; return L.point(u * u * a.x + 2 * u * s * cx + s * s * b.x, u * u * a.y + 2 * u * s * cy + s * s * b.y); }).filter((p) => p.distanceTo(a) >= radio(o) && p.distanceTo(b) >= radio(d));
       const fin = P[P.length - 1], largo = P.length > 1 ? P[0].distanceTo(fin) : 0;
       if (largo < 12) return; // esferas casi juntas: la flecha aparece al acercarse
-      const [col, borde] = TRAS_EST[t.estado] || TRAS_EST.Recibido, h = Math.max(10, Math.min(17, largo * 0.45)), w = 1.8 + (h - 10) * 0.14; // punta y grosor según el largo disponible
+      const [col, borde] = TRAS_EST[t.estado] || TRAS_EST.Recibido, h = Math.max(9.5, Math.min(15.5, largo * 0.43)), w = 1.5 + (h - 9.5) * 0.12; // punta y grosor según el largo disponible
       const LP = P.filter((p) => p.distanceTo(fin) >= h * 0.72), base = LP[LP.length - 1] || P[0], m = fin.distanceTo(base) || 1, ux = (fin.x - base.x) / m, uy = (fin.y - base.y) / m;
       const en = (x, y) => map.unproject(L.point(fin.x - ux * x - uy * y, fin.y - uy * x + ux * y)), punta = [en(0, 0), en(h, h * 0.48), en(h * 0.76, 0), en(h, -h * 0.48)], LL = LP.map((p) => map.unproject(p));
       const op = { pane: 'rutas', renderer: rendRutas, noClip: true, smoothFactor: 0, opacity: 1, fillOpacity: 1, lineJoin: 'round', lineCap: 'round' };
       // de abajo hacia arriba: halo blanco, contorno oscuro y color; siempre en línea sólida
-      [[w + 3.4, '#fff', 3.6], [w + 1.2, borde, 1.2]].forEach(([g, x, r]) => { L.polyline(LL, { ...op, color: x, weight: g, interactive: false }).addTo(capaTras); L.polygon(punta, { ...op, color: x, fillColor: x, weight: r, interactive: false }).addTo(capaTras); });
+      [[w + 3, '#fff', 3.2], [w + 1, borde, 1]].forEach(([g, x, r]) => { L.polyline(LL, { ...op, color: x, weight: g, interactive: false }).addTo(capaTras); L.polygon(punta, { ...op, color: x, fillColor: x, weight: r, interactive: false }).addTo(capaTras); });
       const txt = `<b>${o}. ${esc(t.origen)} → ${d}. ${esc(t.destino)}</b><br>${esc(t.estado)}: ${nf.format(sumaN(T, 'bienes'))} bienes${T.length > 1 ? ` en ${T.length} traslados` : ''}` +
         T.map((x) => `<br>${fecha(x.fecha)} · ${nf.format(x.bienes)} bienes${x.por_recibir && x.por_recibir < x.bienes ? ` (faltan por recibir ${nf.format(x.por_recibir)})` : ''}`).join('');
       [L.polyline(LL, { ...op, color: col, weight: w, className: 'fl-tras' }), L.polygon(punta, { ...op, stroke: false, fillColor: col })].forEach((x) => x.bindTooltip(txt, { sticky: true, className: 'tt' }).addTo(capaTras));
