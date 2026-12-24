@@ -2,6 +2,8 @@
 
 > **Versión actual:** se muestra solo el módulo «Capacidad institucional», sin portada ni pestañas. Para volver a los 5 módulos, en `index.html` cambie la clase `un-modulo` de `<body>` por `en-inicio` y publique los datos de los demás módulos.
 >
+> **Cifras de `index.html` (desde el 24/12/2026):** salen del reporte «Juntos ante El Niño · Provincia» (`data/reporte_centros.csv`, `reporte_bienes.csv` y `reporte_traslados.csv`, script 21), que incluye los traslados entre centros. La consulta diaria de la API sigue generando `stock_centros.csv` y `bienes_centros.csv`, pero el mapa los usa solo si no existen los archivos `reporte_*`. Cuando la API entregue estos mismos datos, basta con generar esos tres archivos con las mismas columnas, o borrarlos para volver a la API.
+>
 > **Ramas:** `main` es producción (solo centros de acopio) y es la única que se publica en GitHub Pages. `test` es de trabajo y no se publica: portada y 5 módulos; se genera con `scripts/20_revision.py`.
 
 Plan de Actuación: Juntos ante el Fenómeno de El Niño. Mapa web (Leaflet, estático), demo para GitHub Pages
@@ -82,6 +84,7 @@ python -I scripts/14_stock_kits.py . <stock_kits.xlsx> "<ORGANIZACION_TERRITORIA
 python -I scripts/16_puntos_entrega.py . <Matriz_Movilizacion_retiro_y_entrega.xlsx> <Registro_bienes_por_provincia_y_transporte.xlsx>   # puntos de entrega y/o partida, rutas y Artículos SENAE
 python -I scripts/17_modulos.py . <carpeta de bases del día> <inundaciones.shp> <movma_2011.shp> "<ORGANIZACION_TERRITORIAL_PARROQUIAL.shp>"   # datos de los módulos y matriz unificada (entorno geo; siempre después del 16)
 python -I scripts/18_stock_centros.py . <Base_centros_acopio.json> "AAAA-MM-DD HH:MM"   # bienes por centro de acopio y fecha de corte
+python -I scripts/21_reporte_juntos.py . <MTDH_datos_riesgos_….xlsx>   # stock y traslados del reporte por provincia (toma la fecha de corte del archivo)
 ```
 
 **Interno y público.** Los scripts 04, 05, 08 y 10 trabajan con `../01_auxiliares/centros_acopio_interno.geojson`

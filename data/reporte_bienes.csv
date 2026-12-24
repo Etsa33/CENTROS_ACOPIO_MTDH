@@ -1,0 +1,148 @@
+n,tipo_bien,bien,stock_total
+1,Agua,Agua (envases),645
+1,Kits de alimentos,Kits de alimentos,20
+1,Alimentos no perecibles,Alimentos,82
+1,Vestimenta,"Ropa, calzado y kits de vestimenta",318
+1,Aseo,Aseo personal,127
+1,Juguetes,Juguetes,11
+2,Agua,Agua (envases),73
+2,Alimentos no perecibles,Alimentos,4
+2,Aseo,Aseo personal,3
+4,Agua,Agua (envases),96
+4,Kits de alimentos,Kits de alimentos,10
+6,Agua,Agua (envases),10
+7,Agua,Agua (envases),369
+8,Agua,Agua (envases),662
+8,Kits de alimentos,Kits de alimentos,173
+8,Alimentos no perecibles,Alimentos,151
+8,Vestimenta,Botas de caucho,2
+8,Aseo,Aseo personal,385
+8,Otros,Repelente,1
+9,Kits de alimentos,Kits de alimentos,25
+9,Vestimenta,Botas de caucho,12
+9,Vestimenta,"Ropa, calzado y kits de vestimenta",21
+9,Enseres de cama,Menaje de cama,55
+9,Aseo,Aseo personal,25
+9,Otros,Atención de emergencias,1
+9,Otros,Repelente,6
+10,Agua,Agua (envases),235
+11,Kits de alimentos,Kits de alimentos,10
+12,Alimentos no perecibles,Alimentos,17
+13,Agua,Agua (envases),2637
+13,Kits de alimentos,Kits de alimentos,42
+13,Alimentos no perecibles,Alimentos,600
+13,Vestimenta,Botas de caucho,10
+13,Enseres de cama,Menaje de cama,14
+13,Aseo,Aseo personal,106
+13,Otros,Atención de emergencias,15
+13,Otros,Repelente,8
+14,Agua,Agua (envases),318
+15,Agua,Agua (envases),96
+15,Alimentos no perecibles,Alimentos,315
+15,Aseo,Aseo del hogar,3
+15,Aseo,Aseo personal,45
+16,Kits de alimentos,Kits de alimentos,1
+17,Agua,Agua (envases),161
+17,Alimentos no perecibles,Alimentos,105
+18,Agua,Agua (envases),23
+18,Kits de alimentos,Kits de alimentos,8
+18,Alimentos no perecibles,Alimentos,12
+18,Otros,Menaje de cocina,1
+18,Otros,Repelente,3
+19,Agua,Agua (envases),124
+19,Kits de alimentos,Kits de alimentos,9
+20,Agua,Agua (envases),196
+20,Kits de alimentos,Kits de alimentos,5
+20,Aseo,Aseo personal,2
+20,Toldos,Toldos,1
+21,Agua,Agua (envases),28
+22,Agua,Agua (envases),22
+23,Agua,Agua (envases),16
+23,Alimentos no perecibles,Alimentos,34
+23,Aseo,Aseo personal,5
+24,Agua,Agua (envases),132
+24,Alimentos no perecibles,Alimentos,73
+24,Aseo,Aseo personal,43
+25,Alimentos no perecibles,Alimentos,11
+25,Vestimenta,"Ropa, calzado y kits de vestimenta",35
+25,Aseo,Aseo personal,12
+26,Agua,Agua (envases),318
+26,Kits de alimentos,Kits de alimentos,21
+26,Enseres de cama,Menaje de cama,1
+26,Aseo,Aseo personal,11
+26,Otros,Menaje de cocina,6
+28,Agua,Agua (envases),768
+28,Alimentos no perecibles,Alimentos,2551
+28,Aseo,Aseo del hogar,11
+28,Aseo,Aseo personal,67
+29,Agua,Agua (envases),75
+29,Kits de alimentos,Kits de alimentos,2
+30,Agua,Agua (envases),254
+30,Kits de alimentos,Kits de alimentos,22
+30,Alimentos no perecibles,Alimentos,150
+30,Aseo,Aseo personal,72
+31,Agua,Agua (envases),30
+32,Agua,Agua (envases),37
+32,Alimentos no perecibles,Alimentos,9
+33,Agua,Agua (envases),414
+33,Kits de alimentos,Kits de alimentos,60
+33,Vestimenta,Botas de caucho,3
+33,Aseo,Aseo del hogar,14
+33,Toldos,Toldos,2
+34,Agua,Agua (envases),516
+34,Kits de alimentos,Kits de alimentos,162
+35,Agua,Agua (envases),230
+35,Alimentos no perecibles,Alimentos,300
+35,Aseo,Aseo personal,522
+36,Agua,Agua (envases),147
+36,Kits de alimentos,Kits de alimentos,112
+36,Toldos,Toldos,5
+37,Agua,Agua (envases),3633
+37,Vestimenta,Botas de caucho,1
+37,Otros,Repelente,35
+38,Agua,Agua (envases),370
+38,Kits de alimentos,Kits de alimentos,100
+39,Agua,Agua (envases),112
+39,Alimentos no perecibles,Alimentos,74
+39,Aseo,Aseo personal,18
+41,Agua,Agua (envases),18
+41,Kits de alimentos,Kits de alimentos,12
+41,Vestimenta,Botas de caucho,6
+41,Aseo,Aseo personal,48
+42,Agua,Agua (envases),45
+42,Kits de alimentos,Kits de alimentos,8
+42,Alimentos no perecibles,Alimentos,37
+42,Aseo,Aseo del hogar,1
+42,Aseo,Aseo personal,32
+42,Otros,Repelente,12
+44,Agua,Agua (envases),222
+45,Agua,Agua (envases),16
+45,Kits de alimentos,Kits de alimentos,7
+45,Alimentos no perecibles,Alimentos,108
+45,Aseo,Aseo personal,20
+47,Agua,Agua (envases),140
+47,Kits de alimentos,Kits de alimentos,16
+47,Alimentos no perecibles,Alimentos,143
+47,Vestimenta,Botas de caucho,1
+47,Vestimenta,"Ropa, calzado y kits de vestimenta",60
+47,Aseo,Aseo del hogar,5
+47,Aseo,Aseo personal,9
+48,Agua,Agua (envases),20
+48,Kits de alimentos,Kits de alimentos,1
+48,Aseo,Aseo personal,7
+49,Agua,Agua (envases),71
+49,Kits de alimentos,Kits de alimentos,2
+50,Agua,Agua (envases),576
+50,Alimentos no perecibles,Alimentos,5
+50,Aseo,Aseo del hogar,75
+50,Aseo,Aseo personal,48
+51,Agua,Agua (envases),566
+51,Kits de alimentos,Kits de alimentos,77
+51,Toldos,Toldos,5
+52,Agua,Agua (envases),112
+53,Agua,Agua (envases),199
+53,Kits de alimentos,Kits de alimentos,30
+53,Alimentos no perecibles,Alimentos,432
+53,Aseo,Aseo del hogar,25
+53,Aseo,Aseo personal,20
+53,Juguetes,Juguetes,14

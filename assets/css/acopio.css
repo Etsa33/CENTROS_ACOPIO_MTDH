@@ -265,7 +265,7 @@ body.en-inicio .escena{position:absolute;inset:0;z-index:-1;visibility:hidden}
 .pt-sin{width:10px;height:10px;background:#F3F3F6;border:1.5px solid #6C63C7}
 .bie-tab tbody tr[data-n]{cursor:pointer}.bie-tab tbody tr[data-n]:hover{background:#f4f1fc}
 .bie-tab td:last-child{font-weight:800}
-.bie-tab .num{display:inline-block;min-width:20px;margin-right:5px;padding:1px 3px;border-radius:9px;background:#6A2FB5;color:#fff;font-size:9px;font-weight:800;text-align:center}
+.bie-tab .num,.tras .num{display:inline-block;min-width:20px;margin-right:5px;padding:1px 3px;border-radius:9px;background:#6A2FB5;color:#fff;font-size:9px;font-weight:800;text-align:center}
 /* listado de centros por provincia (panel izquierdo) */
 #btnTodos{margin-top:8px}#btnTodos[hidden]{display:none}
 .nombres{max-height:380px;overflow-y:auto;margin:8px -4px 0;padding:0 4px}
@@ -329,3 +329,12 @@ details.mas>.resta{margin-top:8px}
 .franja #kpis .kpi-v{font-size:16px;line-height:1.1}.franja .kpi-l{font-size:10px;margin-top:1px;line-height:1.2;color:var(--tx-2);opacity:1}
 @media (max-width:1100px){.franja #kpis>.kpi{gap:7px;padding:4px 8px}.franja .kpi-ic{width:24px;height:24px}.franja #kpis .kpi-v{font-size:15px}.franja .kpi-l{font-size:9px}}
 @media (max-width:760px){.un-modulo .franja{padding:5px 8px}.franja #kpis{flex-wrap:wrap;gap:6px}.franja #kpis>.kpi{flex:1 1 30%;padding:3px 7px;border-bottom-width:2px}.franja .kpi-ic{display:none}.franja #kpis .kpi-v{font-size:14px}.franja .kpi-l{font-size:9px}}
+/* reporte «Juntos ante El Niño · Provincia»: traslados y bienes solo con stock */
+body:not(.con-rep) .solo-rep{display:none}
+.gb-1 .gb-f{grid-template-columns:minmax(0,1fr) 62px}
+.tras{border-bottom:1px solid #f1f0f7;font-size:11px;color:#1F2330}
+.tras summary{list-style:none;cursor:pointer;padding:6px 3px}.tras summary::-webkit-details-marker{display:none}.tras summary:hover,.tras[open] summary{background:#f4f1fc}
+.tras-r{display:block;font-weight:700;line-height:1.5}.tras-r i{font-style:normal;color:var(--azul);font-weight:800}
+.tras-d{display:flex;align-items:center;gap:4px;font-size:10.5px;color:#4b4f5c;font-variant-numeric:tabular-nums}
+.tras em{margin-left:auto;font-style:normal;font-size:9.5px;font-weight:700;padding:1px 7px;border-radius:9px;background:#EEE9F6;color:#4B1786}.tras em.cam{background:#FFF1C9;color:#6B4A00}
+.tras p{margin:0;padding:5px 8px 8px;font-size:10.5px;line-height:1.45;color:#4b4f5c;background:#FAF9FE}

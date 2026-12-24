@@ -1,0 +1,15 @@
+codigo,fecha,n_origen,origen,prov_origen,n_destino,destino,prov_destino,bienes,por_recibir,estado,detalle,sin_conteo
+TRA-00000015,2026-12-22,51,Bahía de Caráquez,MANABÍ,53,Manta,MANABÍ,110,30,En camino,Agua 110,
+TRA-00000050,2026-12-23,35,Quito,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,2079,2079,En camino,Aseo 1.218 · Alimentación 430 · Agua 325 · Menaje de cocina 83 · Botas de caucho 11 · Repelente 10 · Atención de emergencias 2,"335,715 kg · 154 lb · 5 arrobas · 7 quintales · 126,088 L"
+TRA-00000051,2026-12-23,37,Quito Norte,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,875,875,En camino,Botas de caucho 875,
+TRA-00000052,2026-12-23,37,Quito Norte,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,169,169,En camino,Kits de alimentos 169,
+TRA-00000053,2026-12-23,36,Quito Sur,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,48,48,En camino,Agua 48,
+TRA-00000055,2026-12-23,36,Quito Sur,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,78,78,En camino,Kits de alimentos 78,
+TRA-00000002,2026-12-16,50,Portoviejo,MANABÍ,51,Bahía de Caráquez,MANABÍ,310,0,Recibido,Agua 260 · Kits de alimentos 50,
+TRA-00000005,2026-12-18,50,Portoviejo,MANABÍ,52,Chone,MANABÍ,914,0,Recibido,Agua 864 · Kits de alimentos 50,
+TRA-00000006,2026-12-19,50,Portoviejo,MANABÍ,53,Manta,MANABÍ,50,0,Recibido,Kits de alimentos 50,
+TRA-00000007,2026-12-19,50,Portoviejo,MANABÍ,53,Manta,MANABÍ,240,0,Recibido,Agua 240,
+TRA-00000010,2026-12-20,29,Quevedo,LOS RÍOS,28,Babahoyo,LOS RÍOS,740,0,Recibido,Agua 740,
+TRA-00000011,2026-12-21,50,Portoviejo,MANABÍ,52,Chone,MANABÍ,240,0,Recibido,Agua 240,
+TRA-00000023,2026-12-23,9,Ambato (Mariano Castillo),TUNGURAHUA,10,Ambato (Pareja Diezcanseco),TUNGURAHUA,97,0,Recibido,Agua 97,
+TRA-00000024,2026-12-23,10,Ambato (Pareja Diezcanseco),TUNGURAHUA,9,Ambato (Mariano Castillo),TUNGURAHUA,10,0,Recibido,Botas de caucho 6 · Repelente 3 · Atención de emergencias 1,
