@@ -111,6 +111,10 @@
         [$('cDirecciones').checked, '<span class="pt pt-ent"></span>', 'Dirección provincial']].filter((x) => x[0]);
       if (f.length) h += `<div class="lg-grupo"><h4>Otros puntos</h4>${f.map((x) => `<div class="row">${x[1]}${x[2]}</div>`).join('')}</div>`;
     }
+    if (conTras() && estTras.size) {
+      const fl = (c, d) => `<svg width="24" height="10" viewBox="0 0 24 10" style="flex:none"><path d="M1 5H16" stroke="${c}" stroke-width="2.4"${d ? ' stroke-dasharray="4 3"' : ''} stroke-linecap="round"/><path d="M14 0.5L23 5L14 9.500L16.500 5Z" fill="${c}"/></svg>`;
+      h += `<div class="lg-grupo"><h4>Traslados entre centros</h4>${Object.entries(TRAS_EST).filter(([k]) => estTras.has(k)).map(([t, x]) => `<div class="row">${fl(x[1], x[2])}${t}</div>`).join('')}</div>`;
+    }
     if (conRutas()) {
       h += `<div class="lg-grupo"><h4>${v === 'senae' ? 'SENAE' : 'Despachos'}</h4>` +
         [['ent', 'Punto de entrega'], ['ambos', 'Entrega y partida'], ['par', 'Partida (bodega)']].map(([c, t]) => `<div class="row"><span class="pt pt-${c}"></span>${t}</div>`).join('');
@@ -338,8 +342,37 @@
     .filter((x) => x[1] || x[2]).map(([t, v, , c]) => `<tr${c ? ` class="${c}"` : ''}><td>${t}</td><td>${nf.format(v)}</td></tr>`).join('')}</table>`;
   // traslados entre centros del territorio filtrado o, con un centro elegido, solo los suyos
   const traslDe = (v) => TRASL.filter((t) => v.has(t.n_origen) || v.has(t.n_destino));
+  // flechas de los traslados: del centro de origen al de destino (no son el recorrido por carretera), una por par de centros y estado.
+  // Se calculan en píxeles para que nazcan y terminen en el borde de la esfera aunque el mapa la haya separado: se redibujan con cada zoom
+  let capaTras, estTras = new Set(); // estTras: estados que se ven, para la leyenda
+  const TRAS_EST = { 'En camino': ['fl-tras', '#E0148A', null], Recibido: ['fl-trasr', '#D99A00', '6 5'] };
+  const conTras = () => REP && vista() === 'cap' && $('cTras').checked;
+  function pintarFlechas() {
+    if (!REP) return;
+    capaTras ||= L.layerGroup().addTo(map); capaTras.clearLayers(); estTras.clear(); if (!conTras()) return;
+    rendRutas ||= L.svg({ pane: 'rutas' });
+    const c = CENTROS.find((x) => x.id === estado.det), terr = traslDe(new Set(stockSel().map((s) => s.n))), suyos = c ? traslDe(new Set([c.n])) : [], G = new Map();
+    (suyos.length ? suyos : terr).forEach((t) => { estTras.add(t.estado); const k = `${t.n_origen}|${t.n_destino}|${t.estado}`; if (!G.has(k)) G.set(k, []); G.get(k).push(t); });
+    const px = (n) => { const x = CENTROS.find((y) => y.n === n), [dx, dy] = desp.get(n) || [0, 0]; return map.project([x.lat, x.lon]).add([dx, dy]); }, radio = (n) => radioC() + (estado.sel === n ? 7 : 2);
+    [...G.values()].sort((a, b) => (a[0].por_recibir > 0) - (b[0].por_recibir > 0)).forEach((T) => {
+      const t = T[0], o = t.n_origen, d = t.n_destino; if (!marcadores.has(o) || !marcadores.has(d)) return;
+      const a = px(o), b = px(d), D = a.distanceTo(b), k = Math.min(0.22 * D, 120), cx = (a.x + b.x) / 2 + ((b.y - a.y) / (D || 1)) * k, cy = (a.y + b.y) / 2 - ((b.x - a.x) / (D || 1)) * k;
+      const P = Array.from({ length: 121 }, (_, i) => { const s = i / 120, u = 1 - s; return L.point(u * u * a.x + 2 * u * s * cx + s * s * b.x, u * u * a.y + 2 * u * s * cy + s * s * b.y); }).filter((p) => p.distanceTo(a) >= radio(o) && p.distanceTo(b) >= radio(d));
+      if (P.length < 2 || P[0].distanceTo(P[P.length - 1]) < 10) return; // esferas casi juntas: la flecha aparece al acercarse
+      const [id, col, raya] = TRAS_EST[t.estado] || TRAS_EST.Recibido, cam = t.por_recibir > 0;
+      const LL = P.map((p) => map.unproject(p)), op = { pane: 'rutas', renderer: rendRutas, noClip: true, smoothFactor: 0 };
+      L.polyline(LL, { ...op, color: '#fff', weight: cam ? 6 : 4.6, opacity: 0.9, interactive: false }).addTo(capaTras); // borde blanco: se distingue de los límites
+      const ln = L.polyline(LL, { ...op, color: col, weight: cam ? 3 : 2.2, opacity: 1, dashArray: raya, lineCap: 'round' })
+        .bindTooltip(`<b>${o}. ${esc(t.origen)} → ${d}. ${esc(t.destino)}</b><br>${esc(t.estado)}: ${nf.format(sumaN(T, 'bienes'))} bienes${T.length > 1 ? ` en ${T.length} traslados` : ''}` +
+          T.map((x) => `<br>${fecha(x.fecha)} · ${nf.format(x.bienes)} bienes${x.por_recibir && x.por_recibir < x.bienes ? ` (faltan por recibir ${nf.format(x.por_recibir)})` : ''}`).join(''), { sticky: true, className: 'tt' }).addTo(capaTras);
+      const svg = rendRutas._container;
+      if (!svg.querySelector('#fl-tras')) svg.insertAdjacentHTML('afterbegin', `<defs>${Object.values(TRAS_EST).map(([i, q]) => `<marker id="${i}" markerUnits="userSpaceOnUse" markerWidth="17" markerHeight="16" viewBox="0 0 17 16" refX="14" refY="8" orient="auto"><path d="M1 1L15 8L1 15L5 8Z" fill="${q}" stroke="#fff" stroke-width="1"/></marker>`).join('')}</defs>`);
+      ln.getElement().setAttribute('marker-end', `url(#${id})`);
+    });
+  }
   function pintarTraslados() {
     if (!REP) return;
+    pintarFlechas();
     const c = CENTROS.find((x) => x.id === estado.det), T = traslDe(new Set(c ? [c.n] : stockSel().map((s) => s.n))).sort((a, b) => (b.por_recibir > 0) - (a.por_recibir > 0) || b.fecha.localeCompare(a.fecha) || b.bienes - a.bienes);
     const cen = (n, t) => `<span class="num">${n}</span>${esc(t)}`, pr = sumaN(T, 'por_recibir'), k = T.filter((t) => t.por_recibir > 0).length;
     $('totTrasl').textContent = nf.format(T.length);
@@ -397,11 +430,13 @@
   }
   // si la leyenda no deja espacio para la ventana de un centro (pantallas bajas o celular), se minimiza al abrirla
   const cabeLeyenda = () => innerWidth >= 760 && map.getSize().y - document.querySelector('.legend.centro').offsetHeight > 400;
-  function crearCapa() { capa = L.layerGroup(); map.on('popupopen', () => { const lg = document.querySelector('.legend.centro'); if (!lg.classList.contains('min') && !cabeLeyenda()) lg.querySelector('.lg-h').click(); }); map.on('zoomend', () => { if (vista() !== 'cap') return; separar(); capaCoro?.setStyle({ fillOpacity: opCoro() }); }); }
+  function crearCapa() { capa = L.layerGroup(); map.on('popupopen', () => { const lg = document.querySelector('.legend.centro'); if (!lg.classList.contains('min') && !cabeLeyenda()) lg.querySelector('.lg-h').click(); }); map.on('zoomend', () => { if (vista() !== 'cap') return; separar(); pintarFlechas(); capaCoro?.setStyle({ fillOpacity: opCoro() }); }); }
   function pintarPuntos(ajustar) {
     capa.clearLayers(); marcadores.clear();
     const lista = filtrados('Centro de acopio'), todos = filtrados();
-    nodos = lista; const mg = margenes(), lg = document.querySelector('.legend.centro'), pad = { autoPanPaddingTopLeft: [mg.paddingTopLeft[0] - 8, innerWidth < 760 ? 112 : SOLO ? 64 : 12], autoPanPaddingBottomRight: [mg.paddingBottomRight[0] - 8, cabeLeyenda() ? lg.offsetHeight + 45 : 12] }; // la ventana no queda debajo de los paneles, los botones ni la leyenda
+    // centros de otras provincias que son origen o destino de un traslado del territorio filtrado
+    const nn = new Set(lista.map((c) => c.n)), otros = new Set(conTras() ? traslDe(nn).flatMap((t) => [t.n_origen, t.n_destino]).filter((n) => !nn.has(n)) : []);
+    nodos = [...lista, ...CENTROS.filter((c) => otros.has(c.n))]; const mg = margenes(), lg = document.querySelector('.legend.centro'), pad = { autoPanPaddingTopLeft: [mg.paddingTopLeft[0] - 8, innerWidth < 760 ? 112 : SOLO ? 64 : 12], autoPanPaddingBottomRight: [mg.paddingBottomRight[0] - 8, cabeLeyenda() ? lg.offsetHeight + 45 : 12] }; // la ventana no queda debajo de los paneles, los botones ni la leyenda
     nodos.forEach((c) => {
       const con = conStock(c), m = L.marker([c.lat, c.lon], { icon: icono(c, estado.sel === c.n), riseOnHover: true, zIndexOffset: estado.sel === c.n ? 9000 : con ? 5000 : 0, alt: `Centro de acopio ${c.n}, ${c.ciudad}` })
         .bindTooltip(`<b>${c.n}. ${esc(c.ciudad)}</b><br>${con ? `${nf.format(c.stock.stock_total)} bienes en stock` : 'Sin bienes registrados'}`, { className: 'tt', direction: 'top', offset: [0, -10] })
@@ -1463,7 +1498,7 @@
     $('fPar').onchange = () => fijar('par', $('fPar').value);
     let t; $('fTxt').oninput = () => { clearTimeout(t); t = setTimeout(() => { estado.txt = $('fTxt').value.trim(); estado.cen = null; actualizar(true); }, 250); };
     $('cEntr').onchange = () => { pintarEntregas(); pintarLeyenda(); };
-    ['cCentros', 'cBodegas', 'cDirecciones'].forEach((id) => ($(id).onchange = () => {
+    ['cCentros', 'cBodegas', 'cDirecciones', 'cTras'].forEach((id) => ($(id).onchange = () => {
       const p = PUNTOS.find((x) => x.id === estado.det); if (p && !incluye(p.tipo)) { estado.det = ''; map.closePopup(); } // el punto elegido deja de mostrarse
       actualizar(false);
     }));

@@ -32,7 +32,7 @@ La página abre en una portada con los cinco módulos.
 
 - Filtros por **provincia, cantón y parroquia** (DPA 2026 – MDG), desde el panel o con clic en el mapa, y buscador. SENAE, despachos, stock disponible y brechas se filtran por provincia; en asistencia humanitaria, el SitRep llega a provincia y las entregas a parroquia.
 - Centros de acopio **numerados (1 a 53)**: si se taparían, el mapa los separa y una línea los une a su ubicación. Al hacer clic se abre su ficha (ubicación, «Cómo llegar» y, al desplegar, ingresos − egresos = stock) y el centro queda con un aro turquesa.
-- **Descarga en Excel** por tema: `CAPACIDAD_INSTITUCIONAL`, `BIENES_CENTROS_ACOPIO`, `BIENES_DETALLE`, `DEMANDA_SITREP`, `STOCK_COMPROMETIDO`, `ENTREGAS_EFECTIVAS`, `DESPACHOS`, `BRECHAS` (incluye el stock disponible) y `SENAE`.
+- **Traslados entre centros** (`index.html`): flechas del centro de origen al de destino, rosadas en camino y doradas si ya se recibieron; se apagan en «Capas». Con un centro elegido se ven solo los suyos. `CAPACIDAD_INSTITUCIONAL`, `BIENES_CENTROS_ACOPIO`, `BIENES_DETALLE`, `DEMANDA_SITREP`, `STOCK_COMPROMETIDO`, `ENTREGAS_EFECTIVAS`, `DESPACHOS`, `BRECHAS` (incluye el stock disponible) y `SENAE`.
 - **Ruta óptima** entre dos lugares (se abre en Google Maps, sin clave) y botón **Mi ubicación** (necesita `https` o `localhost`).
 - **Exposición a amenazas** de cada centro (inundaciones y movimientos en masa, hasta 200 m, categoría más alta) en la ficha y en el Excel.
 - **Descarga del mapa** en PNG e impresión, con indicadores, leyenda y fuentes.

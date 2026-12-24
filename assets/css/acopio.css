@@ -336,5 +336,5 @@ body:not(.con-rep) .solo-rep{display:none}
 .tras summary{list-style:none;cursor:pointer;padding:6px 3px}.tras summary::-webkit-details-marker{display:none}.tras summary:hover,.tras[open] summary{background:#f4f1fc}
 .tras-r{display:block;font-weight:700;line-height:1.5}.tras-r i{font-style:normal;color:var(--azul);font-weight:800}
 .tras-d{display:flex;align-items:center;gap:4px;font-size:10.5px;color:#4b4f5c;font-variant-numeric:tabular-nums}
-.tras em{margin-left:auto;font-style:normal;font-size:9.5px;font-weight:700;padding:1px 7px;border-radius:9px;background:#EEE9F6;color:#4B1786}.tras em.cam{background:#FFF1C9;color:#6B4A00}
+.tras em{margin-left:auto;font-style:normal;font-size:9.5px;font-weight:700;padding:1px 7px;border-radius:9px;background:#FFF1C9;color:#6B4A00}.tras em.cam{background:#FDE3F1;color:#A00D62}
 .tras p{margin:0;padding:5px 8px 8px;font-size:10.5px;line-height:1.45;color:#4b4f5c;background:#FAF9FE}
