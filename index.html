@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/estilos.css?v=20261223d">
-<link rel="stylesheet" href="assets/css/acopio.css?v=20261224c">
+<link rel="stylesheet" href="assets/css/acopio.css?v=20261225a">
 </head>
 <!-- un-modulo: se ve solo «Capacidad institucional», sin portada ni pestañas. Para volver a los 5 módulos, cambiar «un-modulo» por «en-inicio» -->
 <body class="panel-abierto info-abierta un-modulo sin-tr">
@@ -154,7 +154,7 @@
         <label class="chk"><input type="checkbox" id="cBodegas"><span class="pt pt-par"></span>Bodegas<b class="n" id="nBodegas"></b></label>
         <label class="chk"><input type="checkbox" id="cDirecciones"><span class="pt pt-ent"></span>Direcciones provinciales<b class="n" id="nDirecciones"></b></label>
         <label class="chk solo-rep"><input type="checkbox" id="cTras" checked><span class="ln-ruta" style="border-top-color:#E0148A"></span>Traslados entre centros</label>
-        <label class="chk"><input type="checkbox" id="cCoro" checked><span class="sw sw-coro"></span>Stock total por territorio</label>
+        <label class="chk"><input type="checkbox" id="cCoro" checked><span class="sw sw-coro"></span><span class="otro">Stock total por territorio</span><span class="solo-uno">Kits en stock por territorio</span></label>
         <p class="note">Las bodegas y direcciones provinciales se suman a los totales solo si las marca.</p>
         <hr class="sep">
       </div>
@@ -188,7 +188,7 @@
     <div class="kpis" id="kpis"></div>
     <!-- Capacidad institucional -->
     <section class="card" data-en="cap"><h2><span class="dot"></span>Punto seleccionado</h2><div id="detalle"></div></section>
-    <section class="card" data-en="cap"><h2><span class="dot"></span>Bienes en centros de acopio</h2><div id="bienes"></div></section>
+    <section class="card" data-en="cap"><h2><span class="dot"></span><span class="otro">Bienes en centros de acopio</span><span class="solo-uno">Kits y bienes en centros de acopio</span></h2><div id="bienes"></div></section>
     <section class="card solo-rep" data-en="cap"><h2><span class="dot"></span>Traslados entre centros de acopio<b class="tot" id="totTrasl"></b></h2><div id="traslados"></div></section>
     <div id="transporte" data-en="cap"></div>
     <section class="card" data-en="cap"><h2><span class="dot"></span><span id="titBarras">Centros de acopio por provincia</span><b class="tot" id="totBarras"></b></h2><div id="barras"></div></section>
@@ -251,9 +251,9 @@
       </ul>
       <h5>Notas técnicas</h5>
       <ul>
-        <li class="solo-uno"><b>Bienes en centros de acopio:</b> «Recibidos» son los aportes que llegaron directamente a cada centro; «Entregados», los que se dieron a la población. Los traslados entre centros van aparte: «En traslado» es lo despachado que el destino aún no recibe y no forma parte del stock. Las flechas van del centro de origen al de destino; no son el recorrido por carretera. Se cuentan solo los bienes registrados por unidad; lo registrado por peso o volumen no se suma. Los bienes se agrupan en agua, kits de alimentos, alimentos no perecibles, vestimenta (incluye botas de caucho), enseres de cama, aseo, juguetes, toldos y otros; el total suma unidades de distinto tipo.</li>
+        <li class="solo-uno"><b>Kits y bienes en centros de acopio:</b> desde el corte del 25 de diciembre de 2026 el reporte cuenta la alimentación, el aseo y la vestimenta solo en kits, sin sus artículos sueltos; por eso las cifras no se comparan con las de cortes anteriores, que sumaban bienes. El agua (envases) y los otros bienes (botas, repelente, menaje, juguetes, toldos y similares) van aparte y, por centro, se reportan solo en stock. «Recibidos» son los aportes que llegaron directamente a cada centro; «Entregados», los que se dieron a la población. «En traslado» es lo que está en camino entre centros: no es una entrega ni forma parte del stock. Las flechas van del centro de origen al de destino; no son el recorrido por carretera.</li>
         <li class="otro"><b>Bienes en centros de acopio:</b> stock = ingresos − egresos. Los bienes se agrupan en agua, kits de alimentos, alimentos no perecibles, vestimenta, enseres de cama, aseo, juguetes, toldos y otros; el total suma unidades de distinto tipo e incluye solo los bienes que tienen un grupo asignado. Los ingresos y egresos incluyen los traslados entre centros de acopio. El pastel muestra, de todo lo que ingresó, qué porcentaje egresó y qué porcentaje sigue en stock.<span class="otro"> Es una fuente distinta del reporte de kits por provincia del módulo «Disponibilidad de bienes».</span></li>
-        <li><b>Mapa de centros de acopio:</b> cada número es el del listado oficial; cuando varios se taparían, el mapa los separa un poco y, al acercarse, cada uno queda en su ubicación. Todas las esferas tienen el mismo tamaño y el color indica si el centro tiene bienes en stock.<span class="solo-uno"> En dorado, los que ya recibieron traslados de otros centros.</span> El color del territorio muestra el stock total de sus centros: por provincia y, al filtrar, por cantón o parroquia. <span class="solo-uno"> Se activa en «Capas». Los territorios sin stock van en blanco; las tres categorías usan cortes naturales (Jenks), calculados con todos los territorios del mismo nivel.</span> Son cantidades absolutas, no tasas por habitante.</li>
+        <li><b>Mapa de centros de acopio:</b> cada número es el del listado oficial; cuando varios se taparían, el mapa los separa un poco y, al acercarse, cada uno queda en su ubicación. Todas las esferas tienen el mismo tamaño y el color indica si el centro tiene bienes en stock<span class="solo-uno"> (kits, agua u otros)</span>.<span class="solo-uno"> En dorado, los que ya recibieron traslados de otros centros.</span> El color del territorio muestra <span class="otro">el stock total</span><span class="solo-uno">los kits en stock</span> de sus centros: por provincia y, al filtrar, por cantón o parroquia. <span class="solo-uno"> Se activa en «Capas». Los territorios sin kits van en blanco; las tres categorías usan cortes naturales (Jenks), calculados con todos los territorios del mismo nivel.</span> Son cantidades absolutas, no tasas por habitante.</li>
         <li class="tr"><b>Transporte:</b> las cifras grandes suman solo los vehículos operativos; el detalle muestra disponibles, operativos y no operativos. Cada dirección se ubica en el cantón de su sede (las direcciones provinciales, en la capital provincial). Al elegir una parroquia se muestra el transporte de su cantón.</li>
         <li class="otro"><b>Personas afectadas y damnificadas:</b> categorías del SitRep de la SNGR; la suma de ambas son las personas impactadas, y el mapa coroplético puede mostrar la suma o cada categoría por separado. Son cifras acumuladas desde el 29 de agosto de 2026 y están sujetas a variación. El mapa muestra cantidades absolutas, no tasas por habitante.</li>
         <li class="otro"><b>Stock comprometido:</b> cantidades planificadas para entrega. Las parroquias urbanas se asignan a su cabecera cantonal (DPA 2026, MDG). El total suma unidades de distinto tipo (kits, botellas, electrodomésticos): para comparar territorios, elija un grupo.</li>
@@ -280,6 +280,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
-<script src="assets/js/app.js?v=20261224g"></script>
+<script src="assets/js/app.js?v=20261225a"></script>
 </body>
 </html>

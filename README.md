@@ -2,7 +2,7 @@
 
 > **Versión actual:** se muestra solo el módulo «Capacidad institucional», sin portada ni pestañas. Para volver a los 5 módulos, en `index.html` cambie la clase `un-modulo` de `<body>` por `en-inicio` y publique los datos de los demás módulos.
 >
-> **Cifras de `index.html` (desde el 24/12/2026):** salen del reporte «Juntos ante El Niño · Provincia» (`data/reporte_centros.csv`, `reporte_bienes.csv` y `reporte_traslados.csv`, script 21), que incluye los traslados entre centros. La consulta diaria de la API sigue generando `stock_centros.csv` y `bienes_centros.csv`, pero el mapa los usa solo si no existen los archivos `reporte_*`. Cuando la API entregue estos mismos datos, basta con generar esos tres archivos con las mismas columnas, o borrarlos para volver a la API.
+> **Cifras de `index.html` (desde el 24/12/2026):** salen del reporte «Juntos ante El Niño · Provincia» (`data/reporte_centros.csv`, `reporte_bienes.csv`, `reporte_traslados.csv` y `reporte_resumen.csv`, script 21), que incluye los traslados entre centros. Desde el corte del 25/12/2026 cuenta **kits**: en `reporte_centros.csv` los movimientos y `stock_total` son kits, y `agua_stock` (envases) y `otros_stock` (unidades) van aparte. La consulta diaria de la API sigue generando `stock_centros.csv` y `bienes_centros.csv`, pero el mapa los usa solo si no existen los archivos `reporte_*`. Cuando la API entregue estos mismos datos, basta con generar esos cuatro archivos con las mismas columnas, o borrarlos para volver a la API.
 >
 > **Ramas:** `main` es producción (solo centros de acopio) y es la única que se publica en GitHub Pages. `test` es de trabajo y no se publica: portada y 5 módulos; se genera con `scripts/20_revision.py`.
 
