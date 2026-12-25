@@ -106,7 +106,7 @@
     let h = '';
     const v = vista(), esp = coroSpec();
     if (v === 'cap') {
-      if ($('cCentros').checked) h += `<div class="lg-grupo"><h4>Centros de acopio</h4>${[['<span class="esf esf-s"></span>', 'Con bienes en stock'], ...(filtrados('Centro de acopio').some(recibio) ? [['<span class="esf esf-r"></span>', 'Con stock y traslados recibidos']] : []), ['<span class="esf esf-0"></span>', 'Sin bienes registrados'], ...(estado.sel ? [['<span class="esf-sel"></span>', 'Centro seleccionado']] : [])].map((x) => `<div class="row"><span class="esf-c m">${x[0]}</span>${x[1]}</div>`).join('')}</div>`;
+      if ($('cCentros').checked) h += `<div class="lg-grupo"><h4>Centros de acopio</h4>${[['<span class="esf esf-s"></span>', 'Con bienes en stock'], ...(filtrados('Centro de acopio').some(recibio) ? [['<span class="esf esf-r"></span>', 'Ya recibieron traslados']] : []), ['<span class="esf esf-0"></span>', SOLO ? 'Sin bienes en stock' : 'Sin bienes registrados'], ...(estado.sel ? [['<span class="esf-sel"></span>', 'Centro seleccionado']] : [])].map((x) => `<div class="row"><span class="esf-c m">${x[0]}</span>${x[1]}</div>`).join('')}</div>`;
       const f = [[$('cBodegas').checked, '<span class="pt pt-par"></span>', 'Bodega'],
         [$('cDirecciones').checked, '<span class="pt pt-ent"></span>', 'Dirección provincial']].filter((x) => x[0]);
       if (f.length) h += `<div class="lg-grupo"><h4>Otros puntos</h4>${f.map((x) => `<div class="row">${x[1]}${x[2]}</div>`).join('')}</div>`;
@@ -289,17 +289,18 @@
   const stockSel = () => { const v = new Set(filtrados('Centro de acopio').map((c) => c.n)); return STOCK.filter((s) => v.has(s.n)); };
   const corteStock = () => (STOCK.length ? [fecha(STOCK[0].fecha_corte), STOCK[0].hora_corte].filter(Boolean).join(', ') : '');
   const conStock = (c) => !!c.stock && c.stock.stock_total > 0;
-  const recibio = (c) => REP && conStock(c) && c.stock.tras_recibidos > 0; // ya recibió traslados de otros centros: esfera dorada
+  const recibio = (c) => REP && !!c.stock && c.stock.tras_recibidos > 0; // ya recibió traslados de otros centros: esfera dorada, aunque los haya entregado todos
+  const sinTxt = (c) => (c.stock && (c.stock.ingresos || c.stock.egresos || recibio(c)) ? 'Sin bienes en stock' : 'Sin bienes registrados');
   const escZoom = () => { const z = map.getZoom(); return (z < 6 ? 0.62 : z < 7 ? 0.78 : z < 8 ? 0.95 : 1.15) * (innerWidth < 760 ? 0.85 : 1); };
   // todas las esferas tienen el mismo tamaño; el color dice si hay bienes
   const radioC = () => 12 * escZoom();
   function svgCentro(txt, r, con, sel, rec) { // sel: aro turquesa, como la selección de ArcGIS
     const R = r + (sel ? 6 : 2), fs = Math.min(15, Math.max(8, r * (txt.length > 2 ? 0.7 : 0.95)));
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${2 * R}" height="${2 * R}" viewBox="${-R} ${-R} ${2 * R} ${2 * R}">` +
-      (con ? '<defs><radialGradient id="gc-s" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#CDB4F5"/><stop offset=".45" stop-color="#6A2FB5"/><stop offset="1" stop-color="#3B0F6B"/></radialGradient><radialGradient id="gc-r" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFEDB3"/><stop offset=".45" stop-color="#F5B325"/><stop offset="1" stop-color="#C98A00"/></radialGradient></defs>' : '') +
+      (con || rec ? '<defs><radialGradient id="gc-s" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#CDB4F5"/><stop offset=".45" stop-color="#6A2FB5"/><stop offset="1" stop-color="#3B0F6B"/></radialGradient><radialGradient id="gc-r" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFEDB3"/><stop offset=".45" stop-color="#F5B325"/><stop offset="1" stop-color="#C98A00"/></radialGradient></defs>' : '') +
       (sel ? `<circle r="${r + 3}" fill="none" stroke="#007C89" stroke-width="5.6"/><circle r="${r + 2.8}" fill="none" stroke="#00FFFF" stroke-width="4"/>` : '') +
-      `<circle r="${r}" fill="${rec ? 'url(#gc-r)' : con ? 'url(#gc-s)' : '#F5F3FC'}" stroke="${con ? '#fff' : '#6C63C7'}" stroke-width="1.6"/>` +
-      `<text y="${fs * 0.36}" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="${fs}" font-weight="${con ? 800 : 600}" fill="${rec ? '#3B2500' : con ? '#fff' : '#454193'}">${txt}</text></svg>`;
+      `<circle r="${r}" fill="${rec ? 'url(#gc-r)' : con ? 'url(#gc-s)' : '#F5F3FC'}" stroke="${con || rec ? '#fff' : '#6C63C7'}" stroke-width="1.6"/>` +
+      `<text y="${fs * 0.36}" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="${fs}" font-weight="${con || rec ? 800 : 600}" fill="${rec ? '#3B2500' : con ? '#fff' : '#454193'}">${txt}</text></svg>`;
   }
   const desp = new Map(); // n.º -> desplazamiento en píxeles para que los números no se tapen
   function icono(c, sel) {
@@ -339,7 +340,7 @@
   // grupos de bienes (tipo_bien); clic en un grupo: detalle de lo que contiene
   let NUM = [['ingresos', 'Ingresos'], ['egresos', 'Egresos'], ['stock_total', 'Stock']], NUM_G = NUM; // NUM_G: columnas por grupo de bienes
   // reporte: cifras del centro tal como constan, con lo que llegó de otros centros o salió hacia ellos
-  const cifras = (s) => `<table class="resta">${[['Recibidos', s.ingresos, 1], ['Llegaron de otros centros', s.tras_recibidos], ['Entregados', s.egresos, 1], ['Enviados a otros centros', s.tras_enviados], ['En stock', s.stock_total, 1, 't'], ['Por recibir de otros centros', s.por_recibir]]
+  const cifras = (s) => `<table class="resta">${[['Recibidos', s.ingresos, 1], ['Llegaron de otros centros', s.tras_recibidos], ['Entregados', s.egresos, 1], ['Enviados a otros centros', s.tras_enviados], ['Por entregar', s.por_entregar], ['En stock', s.stock_total, 1, 't'], ['Por recibir de otros centros', s.por_recibir]]
     .filter((x) => x[1] || x[2]).map(([t, v, , c]) => `<tr${c ? ` class="${c}"` : ''}><td>${t}</td><td>${nf.format(v)}</td></tr>`).join('')}</table>`;
   // traslados entre centros del territorio filtrado o, con un centro elegido, solo los suyos
   const traslDe = (v) => TRASL.filter((t) => v.has(t.n_origen) || v.has(t.n_destino));
@@ -430,7 +431,7 @@
     const c = CAP.find((x) => x.id === estado.det);
     if (!c) { $('detalle').innerHTML = '<p class="empty">Haga clic en un punto del mapa para ver su horario, responsable y exposición a amenazas.</p>'; return; }
     const f = (k, v) => (v ? `<dt>${k}</dt><dd>${v}</dd>` : '');
-    const bie = c.tipo !== 'Centro de acopio' ? '' : c.stock.ingresos || conStock(c) || c.stock.por_recibir ? (REP ? cifras : resta)(c.stock) + gruposHtml(BIENES.filter((b) => b.n === c.n)) + '<p class="note">Clic en un grupo para ver lo que contiene.</p>' : '<p class="note" style="margin-bottom:8px">Sin bienes registrados.</p>';
+    const bie = c.tipo !== 'Centro de acopio' ? '' : c.stock.ingresos || conStock(c) || c.stock.por_recibir ? (REP ? cifras : resta)(c.stock) + (REP && !conStock(c) ? '<p class="note" style="margin-bottom:8px">Sin bienes en stock al corte.</p>' : gruposHtml(BIENES.filter((b) => b.n === c.n)) + '<p class="note">Clic en un grupo para ver lo que contiene.</p>') : '<p class="note" style="margin-bottom:8px">Sin bienes registrados.</p>';
     $('detalle').innerHTML = `<div class="det"><h3>${c.n ? `${c.n}. ` : ''}${esc(c.nombre)}</h3><p class="tp">${esc(titulo(c.canton_dpa))} · ${esc(titulo(c.provincia_dpa))}</p>${bie}<dl>` +
       f('Responsable', esc(c.responsable)) + f('Días de atención', esc(c.dias_atencion)) + f('Horario', esc(c.horario)) +
       f('Inundaciones', expoHtml(c.exp_inund, 'inundaciones')) + f('Movimientos en masa', expoHtml(c.exp_movma, 'movmasa')) +
@@ -447,8 +448,8 @@
     const nn = new Set(lista.map((c) => c.n)), otros = new Set(conTras() ? traslDe(nn).flatMap((t) => [t.n_origen, t.n_destino]).filter((n) => !nn.has(n)) : []);
     nodos = [...lista, ...CENTROS.filter((c) => otros.has(c.n))]; const mg = margenes(), lg = document.querySelector('.legend.centro'), pad = { autoPanPaddingTopLeft: [mg.paddingTopLeft[0] - 8, innerWidth < 760 ? 112 : SOLO ? 64 : 12], autoPanPaddingBottomRight: [mg.paddingBottomRight[0] - 8, cabeLeyenda() ? lg.offsetHeight + 45 : 12] }; // la ventana no queda debajo de los paneles, los botones ni la leyenda
     nodos.forEach((c) => {
-      const con = conStock(c), m = L.marker([c.lat, c.lon], { icon: icono(c, estado.sel === c.n), riseOnHover: true, zIndexOffset: estado.sel === c.n ? 9000 : con ? 5000 : 0, alt: `Centro de acopio ${c.n}, ${c.ciudad}` })
-        .bindTooltip(`<b>${c.n}. ${esc(c.ciudad)}</b><br>${con ? `${nf.format(c.stock.stock_total)} bienes en stock` : 'Sin bienes registrados'}`, { className: 'tt', direction: 'top', offset: [0, -10] })
+      const con = conStock(c), m = L.marker([c.lat, c.lon], { icon: icono(c, estado.sel === c.n), riseOnHover: true, zIndexOffset: estado.sel === c.n ? 9000 : con || recibio(c) ? 5000 : 0, alt: `Centro de acopio ${c.n}, ${c.ciudad}` })
+        .bindTooltip(`<b>${c.n}. ${esc(c.ciudad)}</b><br>${con ? `${nf.format(c.stock.stock_total)} bienes en stock` : sinTxt(c)}`, { className: 'tt', direction: 'top', offset: [0, -10] })
         .bindPopup(() => popupCap(c), { maxWidth: 320, minWidth: 230, ...pad })
         .on('click', () => seleccionar(c.n, false));
       marcadores.set(c.n, m); m.addTo(capa);
@@ -491,7 +492,7 @@
     $('rDes').value = String(n); $('rDesTxt').hidden = true; $('rError').textContent = ''; // el centro elegido queda como destino de la ruta
     for (const k of [prev, n]) {
       const m = marcadores.get(k); const c = CENTROS.find((x) => x.n === k);
-      if (m && c) { m.setIcon(icono(c, k === n)); m.setZIndexOffset(k === n ? 9000 : conStock(c) ? 5000 : 0); } // el elegido queda encima
+      if (m && c) { m.setIcon(icono(c, k === n)); m.setZIndexOffset(k === n ? 9000 : conStock(c) || recibio(c) ? 5000 : 0); } // el elegido queda encima
     }
     marcarLista(); pintarLeyenda();
     if (volar) {
@@ -538,7 +539,7 @@
   function pintarNombres() {
     const L = filtrados('Centro de acopio', true), caja = $('nombres'), y = caja.scrollTop, g = new Map();
     L.forEach((c) => { if (!g.has(c.cod_prov)) g.set(c.cod_prov, []); g.get(c.cod_prov).push(c); });
-    const cls = (c) => (recibio(c) ? 's r' : conStock(c) ? 's' : ''), tit = (c) => (conStock(c) ? `${nf.format(c.stock.stock_total)} bienes en stock` : 'Sin bienes registrados');
+    const cls = (c) => (recibio(c) ? 's r' : conStock(c) ? 's' : ''), tit = (c) => (conStock(c) ? `${nf.format(c.stock.stock_total)} bienes en stock` : sinTxt(c));
     $('totNombres').textContent = nf.format(L.length);
     $('btnTodos').hidden = !(estado.prov || estado.cen);
     caja.innerHTML = [...g].sort((a, b) => a[1][0].provincia_dpa.localeCompare(b[1][0].provincia_dpa, 'es')).map(([k, F]) =>
@@ -549,9 +550,9 @@
     caja.querySelectorAll('[data-c]').forEach((b) => (b.onclick = () => elegirCentro(Number(b.dataset.c))));
   }
   // pastel: de todo lo que ingresó, cuánto egresó y cuánto queda en stock
-  function pastel(ing, egr, cam = 0, stk) {
+  function pastel(ing, egr, cam = 0, stk, pen = 0) {
     if (REP) { // partes del reporte: entregados, en camino hacia otro centro y en stock
-      const F = [['#F4F1FC', 'Entregados', egr], ['#B9A3E3', 'En traslado', cam], ['#6A2FB5', 'En stock', stk]].filter((x) => x[2] > 0), tt = F.reduce((s, x) => s + x[2], 0); if (!tt) return '';
+      const F = [['#F4F1FC', 'Entregados', egr], ['#B9A3E3', 'En traslado', cam], ['#8F6BD0', 'Por entregar', pen], ['#6A2FB5', 'En stock', stk]].filter((x) => x[2] > 0), tt = F.reduce((s, x) => s + x[2], 0); if (!tt) return '';
       const pc = (x) => `${(100 * x).toLocaleString('es-EC', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`, pt = (a) => `${(40 * Math.sin(2 * Math.PI * a)).toFixed(2)} ${(-40 * Math.cos(2 * Math.PI * a)).toFixed(2)}`; let a = 0;
       return `<div class="pastel"><svg xmlns="http://www.w3.org/2000/svg" width="92" height="92" viewBox="-42 -42 84 84" role="img" aria-label="${F.map(([, t, v]) => `${t} ${pc(v / tt)}`).join(', ')}">${F.map(([col, t, v]) => { const i = a, q = v / tt; a += q; const e = `fill="${col}" stroke="#6C63C7" stroke-width="1.3"><title>${t}: ${nf.format(v)} (${pc(q)})</title>`;
         return q > 0.99999 ? `<circle r="40" ${e}</circle>` : `<path d="M0 0L${pt(i)}A40 40 0 ${q > 0.5 ? 1 : 0} 1 ${pt(i + q)}Z" stroke-linejoin="round" ${e}</path>`; }).join('')}</svg>` +
@@ -568,7 +569,7 @@
     const v = new Set(st.map((s) => s.n)), B = BIENES.filter((b) => v.has(b.n)), con = st.filter((s) => s.ingresos || s.egresos || s.stock_total).sort((a, b) => b.stock_total - a.stock_total || a.n - b.n), np = new Set(con.filter((s) => s.stock_total > 0).map((s) => s.cod_prov)).size, sin = nc - con.length;
     const tabla = con.length > 1 ? `<details class="mas" id="porCentro"${$('porCentro')?.open ? ' open' : ''}><summary>Ver por centro de acopio (${nf.format(con.length)})</summary><div class="caja-t"><table class="sen-tab bie-tab"><thead><tr><th>Centro</th>${NUM.map((x) => `<th>${x[1]}</th>`).join('')}</tr></thead><tbody>` +
       con.map((s) => `<tr data-n="${s.n}" title="${esc(titulo(s.provincia_dpa))}"><td><span class="num">${s.n}</span>${esc(s.centro)}</td>${NUM.map(([k]) => `<td>${nf.format(s[k])}</td>`).join('')}</tr>`).join('') + '</tbody></table></div></details>' : '';
-    $('bienes').innerHTML = (np > 1 ? `<p class="bie-res"><b>${nf.format(sumaN(con, 'stock_total'))}</b> bienes en stock en <b>${np}</b> provincias</p>` : '') + pastel(sumaN(st, 'ingresos'), sumaN(st, 'egresos'), sumaN(st, 'en_camino'), sumaN(st, 'stock_total')) + gruposHtml(B) + tabla +
+    $('bienes').innerHTML = (np > 1 ? `<p class="bie-res"><b>${nf.format(sumaN(con, 'stock_total'))}</b> bienes en stock en <b>${np}</b> provincias</p>` : '') + pastel(sumaN(st, 'ingresos'), sumaN(st, 'egresos'), sumaN(st, 'en_camino'), sumaN(st, 'stock_total'), sumaN(st, 'por_entregar')) + gruposHtml(B) + tabla +
       (STOCK.length ? `<p class="note">${B.length ? 'Clic en un grupo para ver lo que contiene. ' : ''}${sin > 0 && B.length ? `${nf.format(sin)} centro(s) sin bienes registrados. ` : ''}${REP ? 'Los traslados entre centros van aparte: no son bienes recibidos ni entregados.' : 'Los ingresos y egresos incluyen los traslados entre centros de acopio.'} Corte: ${corteStock()}.</p>` : '');
     document.querySelectorAll('#bienes [data-n]').forEach((e) => (e.onclick = () => seleccionar(Number(e.dataset.n))));
   }
@@ -1396,7 +1397,7 @@
       const dpaCols = [['Cód. provincia', 'cod_prov', 9], ['Provincia', 'provincia_dpa', 18], ['Cód. cantón', 'cod_canton', 9], ['Cantón', 'canton_dpa', 18]];
       const extra = [
         ['BIENES_CENTROS_ACOPIO', stockSel(), [['Fecha de corte', 'fecha_corte', 12], ['Hora', 'hora_corte', 8], ['N.º de centro', 'n', 9], ['Código', 'codigo', 12], ['Centro de acopio', 'centro', 30], ...dpaCols, ['Cód. parroquia', 'cod_parroquia', 10], ['Parroquia', 'parroquia_dpa', 24],
-          ...(REP ? [['Recibidos', 'ingresos', 11], ['Llegaron de otros centros', 'tras_recibidos', 14], ['Entregados', 'egresos', 11], ['Enviados a otros centros', 'tras_enviados', 14], ['Por recibir de otros centros', 'por_recibir', 14], ['En stock', 'stock_total', 11]]
+          ...(REP ? [['Recibidos', 'ingresos', 11], ['Llegaron de otros centros', 'tras_recibidos', 14], ['Entregados', 'egresos', 11], ['Enviados a otros centros', 'tras_enviados', 14], ['Por entregar', 'por_entregar', 11], ['Por recibir de otros centros', 'por_recibir', 14], ['En stock', 'stock_total', 11]]
             : [['Ingresos', 'ingresos', 11], ['Egresos', 'egresos', 11], ['Stock (ingresos − egresos)', 'stock_total', 14]])], 'FF4B1786'],
         ['BIENES_DETALLE', (() => { const m = new Map(stockSel().map((s) => [s.n, s])); return BIENES.filter((b) => m.has(b.n)).map((b) => ({ ...m.get(b.n), ...b })); })(), [['N.º de centro', 'n', 9], ['Código', 'codigo', 12], ['Centro de acopio', 'centro', 30], ...dpaCols, ['Cód. parroquia', 'cod_parroquia', 10], ['Parroquia', 'parroquia_dpa', 24],
           ['Grupo de bienes', 'tipo_bien', 24], ['Bien', 'bien', 24], ...NUM_G.map(([k, t]) => [t, k, 11])], 'FF4B1786'],
@@ -1542,7 +1543,7 @@
       MIN_KITS = par1('minimo_kits', MIN_KITS); MAX_KITS = par1('redistribucion_kits', MAX_KITS);
       CENTROS = gj.features.map((f) => ({ ...f.properties, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1],
         _expI: expoTxt(f.properties.exp_inund), _expM: expoTxt(f.properties.exp_movma) }));
-      const numN = (r) => ({ ...r, ...Object.fromEntries(['n', 'ingresos', 'egresos', 'stock_total', 'en_camino', 'por_recibir', 'tras_recibidos', 'tras_enviados'].map((k) => [k, Number(r[k]) || 0])) });
+      const numN = (r) => ({ ...r, ...Object.fromEntries(['n', 'ingresos', 'egresos', 'stock_total', 'por_entregar', 'en_camino', 'por_recibir', 'tras_recibidos', 'tras_enviados'].map((k) => [k, Number(r[k]) || 0])) });
       REP = rc.length > 0 && rb.length > 0; STOCK = (REP ? rc : sc).map(numN); BIENES = (REP ? rb : tc).map(numN);
       if (REP) {
         TRASL = rt.map((t) => ({ ...t, ...Object.fromEntries(['n_origen', 'n_destino', 'bienes', 'por_recibir'].map((k) => [k, Number(t[k]) || 0])) }));

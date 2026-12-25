@@ -13,7 +13,7 @@ NOM = {7: 'Riobamba (Dirección Provincial)', 9: 'Ambato (Mariano Castillo)', 10
 TIPOS = {'Agua': ('Agua', 'Agua (envases)'), 'Kits de alimentos': ('Kits de alimentos', 'Kits de alimentos'), 'Alimentación': ('Alimentos no perecibles', 'Alimentos'),
          'Vestimenta': ('Vestimenta', 'Ropa, calzado y kits de vestimenta'), 'Botas de caucho': ('Vestimenta', 'Botas de caucho'), 'Menaje de cama': ('Enseres de cama', 'Menaje de cama'),
          'Aseo': ('Aseo', 'Aseo personal'), 'Aseo del hogar': ('Aseo', 'Aseo del hogar'), 'Juguetes': ('Juguetes', 'Juguetes'), 'Toldos': ('Toldos', 'Toldos'),
-         'Repelente': ('Otros', 'Repelente'), 'Atención de emergencias': ('Otros', 'Atención de emergencias'), 'Menaje de cocina': ('Otros', 'Menaje de cocina')}
+         'Repelente': ('Otros', 'Repelente'), 'Atención de emergencias': ('Otros', 'Atención de emergencias'), 'Menaje de cocina': ('Otros', 'Menaje de cocina'), 'Mascotas': ('Otros', 'Mascotas')}
 ORDEN = ['Agua', 'Kits de alimentos', 'Alimentos no perecibles', 'Vestimenta', 'Enseres de cama', 'Aseo', 'Juguetes', 'Toldos', 'Otros']
 # nombre del centro en el aplicativo -> n.º oficial
 CENTROS = """1 Azuay - Cuenca|2 Distrito Tipo A Gualaceo - Gualaceo|3 Distrito Tipo A Gualaceo - Paute|4 Bolívar - Guaranda|5 Chimborazo - Riobamba (Gobernación de Chimborazo, calle Primera Constituyente y 5 de Junio)
