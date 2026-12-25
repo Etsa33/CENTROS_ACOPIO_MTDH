@@ -9,7 +9,7 @@ import openpyxl
 
 HOJA = 'Juntos ante El Niño · Provincia'
 NOM = {7: 'Riobamba (Dirección Provincial)', 9: 'Ambato (Mariano Castillo)', 10: 'Ambato (Pareja Diezcanseco)', 36: 'Quito Sur', 37: 'Quito Norte'}
-# columna del reporte -> (grupo del mapa, bien)
+# columna del reporte -> (grupo del mapa, bien). Una columna que no esté aquí entra en «Otros» con el nombre del reporte y se avisa
 TIPOS = {'Agua': ('Agua', 'Agua (envases)'), 'Kits de alimentos': ('Kits de alimentos', 'Kits de alimentos'), 'Alimentación': ('Alimentos no perecibles', 'Alimentos'),
          'Vestimenta': ('Vestimenta', 'Ropa, calzado y kits de vestimenta'), 'Botas de caucho': ('Vestimenta', 'Botas de caucho'), 'Menaje de cama': ('Enseres de cama', 'Menaje de cama'),
          'Aseo': ('Aseo', 'Aseo personal'), 'Aseo del hogar': ('Aseo', 'Aseo del hogar'), 'Juguetes': ('Juguetes', 'Juguetes'), 'Toldos': ('Toldos', 'Toldos'),
@@ -79,12 +79,12 @@ def main():
         T.append({'codigo': r['Código'], 'fecha': f'{f:%Y-%m-%d}', 'n_origen': o, 'origen': nom(o), 'prov_origen': centros[o]['provincia_dpa'], 'n_destino': de, 'destino': nom(de), 'prov_destino': centros[de]['provincia_dpa'],
                   'bienes': ent(r['Bienes']), 'por_recibir': ent(r['Por recibir']), 'estado': r['Estado'], 'detalle': det, 'sin_conteo': sin})
     # centros: el reporte solo lista los que tienen movimiento; los demás quedan en 0
-    C, B, total = {}, [], None
+    C, B, total, nuevos = {}, [], None, []
     for r in tabla('Centros de acopio de cada provincia'):
         if str(r['Provincia']).startswith('Total'): total = r; continue
         n = buscar(r['Centro de acopio'], r['Provincia']); assert n not in C, r
-        falta = [k for k in list(r)[list(r).index('% del stock') + 1:] if k not in TIPOS]; assert not falta, f'Tipos de bien nuevos en el reporte: {falta}'
-        C[n] = r; por = [(TIPOS[k], ent(r[k])) for k in TIPOS if k in r]
+        cols = list(r)[list(r).index('% del stock') + 1:]; nuevos = [k for k in cols if k not in TIPOS]
+        C[n] = r; por = [(TIPOS.get(k, ('Otros', k)), ent(r[k])) for k in cols]
         assert sum(v for _, v in por) == ent(r['En stock']), r
         B += [{'n': n, 'tipo_bien': t, 'bien': b, 'stock_total': v} for (t, b), v in por if v]
     col = {'ingresos': 'Recibidos', 'egresos': 'Entregados', 'por_entregar': 'Por entregar al corte', 'en_camino': 'Enviados a otro centro', 'por_recibir': 'Por recibir de otro centro', 'stock_total': 'En stock'}
@@ -97,6 +97,7 @@ def main():
         dif = v['ingresos'] + lle - v['egresos'] - env - v['stock_total']
         if dif: print(f'  aviso, centro {n} ({S[-1]["centro"]}): recibidos + llegados − entregados − enviados supera al stock en {dif}')
     for k, x in col.items(): assert sum(s[k] for s in S) == ent(total[x]), (k, total[x])
+    for k in nuevos: print(f'  aviso, bien nuevo en el reporte: «{k}» ({ent(total[k])}). Va en «Otros»; para otro grupo, agréguelo a TIPOS.')
     B.sort(key=lambda b: (b['n'], ORDEN.index(b['tipo_bien']), b['bien']))
     for nombre, L in (('reporte_centros', S), ('reporte_bienes', B), ('reporte_traslados', T)):
         with open(raiz / f'data/{nombre}.csv', 'w', encoding='utf-8', newline='') as h:
