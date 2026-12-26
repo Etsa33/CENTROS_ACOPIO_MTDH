@@ -39,12 +39,16 @@ n,tipo_bien,bien,stock_total
 18,Agua,Agua (envases),48
 18,Otros bienes,Menaje de cocina,1
 18,Otros bienes,Repelente,3
-19,Kits,Kits de alimentación,9
-19,Agua,Agua (envases),191
-19,Otros bienes,Botas de caucho (pares),836
+19,Kits,Kits de alimentación,156
+19,Agua,Agua (envases),288
+19,Otros bienes,Atención de emergencias,2
+19,Otros bienes,Botas de caucho (pares),647
+19,Otros bienes,Menaje de cocina,83
+19,Otros bienes,Repelente,10
 20,Kits,Kits de alimentación,6
 20,Kits,Kits de aseo,9
-20,Agua,Agua (envases),489
+20,Agua,Agua (envases),521
+20,Otros bienes,Menaje de cama,10
 20,Otros bienes,Toldos,1
 21,Agua,Agua (envases),29
 22,Agua,Agua (envases),102
@@ -61,7 +65,7 @@ n,tipo_bien,bien,stock_total
 26,Otros bienes,Menaje de cocina,6
 28,Kits,Kits de aseo,10
 28,Agua,Agua (envases),768
-29,Kits,Kits de alimentación,1
+29,Kits,Kits de alimentación,6
 29,Agua,Agua (envases),75
 30,Kits,Kits de alimentación,22
 30,Agua,Agua (envases),254
@@ -75,16 +79,18 @@ n,tipo_bien,bien,stock_total
 34,Kits,Kits de alimentación,162
 34,Kits,Kits de aseo,30
 34,Agua,Agua (envases),516
+35,Kits,Kits de alimentación,14
 35,Agua,Agua (envases),462
 35,Otros bienes,Atención de emergencias,50
 35,Otros bienes,Botas de caucho (pares),17
 35,Otros bienes,Juguetes,6
 35,Otros bienes,Mascotas,71
 35,Otros bienes,Repelente,16
-36,Kits,Kits de alimentación,112
+36,Kits,Kits de alimentación,119
 36,Agua,Agua (envases),147
 36,Otros bienes,Repelente,4
 36,Otros bienes,Toldos,7
+37,Kits,Kits de alimentación,51
 37,Agua,Agua (envases),3695
 37,Otros bienes,Botas de caucho (pares),1
 37,Otros bienes,Repelente,35
@@ -99,7 +105,7 @@ n,tipo_bien,bien,stock_total
 41,Agua,Agua (envases),46
 41,Otros bienes,Botas de caucho (pares),6
 42,Kits,Kits de alimentación,8
-42,Agua,Agua (envases),45
+42,Agua,Agua (envases),47
 42,Otros bienes,Repelente,12
 44,Agua,Agua (envases),222
 45,Kits,Kits de alimentación,7
@@ -112,8 +118,8 @@ n,tipo_bien,bien,stock_total
 48,Kits,Kits de alimentación,7
 48,Kits,Kits de aseo,7
 48,Agua,Agua (envases),25
-49,Kits,Kits de alimentación,4
-49,Agua,Agua (envases),100
+49,Kits,Kits de alimentación,6
+49,Agua,Agua (envases),104
 50,Agua,Agua (envases),850
 50,Otros bienes,Botas de caucho (pares),12
 51,Kits,Kits de alimentación,77
