@@ -19,11 +19,12 @@ n,tipo_bien,bien,stock_total
 11,Kits,Kits de alimentación,60
 11,Agua,Agua (envases),7
 12,Agua,Agua (envases),62
-13,Kits,Kits de alimentación,42
-13,Agua,Agua (envases),2692
+13,Kits,Kits de alimentación,242
+13,Agua,Agua (envases),4684
 13,Otros bienes,Atención de emergencias,15
 13,Otros bienes,Botas de caucho (pares),10
-13,Otros bienes,Menaje de cama,14
+13,Otros bienes,Mascotas,18
+13,Otros bienes,Menaje de cama,64
 13,Otros bienes,Repelente,8
 14,Agua,Agua (envases),318
 15,Agua,Agua (envases),196
@@ -36,13 +37,13 @@ n,tipo_bien,bien,stock_total
 19,Kits,Kits de alimentación,71
 19,Kits,Kits de aseo,31
 19,Kits,Kits de vestimenta,45
-19,Agua,Agua (envases),193
+19,Agua,Agua (envases),430
 19,Otros bienes,Atención de emergencias,3
 19,Otros bienes,Botas de caucho (pares),614
 19,Otros bienes,Menaje de cama,61
 19,Otros bienes,Menaje de cocina,83
 19,Otros bienes,Repelente,16
-20,Kits,Kits de alimentación,6
+20,Kits,Kits de alimentación,7
 20,Kits,Kits de aseo,9
 20,Agua,Agua (envases),521
 20,Otros bienes,Menaje de cama,10
@@ -51,8 +52,9 @@ n,tipo_bien,bien,stock_total
 22,Agua,Agua (envases),102
 23,Agua,Agua (envases),16
 24,Agua,Agua (envases),132
-25,Kits,Kits de vestimenta,62
+25,Kits,Kits de vestimenta,96
 25,Agua,Agua (envases),20
+25,Otros bienes,Menaje de cocina,58
 25,Otros bienes,Toldos,1
 26,Kits,Kits de alimentación,24
 26,Kits,Kits de aseo,8
@@ -63,7 +65,7 @@ n,tipo_bien,bien,stock_total
 28,Kits,Kits de aseo,10
 28,Agua,Agua (envases),768
 29,Kits,Kits de alimentación,6
-29,Agua,Agua (envases),115
+29,Agua,Agua (envases),175
 30,Kits,Kits de alimentación,22
 30,Agua,Agua (envases),254
 31,Agua,Agua (envases),30
@@ -73,7 +75,7 @@ n,tipo_bien,bien,stock_total
 33,Agua,Agua (envases),561
 33,Otros bienes,Botas de caucho (pares),4
 33,Otros bienes,Toldos,2
-34,Kits,Kits de alimentación,172
+34,Kits,Kits de alimentación,182
 34,Kits,Kits de aseo,30
 34,Agua,Agua (envases),516
 35,Kits,Kits de alimentación,14
@@ -127,3 +129,4 @@ n,tipo_bien,bien,stock_total
 53,Kits,Kits de alimentación,12
 53,Kits,Kits de aseo,3
 53,Agua,Agua (envases),312
+53,Otros bienes,Mascotas,325
