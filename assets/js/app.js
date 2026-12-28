@@ -910,7 +910,7 @@
     if (!capaBase) return;
     capaBase.clearLayers(); mkPunto.clear();
     const v = vista(), cap = v === 'cap', vis = cap ? new Set(filtrados().map((p) => p.id)) : null;
-    const lista = PUNTOS.filter((p) => (cap ? vis.has(p.id) && $(p.tipo === 'Bodega' ? 'cBodegas' : 'cDirecciones').checked : conRutas() && enFiltro(p)));
+    const lista = PUNTOS.filter((p) => (cap ? vis.has(p.id) && $(p.tipo === 'Bodega' ? 'cBodegas' : 'cDirecciones').checked : conRutas() && p.rol && enFiltro(p))); // sin rol = bodega sin rutas FedEx
     // las bodegas encima de las direcciones provinciales
     [...lista].sort((a, b) => (a.tipo === 'Bodega') - (b.tipo === 'Bodega')).forEach((p) => mkPunto.set(p.id, marcadorPunto(p).addTo(capaBase)));
     if (cap) [['nBodegas', 'Bodega'], ['nDirecciones', 'Dirección provincial']].forEach(([id, t]) => ($(id).textContent = nf.format(filtrados(t).length)));
