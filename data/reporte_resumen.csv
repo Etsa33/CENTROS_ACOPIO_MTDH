@@ -1,5 +1,8 @@
-fecha_corte,hora_corte,etapa,kits,agua,otros
-2026-12-27,17:02,Recibidos,3097,23020,2118
-2026-12-27,17:02,Entregados,552,2887,171
-2026-12-27,17:02,En traslado,293,4096,291
-2026-12-27,17:02,En stock,2152,16028,1656
+fecha_corte,hora_corte,etapa,kits,agua,articulos,otros
+2026-12-27,21:02,Recibidos,3157,23218,16513,2140
+2026-12-27,21:02,Entregados,552,2887,111,171
+2026-12-27,21:02,En traslado,293,4096,279,291
+2026-12-27,21:02,En stock,2212,16226,15889,1678
+2026-12-27,21:02,Traslados: enviado,801,7394,2356,1330
+2026-12-27,21:02,Traslados: llegó,508,3298,2077,1039
+2026-12-27,21:02,Traslados: falta,293,4096,279,291

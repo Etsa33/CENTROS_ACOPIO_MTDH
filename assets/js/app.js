@@ -351,8 +351,9 @@
   // flechas de los traslados: del centro de origen al de destino (no son el recorrido por carretera), una por par de centros y estado.
   // Se calculan en píxeles para que nazcan y terminen en el borde de la esfera aunque el mapa la haya separado: se redibujan con cada zoom
   let capaTras, estTras = new Set(); // estTras: estados que se ven, para la leyenda
-  const camino = (t) => t.estado === 'En camino';
-  const TRAS_EST = { 'En camino': ['#E0148A', '#8E0755'], Recibido: ['#FFB400', '#8A5A00'] }; // color y contorno
+  const camino = (t) => t.estado !== 'Recibido'; // todo o una parte sigue en camino
+  const llegada = (t) => `Enviado <b>${nf.format(t.enviados)}</b> · Llegó <b class="tl-si">${nf.format(t.recibidos)}</b> · Falta <b${t.por_recibir ? ' class="tl-no"' : ''}>${nf.format(t.por_recibir)}</b>`;
+  const TRAS_EST = { 'En camino': ['#E0148A', '#8E0755'], 'Recibido en parte': ['#F2701D', '#8A3300'], Recibido: ['#FFB400', '#8A5A00'] }; // color y contorno
   const conTras = () => REP && vista() === 'cap' && $('cTras').checked;
   function pintarFlechas() {
     if (!REP) return;
@@ -380,7 +381,7 @@
       const op = { pane: 'rutas', renderer: rendRutas, noClip: true, smoothFactor: 0, opacity: 1, fillOpacity: 1, lineJoin: 'round', lineCap: 'round' };
       // de abajo hacia arriba: halo blanco, contorno oscuro y color; siempre en línea sólida
       [[w + 3, '#fff', 3.2], [w + 1, borde, 1]].forEach(([g, x, r]) => { L.polyline(LL, { ...op, color: x, weight: g, interactive: false }).addTo(capaTras); L.polygon(punta, { ...op, color: x, fillColor: x, weight: r, interactive: false }).addTo(capaTras); });
-      const txt = `<b>${o}. ${esc(t.origen)} → ${d}. ${esc(t.destino)}</b><br>${esc(t.estado)}${T.length > 1 ? `: ${T.length} traslados` : ''}` + T.map((x) => `<br>${fecha(x.fecha)} · ${esc(x.detalle)}`).join('');
+      const txt = `<b>${o}. ${esc(t.origen)} → ${d}. ${esc(t.destino)}</b><br>${esc(t.estado)}${T.length > 1 ? `: ${T.length} traslados` : ''}` + T.map((x) => `<div class="tl-t">${fecha(x.fecha)} · ${esc(x.detalle)}<br>${llegada(x)}</div>`).join('');
       [L.polyline(LL, { ...op, color: col, weight: w, className: 'fl-tras' }), L.polygon(punta, { ...op, stroke: false, fillColor: col })].forEach((x) => x.bindTooltip(txt, { sticky: true, className: 'tt' }).addTo(capaTras));
     });
   }
@@ -388,11 +389,15 @@
     if (!REP) return;
     pintarFlechas();
     const c = CENTROS.find((x) => x.id === estado.det), T = traslDe(new Set(c ? [c.n] : stockSel().map((s) => s.n))).sort((a, b) => camino(b) - camino(a) || b.fecha.localeCompare(a.fecha) || b.kits - a.kits);
-    const cen = (n, t) => `<span class="num">${n}</span>${esc(t)}`, E = T.filter(camino), k = E.length, pr = sumaN(E, 'kits');
+    const cen = (n, t) => `<span class="num">${n}</span>${esc(t)}`, E = T.filter(camino), k = E.length, pr = sumaN(E, 'kits_por_recibir');
+    // cuánto llegó y cuánto falta: por tipo de ayuda a nivel nacional; con filtro, el reporte solo permite sumar los bienes
+    const nac = !c && T.length === TRASL.length, et = (e) => RESUMEN.find((r) => r.etapa === `Traslados: ${e}`), [en, si, no] = ['enviado', 'llegó', 'falta'].map(et);
+    const tot = (k) => sumaN(T, k), filas = [...(nac && en && si && no ? [['kits', 'Kits'], ['agua', 'Agua (envases)'], ['articulos', 'Otros artículos'], ['otros', 'Otros bienes']].map(([k, x]) => [x, en[k], si[k], no[k]]) : []), ['Total de bienes', tot('enviados'), tot('recibidos'), tot('por_recibir')]];
+    const cuadro = `<table class="sen-tab tl-tab"><thead><tr><th></th><th>Enviado</th><th>Llegó</th><th>Falta</th></tr></thead><tbody>${filas.map(([x, ...v], i) => `<tr${i === filas.length - 1 ? ' class="t"' : ''}><td>${x}</td>${v.map((y) => `<td>${nf.format(Number(y) || 0)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     $('totTrasl').textContent = nf.format(T.length);
-    $('traslados').innerHTML = (c ? `<p class="note" style="margin:0 0 6px">Solo los del centro ${c.n}. ${esc(c.ciudad)}.</p>` : '') + (T.length ? `<p class="bie-res">${k ? `<b>${k}</b> traslado(s) en camino${pr ? `, con <b>${kitsTxt(pr)}</b>` : ''}` : 'Todos los traslados fueron recibidos'}</p><div class="caja-t">` +
-      T.map((t) => `<details class="tras"><summary><span class="tras-r">${cen(t.n_origen, t.origen)} <i>→</i> ${cen(t.n_destino, t.destino)}</span><span class="tras-d"><b>${t.kits ? kitsTxt(t.kits) : t.detalle.includes(' · ') ? 'Varios bienes' : esc(t.detalle)}</b> · ${fecha(t.fecha)}<em class="${camino(t) ? 'cam' : ''}">${esc(t.estado)}</em></span></summary><p>${esc(t.detalle)}<br><small>${esc(t.codigo)}</small></p></details>`).join('') +
-      '</div><p class="note">Clic en un traslado para ver qué lleva: kits, agua y otros bienes.</p>' : '<p class="empty">Sin traslados registrados.</p>');
+    $('traslados').innerHTML = (c ? `<p class="note" style="margin:0 0 6px">Solo los del centro ${c.n}. ${esc(c.ciudad)}.</p>` : '') + (T.length ? `<p class="bie-res">${k ? `<b>${k}</b> traslado(s) con ayuda por recibir${pr ? `, entre ella <b>${kitsTxt(pr)}</b>` : ''}` : 'Todos los traslados fueron recibidos'}</p>${cuadro}<div class="caja-t">` +
+      T.map((t) => `<details class="tras"><summary><span class="tras-r">${cen(t.n_origen, t.origen)} <i>→</i> ${cen(t.n_destino, t.destino)}</span><span class="tras-d"><b>${t.kits ? kitsTxt(t.kits) + (t.enviados > t.kits ? ' y más' : '') : t.detalle.includes(' · ') ? 'Varios bienes' : esc(t.detalle)}</b> · ${fecha(t.fecha)}<em class="${t.estado === 'En camino' ? 'cam' : camino(t) ? 'par' : ''}">${esc(t.estado)}</em></span><span class="tl-l">${llegada(t)}</span><span class="tl-b"><i style="width:${t.enviados ? Math.min(100, (100 * t.recibidos) / t.enviados) : 0}%"></i></span></summary><p>${esc(t.detalle)}<br><small>${esc(t.codigo)}</small></p></details>`).join('') +
+      '</div><p class="note">Clic en un traslado para ver qué lleva. En el total, cada kit cuenta como un bien; «Otros artículos» son los de alimentación, aseo y vestimenta que no van en kit.</p>' : '<p class="empty">Sin traslados registrados.</p>');
   }
   function gruposHtml(B) {
     if (!B.length) return '<p class="empty">Sin bienes registrados.</p>';
@@ -572,7 +577,7 @@
       `<div><p>De ${nf.format(ing)} bienes ingresados</p>${F.map(([col, t, v, q]) => `<div class="pa-f"><i style="background:${col}"></i><span>${t}</span><b>${pc(q)}</b><small>${nf.format(v)}</small></div>`).join('')}</div></div>`;
   }
   // totales del país: el reporte da los movimientos de agua y otros bienes solo a nivel nacional
-  const nacionalHtml = () => `<p class="sub-n">Totales del país</p><table class="sen-tab"><thead><tr><th></th><th>Kits</th><th>Agua<br>(envases)</th><th>Otros<br>bienes</th></tr></thead><tbody>${RESUMEN.map((r) => `<tr${r.etapa === 'En stock' ? ' class="t"' : ''}><td>${esc(r.etapa)}</td>${['kits', 'agua', 'otros'].map((k) => `<td>${nf.format(Number(r[k]) || 0)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const nacionalHtml = () => `<p class="sub-n">Totales del país</p><table class="sen-tab"><thead><tr><th></th><th>Kits</th><th>Agua<br>(envases)</th><th>Otros<br>bienes</th></tr></thead><tbody>${RESUMEN.filter((r) => !r.etapa.startsWith('Traslados')).map((r) => `<tr${r.etapa === 'En stock' ? ' class="t"' : ''}><td>${esc(r.etapa)}</td>${['kits', 'agua', 'otros'].map((k) => `<td>${nf.format(Number(r[k]) || 0)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   function pintarBienes(st, nc) {
     const v = new Set(st.map((s) => s.n)), B = BIENES.filter((b) => v.has(b.n)), con = st.filter((s) => s.ingresos || s.egresos || hay(s)).sort((a, b) => b.stock_total - a.stock_total || (b.agua_stock || 0) - (a.agua_stock || 0) || a.n - b.n), np = new Set(con.filter((s) => s.stock_total > 0).map((s) => s.cod_prov)).size, sin = nc - con.length;
     const tabla = con.length > 1 ? `<details class="mas" id="porCentro"${$('porCentro')?.open ? ' open' : ''}><summary>${REP ? 'Ver stock por centro' : 'Ver por centro de acopio'} (${nf.format(con.length)})</summary><div class="caja-t"><table class="sen-tab bie-tab"><thead><tr><th>Centro</th>${NUM.map((x) => `<th>${x[1]}</th>`).join('')}</tr></thead><tbody>` +
@@ -585,7 +590,7 @@
     const lista = filtrados(), n = (t) => lista.filter((c) => c.tipo === t).length, tr = TRANS.filter(enProvCan);
     const ve = (t) => sumaN(tr.filter((r) => tipo(r) === t), 'operativos');
     const st = stockSel(), sv = (k) => sumaN(st, k);
-    kpis([...(REP ? [[sv('stock_total'), 'Kits en stock', '', 'caja'], [sv('ingresos'), 'Kits recibidos', '', 'entra'], [sv('egresos'), 'Kits entregados', '', 'sale'], [sumaN(traslDe(new Set(st.map((s) => s.n))).filter(camino), 'kits'), 'Kits en traslado', '', 'tras'], [sv('agua_stock'), 'Envases de agua en stock', '', 'agua'], [sv('otros_stock'), 'Otros bienes en stock', '', 'cajaOk'], [`${nf.format(st.filter(hay).length)} de ${nf.format(n('Centro de acopio'))}`, 'Centros con stock', '', 'centro']]
+    kpis([...(REP ? [[sv('stock_total'), 'Kits en stock', '', 'caja'], [sv('ingresos'), 'Kits recibidos', '', 'entra'], [sv('egresos'), 'Kits entregados', '', 'sale'], [sumaN(traslDe(new Set(st.map((s) => s.n))).filter(camino), 'kits_por_recibir'), 'Kits en traslado', '', 'tras'], [sv('agua_stock'), 'Envases de agua en stock', '', 'agua'], [sv('otros_stock'), 'Otros bienes en stock', '', 'cajaOk'], [`${nf.format(st.filter(hay).length)} de ${nf.format(n('Centro de acopio'))}`, 'Centros con stock', '', 'centro']]
       : [[sv('stock_total'), 'Bienes en stock en centros de acopio', '', 'caja'], [st.filter((s) => s.stock_total > 0).length, 'Centros de acopio con stock', 'k2', 'cajaOk'], [sv('ingresos'), 'Ingresos de bienes', 'k6', 'entra'], [sv('egresos'), 'Egresos de bienes', 'k6', 'sale'], [n('Centro de acopio'), 'Centros de acopio', '', 'centro']]), ...(incluye('Dirección provincial') ? [[n('Dirección provincial'), 'Direcciones provinciales', 'k2', 'oficina']] : []), ...(incluye('Bodega') ? [[n('Bodega'), 'Bodegas', 'k6', 'bodega']] : []),
       ...(VER_TRANSPORTE ? [[ve('camioneta'), 'Camionetas operativas', 'k3'], [ve('camion'), 'Camiones operativos', 'k3 k5'], [ve('furgoneta'), 'Furgonetas operativas', 'k6']] : [])]);
     pintarNombres(); pintarDetalle(); pintarBienes(st, n('Centro de acopio')); if (VER_TRANSPORTE) pintarTransporte(tr);
@@ -1411,7 +1416,7 @@
         ['BIENES_DETALLE', (() => { const m = new Map(stockSel().map((s) => [s.n, s])); return BIENES.filter((b) => m.has(b.n)).map((b) => ({ ...m.get(b.n), ...b })); })(), [['N.º de centro', 'n', 9], ['Código', 'codigo', 12], ['Centro de acopio', 'centro', 30], ...dpaCols, ['Cód. parroquia', 'cod_parroquia', 10], ['Parroquia', 'parroquia_dpa', 24],
           ['Grupo de bienes', 'tipo_bien', 24], ['Bien', 'bien', 24], ...NUM_G.map(([k, t]) => [t, k, 11])], 'FF4B1786'],
         ['TRASLADOS', traslDe(new Set(stockSel().map((s) => s.n))), [['Código', 'codigo', 16], ['Fecha de despacho', 'fecha', 12], ['N.º origen', 'n_origen', 8], ['Centro de origen', 'origen', 28], ['Provincia de origen', 'prov_origen', 22], ['N.º destino', 'n_destino', 8], ['Centro de destino', 'destino', 28], ['Provincia de destino', 'prov_destino', 30],
-          ['Kits', 'kits', 10], ['Estado', 'estado', 12], ['Detalle de la ayuda', 'detalle', 80]], 'FF4B1786'],
+          ['Kits enviados', 'kits', 10], ['Kits por recibir', 'kits_por_recibir', 10], ['Bienes enviados (cada kit cuenta como uno)', 'enviados', 16], ['Bienes recibidos en destino', 'recibidos', 14], ['Bienes por recibir', 'por_recibir', 12], ['Estado', 'estado', 16], ['Detalle de la ayuda', 'detalle', 80]], 'FF4B1786'],
         ['TRANSPORTE', TRANS.filter(enProvCan), [['Fecha de corte', 'fecha_corte', 12], ...dpaCols, ['Nivel', 'nivel_territorial', 11],
           ['Dirección territorial', 'direccion_territorial', 44], ['Tipo de vehículo', 'tipo_vehiculo', 12], ['Disponibles', 'disponibles', 11],
           ['Operativos', 'operativos', 11], ['No operativos', 'no_operativos', 11]], AZUL],
@@ -1555,7 +1560,7 @@
       const numN = (r) => ({ ...r, ...Object.fromEntries(['n', 'ingresos', 'egresos', 'stock_total', 'por_entregar', 'en_camino', 'por_recibir', 'tras_recibidos', 'tras_enviados', 'agua_stock', 'otros_stock', 'recibio'].map((k) => [k, Number(r[k]) || 0])) });
       REP = rc.length > 0 && rb.length > 0; STOCK = (REP ? rc : sc).map(numN); BIENES = (REP ? rb : tc).map(numN);
       if (REP) {
-        TRASL = rt.map((t) => ({ ...t, ...Object.fromEntries(['n_origen', 'n_destino', 'kits'].map((k) => [k, Number(t[k]) || 0])) })); RESUMEN = rz;
+        TRASL = rt.map((t) => ({ ...t, ...Object.fromEntries(['n_origen', 'n_destino', 'kits', 'kits_por_recibir', 'enviados', 'recibidos', 'por_recibir'].map((k) => [k, Number(t[k]) || 0])) })); RESUMEN = rz;
         NUM = [['stock_total', 'Kits'], ['agua_stock', 'Agua'], ['otros_stock', 'Otros']]; NUM_G = [['stock_total', 'En stock']];
       }
       document.body.classList.toggle('con-rep', REP);

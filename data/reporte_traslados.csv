@@ -1,23 +1,24 @@
-codigo,fecha,n_origen,origen,prov_origen,n_destino,destino,prov_destino,kits,estado,detalle
-TRA-00000015,2026-12-22,51,Bahía de Caráquez,MANABÍ,53,Manta,MANABÍ,0,En camino,Agua 110
-TRA-00000051,2026-12-23,37,Quito Norte,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,0,En camino,Botas de caucho 875
-TRA-00000075,2026-12-25,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,28,Babahoyo,LOS RÍOS,0,En camino,Agua 276 · Botas de caucho 200
-TRA-00000076,2026-12-25,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,28,Babahoyo,LOS RÍOS,100,En camino,Kits de alimentación 100
-TRA-00000081,2026-12-26,37,Quito Norte,PICHINCHA,11,Esmeraldas,ESMERALDAS,73,En camino,Agua 3.695 · Kits de alimentación 51 · Kits de vestimenta 22
-TRA-00000083,2026-12-26,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,12,San Lorenzo,ESMERALDAS,120,En camino,Kits de alimentación 120
-TRA-00000084,2026-12-26,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,12,San Lorenzo,ESMERALDAS,0,En camino,Agua 95 · Botas de caucho 52
-TRA-00000002,2026-12-16,50,Portoviejo,MANABÍ,51,Bahía de Caráquez,MANABÍ,50,Recibido,Agua 260 · Kits de alimentación 50
-TRA-00000005,2026-12-18,50,Portoviejo,MANABÍ,52,Chone,MANABÍ,50,Recibido,Agua 864 · Kits de alimentación 50
-TRA-00000006,2026-12-19,50,Portoviejo,MANABÍ,53,Manta,MANABÍ,50,Recibido,Kits de alimentación 50
-TRA-00000007,2026-12-19,50,Portoviejo,MANABÍ,53,Manta,MANABÍ,0,Recibido,Agua 240
-TRA-00000010,2026-12-20,29,Quevedo,LOS RÍOS,28,Babahoyo,LOS RÍOS,0,Recibido,Agua 740
-TRA-00000011,2026-12-21,50,Portoviejo,MANABÍ,52,Chone,MANABÍ,0,Recibido,Agua 240
-TRA-00000023,2026-12-23,9,Ambato (Mariano Castillo),TUNGURAHUA,10,Ambato (Pareja Diezcanseco),TUNGURAHUA,0,Recibido,Agua 97
-TRA-00000024,2026-12-23,10,Ambato (Pareja Diezcanseco),TUNGURAHUA,9,Ambato (Mariano Castillo),TUNGURAHUA,0,Recibido,Botas de caucho 6 · Repelente 3 · Atención de emergencias 1
-TRA-00000050,2026-12-23,35,Quito,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,0,Recibido,Agua 325 · Menaje de cocina 83 · Botas de caucho 11 · Repelente 10 · Atención de emergencias 2
-TRA-00000052,2026-12-23,37,Quito Norte,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,169,Recibido,Kits de alimentación 169
-TRA-00000053,2026-12-23,36,Quito Sur,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,0,Recibido,Agua 48
-TRA-00000055,2026-12-23,36,Quito Sur,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,78,Recibido,Kits de alimentación 78
-TRA-00000061,2026-12-24,51,Bahía de Caráquez,MANABÍ,53,Manta,MANABÍ,0,Recibido,Agua 167
-TRA-00000077,2026-12-26,10,Ambato (Pareja Diezcanseco),TUNGURAHUA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,0,Recibido,Agua 237
-TRA-00000078,2026-12-26,9,Ambato (Mariano Castillo),TUNGURAHUA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,111,Recibido,Menaje de cama 61 · Kits de vestimenta 45 · Kits de alimentación 35 · Kits de aseo 31 · Botas de caucho 19 · Repelente 6 · Atención de emergencias 1
+codigo,fecha,n_origen,origen,prov_origen,n_destino,destino,prov_destino,kits,kits_por_recibir,enviados,recibidos,por_recibir,estado,detalle
+TRA-00000075,2026-12-25,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,28,Babahoyo,LOS RÍOS,0,0,655,0,655,En camino,276 envases de agua · 200 pares de botas de caucho · 179 artículos de aseo · 2 quintales de cereales y granos
+TRA-00000076,2026-12-25,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,28,Babahoyo,LOS RÍOS,100,100,100,0,100,En camino,100 kits de alimentación
+TRA-00000081,2026-12-26,37,Quito Norte,PICHINCHA,11,Esmeraldas,ESMERALDAS,73,73,3768,0,3768,En camino,51 kits de alimentación · 22 kits de vestimenta · 3.695 envases de agua
+TRA-00000083,2026-12-26,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,12,San Lorenzo,ESMERALDAS,120,120,120,0,120,En camino,120 kits de alimentación
+TRA-00000084,2026-12-26,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,12,San Lorenzo,ESMERALDAS,0,0,247,0,247,En camino,95 envases de agua · 100 artículos de aseo · 52 pares de botas de caucho · 1 quintal de cereales y granos
+TRA-00000015,2026-12-22,51,Bahía de Caráquez,MANABÍ,53,Manta,MANABÍ,0,0,110,80,30,Recibido en parte,110 envases de agua
+TRA-00000051,2026-12-23,37,Quito Norte,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,0,0,875,836,39,Recibido en parte,875 pares de botas de caucho
+TRA-00000077,2026-12-26,10,Ambato (Pareja Diezcanseco),TUNGURAHUA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,0,0,237,237,0,Recibido,237 envases de agua
+TRA-00000078,2026-12-26,9,Ambato (Mariano Castillo),TUNGURAHUA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,111,0,198,198,0,Recibido,45 kits de vestimenta · 35 kits de alimentación · 31 kits de aseo · 61 unidades de menaje de cama · 19 pares de botas de caucho · 6 unidades de repelente · 1 unidad de atención de emergencias
+TRA-00000080,2026-12-26,9,Ambato (Mariano Castillo),TUNGURAHUA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,0,0,429,429,0,Recibido,429 artículos de aseo
+TRA-00000061,2026-12-24,51,Bahía de Caráquez,MANABÍ,53,Manta,MANABÍ,0,0,167,167,0,Recibido,167 envases de agua
+TRA-00000023,2026-12-23,9,Ambato (Mariano Castillo),TUNGURAHUA,10,Ambato (Pareja Diezcanseco),TUNGURAHUA,0,0,97,97,0,Recibido,97 envases de agua
+TRA-00000024,2026-12-23,10,Ambato (Pareja Diezcanseco),TUNGURAHUA,9,Ambato (Mariano Castillo),TUNGURAHUA,0,0,10,10,0,Recibido,6 pares de botas de caucho · 3 unidades de repelente · 1 unidad de atención de emergencias
+TRA-00000050,2026-12-23,35,Quito,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,0,0,2079,2079,0,Recibido,"325 envases de agua · 1.218 artículos de aseo · 430 artículos de alimentación · 83 unidades de menaje de cocina · 11 pares de botas de caucho · 10 unidades de repelente · 2 unidades de atención de emergencias. Además, registrado solo por peso o volumen: 326,259 kg · 154 lb · 5 arrobas · 7 quintales · 95,012 L de alimentación; 0,396 kg · 22,074 L de aseo; 9,06 kg · 9,002 L de aseo del hogar"
+TRA-00000052,2026-12-23,37,Quito Norte,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,169,0,169,169,0,Recibido,169 kits de alimentación
+TRA-00000053,2026-12-23,36,Quito Sur,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,0,0,48,48,0,Recibido,48 envases de agua
+TRA-00000055,2026-12-23,36,Quito Sur,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,78,0,78,78,0,Recibido,78 kits de alimentación
+TRA-00000011,2026-12-21,50,Portoviejo,MANABÍ,52,Chone,MANABÍ,0,0,240,240,0,Recibido,240 envases de agua
+TRA-00000010,2026-12-20,29,Quevedo,LOS RÍOS,28,Babahoyo,LOS RÍOS,0,0,740,740,0,Recibido,740 envases de agua
+TRA-00000006,2026-12-19,50,Portoviejo,MANABÍ,53,Manta,MANABÍ,50,0,50,50,0,Recibido,50 kits de alimentación
+TRA-00000007,2026-12-19,50,Portoviejo,MANABÍ,53,Manta,MANABÍ,0,0,240,240,0,Recibido,240 envases de agua
+TRA-00000005,2026-12-18,50,Portoviejo,MANABÍ,52,Chone,MANABÍ,50,0,914,914,0,Recibido,50 kits de alimentación · 864 envases de agua
+TRA-00000002,2026-12-16,50,Portoviejo,MANABÍ,51,Bahía de Caráquez,MANABÍ,50,0,310,310,0,Recibido,50 kits de alimentación · 260 envases de agua
