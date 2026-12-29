@@ -427,8 +427,8 @@
       return gj.features.filter(({ geometry: g }) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).some(en)).map((f) => f.properties.level); };
     let niv = new Set(nivEn(c.lat, c.lon));
     // punto justo en la orilla, fuera del borde dibujado: toma la zona que está a unos 20 m
-    if (!['Muy Alto', 'Alto', 'Medio'].some((k) => niv.has(k))) niv = new Set([...niv, ...[[1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [0.7, -0.7], [-0.7, 0.7], [-0.7, -0.7]].flatMap(([a, b]) => nivEn(c.lat + a * 0.00018, c.lon + b * 0.00018))]);
-    const p = gj.features[0].properties, n = ['Muy Alto', 'Alto', 'Medio'].find((x) => niv.has(x));
+    if (!['Crítico', 'Muy Alto', 'Alto', 'Medio'].some((k) => niv.has(k))) niv = new Set([...niv, ...[[1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [0.7, -0.7], [-0.7, 0.7], [-0.7, -0.7]].flatMap(([a, b]) => nivEn(c.lat + a * 0.00018, c.lon + b * 0.00018))]);
+    const p = gj.features[0].properties, n = ['Crítico', 'Muy Alto', 'Alto', 'Medio'].find((x) => niv.has(x));
     const t = `${n ? `nivel ${n.toLowerCase()}` : 'fuera de las zonas de la advertencia'}${niv.has('Crecida') ? ', en zona de crecida' : ''}`;
     if (SOLO && !vencida(p)) { // mismos colores y nombres que la leyenda
       const cats = CAPAS.advertencia.cats.filter((x) => x[0] === n || (x[0] === 'Crecida' && niv.has('Crecida'))).sort((a, b) => (a[0] === 'Crecida') - (b[0] === 'Crecida'));
@@ -1028,7 +1028,7 @@
   const OPA = 0.7, CRECIDA = '#1E9FD8';
   const CAPAS = {
     advertencia: { nombre: 'Alerta meteorológica INAMHI', url: 'data/advertencia_inamhi.geojson', campo: 'level', pane: 'advertencia',
-      cats: [['Crecida', 'Zona de crecida (posible inundación)', CRECIDA], ['Muy Alto', 'Nivel muy alto', '#E30713'], ['Alto', 'Nivel alto', '#F8931F'], ['Medio', 'Nivel medio', '#FFE500']],
+      cats: [['Crecida', 'Zona de crecida (posible inundación)', CRECIDA], ['Crítico', 'Nivel crítico', '#585858'], ['Muy Alto', 'Nivel muy alto', '#E30713'], ['Alto', 'Nivel alto', '#F8931F'], ['Medio', 'Nivel medio', '#FFE500']],
       fuente: 'INAMHI, advertencia meteorológica' },
     inundaciones: { nombre: 'Susceptibilidad a inundaciones', url: 'data/susc_inundaciones.geojson', campo: 'susc', pane: 'amenaza',
       imagenes: 'data/susc_inundaciones_imagenes.json',
