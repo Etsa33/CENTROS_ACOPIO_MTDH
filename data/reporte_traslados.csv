@@ -1,17 +1,24 @@
 codigo,fecha,n_origen,origen,prov_origen,n_destino,destino,prov_destino,kits,kits_por_recibir,enviados,recibidos,por_recibir,estado,detalle
-TRA-00000075,2026-12-25,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,28,Babahoyo,LOS RÍOS,0,0,655,0,655,En camino,276 envases de agua · 200 pares de botas de caucho · 179 artículos de aseo · 2 quintales de cereales y granos
-TRA-00000076,2026-12-25,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,28,Babahoyo,LOS RÍOS,100,100,100,0,100,En camino,100 kits de alimentación
-TRA-00000081,2026-12-26,37,Quito Norte,PICHINCHA,11,Esmeraldas,ESMERALDAS,73,73,3768,0,3768,En camino,51 kits de alimentación · 22 kits de vestimenta · 3.695 envases de agua
-TRA-00000083,2026-12-26,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,12,San Lorenzo,ESMERALDAS,120,120,120,0,120,En camino,120 kits de alimentación
-TRA-00000084,2026-12-26,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,12,San Lorenzo,ESMERALDAS,0,0,247,0,247,En camino,95 envases de agua · 100 artículos de aseo · 52 pares de botas de caucho · 1 quintal de cereales y granos
-TRA-00000091,2026-12-28,35,Quito,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,0,0,20,0,20,En camino,20 pares de botas de caucho
-TRA-00000096,2026-12-28,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,11,Esmeraldas,ESMERALDAS,120,120,120,0,120,En camino,120 kits de alimentación
-TRA-00000097,2026-12-28,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,11,Esmeraldas,ESMERALDAS,0,0,395,0,395,En camino,95 envases de agua · 248 artículos de aseo · 52 pares de botas de caucho · 1 quintal de cereales y granos
-TRA-00000015,2026-12-22,51,Bahía de Caráquez,MANABÍ,53,Manta,MANABÍ,0,0,110,80,30,Recibido en parte,110 envases de agua
+TRA-00000099,2026-12-28,36,Quito Sur,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,149,149,315,0,315,En camino,119 kits de alimentación · 30 kits de vestimenta · 153 envases de agua · 7 unidades de toldos · 4 unidades de repelente · 2 unidades de mascotas
+TRA-00000100,2026-12-28,37,Quito Norte,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,130,130,130,0,130,En camino,100 kits de alimentación · 30 kits de vestimenta
+TRA-00000101,2026-12-28,35,Quito,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,0,0,3602,0,3602,En camino,"570 envases de agua · 1.749 artículos de aseo · 575 artículos de vestimenta · 565 artículos de alimentación · 71 unidades de mascotas · 50 unidades de atención de emergencias · 16 unidades de repelente · 6 unidades de juguetes. Además, registrado solo por peso o volumen: 369,711 kg · 21 lb · 2 arrobas · 2 quintales · 22,018 L de alimentación; 22,14 kg · 21,55 L de aseo; 13,15 kg · 8 L de aseo del hogar"
+TRA-00000102,2026-12-28,35,Quito,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,0,0,0,0,0,En camino,"Lleva, registrado solo por peso o volumen: 61,242 kg · 8 lb de alimentación; 7,91 kg · 5,1 L de aseo; 2,5 kg de aseo del hogar"
+TRA-00000103,2026-12-28,35,Quito,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,0,0,0,0,0,En camino,"0,25 kg · 6 lb de cereales y granos · 0,78 kg de higiene bucal · 4,7 kg de higiene corporal"
+TRA-00000105,2026-12-28,8,Latacunga,COTOPAXI,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,173,173,173,0,173,En camino,173 kits de alimentación
+TRA-00000106,2026-12-28,8,Latacunga,COTOPAXI,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,0,0,120,0,120,En camino,120 envases de agua
+TRA-00000110,2026-12-28,8,Latacunga,COTOPAXI,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,0,0,2519,0,2519,En camino,2.516 artículos de aseo · 2 pares de botas de caucho · 1 unidad de repelente
+TRA-00000113,2026-12-28,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,11,Esmeraldas,ESMERALDAS,50,50,50,0,50,En camino,50 kits de alimentación
+TRA-00000114,2026-12-28,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,11,Esmeraldas,ESMERALDAS,0,0,850,0,850,En camino,820 envases de agua · 20 pares de botas de caucho · 10 unidades de repelente
 TRA-00000051,2026-12-23,37,Quito Norte,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,0,0,875,836,39,Recibido en parte,875 pares de botas de caucho
+TRA-00000091,2026-12-28,35,Quito,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,0,0,20,20,0,Recibido,20 pares de botas de caucho
+TRA-00000096,2026-12-28,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,11,Esmeraldas,ESMERALDAS,120,0,120,120,0,Recibido,120 kits de alimentación
+TRA-00000097,2026-12-28,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,11,Esmeraldas,ESMERALDAS,0,0,395,395,0,Recibido,95 envases de agua · 248 artículos de aseo · 52 pares de botas de caucho · 1 quintal de cereales y granos
+TRA-00000098,2026-12-28,37,Quito Norte,PICHINCHA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,73,0,3768,3768,0,Recibido,51 kits de alimentación · 22 kits de vestimenta · 3.695 envases de agua
 TRA-00000077,2026-12-26,10,Ambato (Pareja Diezcanseco),TUNGURAHUA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,0,0,237,237,0,Recibido,237 envases de agua
 TRA-00000078,2026-12-26,9,Ambato (Mariano Castillo),TUNGURAHUA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,111,0,198,198,0,Recibido,45 kits de vestimenta · 35 kits de alimentación · 31 kits de aseo · 61 unidades de menaje de cama · 19 pares de botas de caucho · 6 unidades de repelente · 1 unidad de atención de emergencias
 TRA-00000080,2026-12-26,9,Ambato (Mariano Castillo),TUNGURAHUA,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,0,0,429,429,0,Recibido,429 artículos de aseo
+TRA-00000075,2026-12-25,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,28,Babahoyo,LOS RÍOS,0,0,655,655,0,Recibido,276 envases de agua · 200 pares de botas de caucho · 179 artículos de aseo · 2 quintales de cereales y granos
+TRA-00000076,2026-12-25,19,Santo Domingo,SANTO DOMINGO DE LOS TSÁCHILAS,28,Babahoyo,LOS RÍOS,100,0,100,100,0,Recibido,100 kits de alimentación
 TRA-00000061,2026-12-24,51,Bahía de Caráquez,MANABÍ,53,Manta,MANABÍ,0,0,167,167,0,Recibido,167 envases de agua
 TRA-00000023,2026-12-23,9,Ambato (Mariano Castillo),TUNGURAHUA,10,Ambato (Pareja Diezcanseco),TUNGURAHUA,0,0,97,97,0,Recibido,97 envases de agua
 TRA-00000024,2026-12-23,10,Ambato (Pareja Diezcanseco),TUNGURAHUA,9,Ambato (Mariano Castillo),TUNGURAHUA,0,0,10,10,0,Recibido,6 pares de botas de caucho · 3 unidades de repelente · 1 unidad de atención de emergencias
