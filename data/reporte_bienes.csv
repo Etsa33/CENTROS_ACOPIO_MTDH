@@ -29,6 +29,7 @@ n,tipo_bien,bien,stock_total
 11,Otros bienes,Botas de caucho (pares),52
 12,Agua,Agua (envases),62
 12,Otros bienes,Toldos,2
+13,Kits,Kits de alimentación,46
 13,Agua,Agua (envases),4684
 13,Otros bienes,Atención de emergencias,15
 13,Otros bienes,Botas de caucho (pares),10
@@ -44,15 +45,18 @@ n,tipo_bien,bien,stock_total
 18,Agua,Agua (envases),63
 18,Otros bienes,Menaje de cocina,1
 18,Otros bienes,Repelente,3
-19,Kits,Kits de alimentación,72
+19,Kits,Kits de alimentación,464
 19,Kits,Kits de aseo,31
-19,Kits,Kits de vestimenta,67
-19,Agua,Agua (envases),3359
-19,Otros bienes,Atención de emergencias,3
-19,Otros bienes,Botas de caucho (pares),614
+19,Kits,Kits de vestimenta,127
+19,Agua,Agua (envases),4202
+19,Otros bienes,Atención de emergencias,53
+19,Otros bienes,Botas de caucho (pares),616
+19,Otros bienes,Juguetes,6
+19,Otros bienes,Mascotas,73
 19,Otros bienes,Menaje de cama,61
 19,Otros bienes,Menaje de cocina,83
-19,Otros bienes,Repelente,6
+19,Otros bienes,Repelente,27
+19,Otros bienes,Toldos,7
 20,Kits,Kits de alimentación,7
 20,Kits,Kits de aseo,9
 20,Agua,Agua (envases),547
@@ -99,7 +103,7 @@ n,tipo_bien,bien,stock_total
 35,Otros bienes,Mascotas,109
 35,Otros bienes,Repelente,12
 37,Kits,Kits de alimentación,50
-37,Agua,Agua (envases),176
+37,Agua,Agua (envases),215
 37,Otros bienes,Botas de caucho (pares),1
 37,Otros bienes,Repelente,35
 38,Kits,Kits de alimentación,199
@@ -119,10 +123,10 @@ n,tipo_bien,bien,stock_total
 44,Agua,Agua (envases),262
 45,Kits,Kits de alimentación,7
 45,Kits,Kits de vestimenta,17
-45,Agua,Agua (envases),705
+45,Agua,Agua (envases),713
 45,Otros bienes,Botas de caucho (pares),1
 45,Otros bienes,Mascotas,1
-45,Otros bienes,Menaje de cama,6
+45,Otros bienes,Menaje de cama,7
 47,Kits,Kits de alimentación,25
 47,Kits,Kits de aseo,1
 47,Agua,Agua (envases),184
@@ -145,6 +149,6 @@ n,tipo_bien,bien,stock_total
 51,Otros bienes,Toldos,2
 53,Kits,Kits de alimentación,12
 53,Kits,Kits de aseo,3
-53,Agua,Agua (envases),232
+53,Agua,Agua (envases),296
 53,Otros bienes,Juguetes,5
 53,Otros bienes,Mascotas,325
