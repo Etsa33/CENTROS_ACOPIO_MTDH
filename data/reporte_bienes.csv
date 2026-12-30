@@ -5,10 +5,6 @@ n,tipo_bien,bien,stock_total
 1,Otros bienes,Botas de caucho (pares),5
 1,Otros bienes,Juguetes,10
 1,Otros bienes,Pañales,3664
-2,Kits,Kits de alimentación,3
-2,Agua,Agua (envases),83
-2,Otros bienes,Botas de caucho (pares),4
-2,Otros bienes,Toldos,5
 4,Kits,Kits de alimentación,49
 4,Agua,Agua (envases),116
 5,Agua,Agua (envases),22
@@ -52,7 +48,7 @@ n,tipo_bien,bien,stock_total
 18,Agua,Agua (envases),63
 18,Otros bienes,Menaje de cocina,1
 18,Otros bienes,Repelente,3
-19,Kits,Kits de alimentación,402
+19,Kits,Kits de alimentación,152
 19,Kits,Kits de aseo,31
 19,Agua,Agua (envases),1109
 19,Otros bienes,Atención de emergencias,53
