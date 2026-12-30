@@ -1,18 +1,19 @@
 n,tipo_bien,bien,stock_total
-1,Kits,Kits de alimentación,239
+1,Kits,Kits de alimentación,242
 1,Kits,Kits de aseo,24
-1,Agua,Agua (envases),969
-1,Otros bienes,Botas de caucho (pares),5
+1,Agua,Agua (envases),1052
+1,Otros bienes,Botas de caucho (pares),9
 1,Otros bienes,Juguetes,10
 1,Otros bienes,Pañales,3664
+1,Otros bienes,Toldos,5
 4,Kits,Kits de alimentación,49
 4,Agua,Agua (envases),116
 5,Agua,Agua (envases),22
 6,Agua,Agua (envases),48
 7,Agua,Agua (envases),471
-8,Kits,Kits de alimentación,11
+8,Kits,Kits de alimentación,42
 8,Kits,Kits de aseo,7
-8,Agua,Agua (envases),1277
+8,Agua,Agua (envases),1330
 8,Otros bienes,Juguetes,13
 8,Otros bienes,Pañales,940
 8,Otros bienes,Repelente,1
@@ -22,15 +23,15 @@ n,tipo_bien,bien,stock_total
 9,Otros bienes,Menaje de cama,47
 9,Otros bienes,Pañales,1082
 10,Agua,Agua (envases),342
-11,Kits,Kits de alimentación,811
-11,Agua,Agua (envases),1
+11,Kits,Kits de alimentación,873
+11,Agua,Agua (envases),3094
 11,Otros bienes,Botas de caucho (pares),72
-11,Otros bienes,Pañales,148
-11,Otros bienes,Repelente,10
+11,Otros bienes,Pañales,449
+11,Otros bienes,Repelente,21
 12,Agua,Agua (envases),62
 12,Otros bienes,Toldos,2
 13,Kits,Kits de alimentación,46
-13,Agua,Agua (envases),2627
+13,Agua,Agua (envases),2639
 13,Otros bienes,Atención de emergencias,15
 13,Otros bienes,Botas de caucho (pares),10
 13,Otros bienes,Mascotas,15
@@ -64,11 +65,11 @@ n,tipo_bien,bien,stock_total
 20,Kits,Kits de alimentación,13
 20,Kits,Kits de aseo,16
 20,Agua,Agua (envases),547
-20,Otros bienes,Menaje de cama,10
-20,Otros bienes,Pañales,6
+20,Otros bienes,Menaje de cama,7
+20,Otros bienes,Pañales,8
 20,Otros bienes,Toldos,1
 21,Agua,Agua (envases),29
-22,Agua,Agua (envases),102
+22,Agua,Agua (envases),103
 23,Agua,Agua (envases),64
 23,Otros bienes,Menaje de cama,2
 24,Kits,Kits de alimentación,3
@@ -83,7 +84,6 @@ n,tipo_bien,bien,stock_total
 26,Otros bienes,Botas de caucho (pares),71
 26,Otros bienes,Menaje de cama,1
 26,Otros bienes,Menaje de cocina,6
-28,Kits,Kits de alimentación,100
 28,Kits,Kits de aseo,10
 28,Otros bienes,Pañales,35
 29,Kits,Kits de alimentación,25
@@ -104,6 +104,8 @@ n,tipo_bien,bien,stock_total
 34,Kits,Kits de aseo,30
 34,Agua,Agua (envases),516
 35,Otros bienes,Atención de emergencias,20
+35,Otros bienes,Menaje de cocina,89
+35,Otros bienes,Pañales,930
 35,Otros bienes,Repelente,12
 36,Agua,Agua (envases),64
 36,Otros bienes,Botas de caucho (pares),3
@@ -113,7 +115,7 @@ n,tipo_bien,bien,stock_total
 37,Otros bienes,Pañales,1550
 37,Otros bienes,Repelente,35
 38,Kits,Kits de alimentación,199
-38,Agua,Agua (envases),640
+38,Agua,Agua (envases),720
 38,Otros bienes,Mascotas,11
 38,Otros bienes,Pañales,1192
 38,Otros bienes,Repelente,9
@@ -133,12 +135,13 @@ n,tipo_bien,bien,stock_total
 44,Agua,Agua (envases),406
 45,Kits,Kits de alimentación,49
 45,Kits,Kits de aseo,1
-45,Agua,Agua (envases),1455
+45,Agua,Agua (envases),1500
 45,Otros bienes,Botas de caucho (pares),1
-45,Otros bienes,Mascotas,2
+45,Otros bienes,Mascotas,7
 45,Otros bienes,Menaje de cama,7
 45,Otros bienes,Pañales,2172
 45,Otros bienes,Repelente,2
+46,Agua,Agua (envases),494
 47,Agua,Agua (envases),174
 47,Otros bienes,Mascotas,2
 47,Otros bienes,Menaje de cama,4
@@ -149,7 +152,7 @@ n,tipo_bien,bien,stock_total
 50,Agua,Agua (envases),343
 50,Otros bienes,Botas de caucho (pares),12
 50,Otros bienes,Pañales,60
-50,Otros bienes,Repelente,125
+50,Otros bienes,Repelente,65
 51,Kits,Kits de alimentación,77
 51,Agua,Agua (envases),415
 51,Otros bienes,Toldos,2
