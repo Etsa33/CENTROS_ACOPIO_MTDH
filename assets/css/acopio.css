@@ -345,3 +345,5 @@ body:not(.con-rep) .solo-rep{display:none}
 .tras em.par{background:#FFE4D1;color:#8A3300}.tl-l{display:block;margin-top:2px;font-size:10.5px;color:#4b4f5c;font-variant-numeric:tabular-nums}.tl-si{color:#6B4A00}.tl-no{color:#A00D62}
 .tl-b{display:block;height:4px;margin-top:4px;border-radius:2px;background:#F7D3E6;overflow:hidden}.tl-b i{display:block;height:100%;background:#FFB400}.tl-t{margin-top:4px;max-width:270px;white-space:normal}
 .tras em{white-space:nowrap}
+/* aviso de kits estimados bajo el total de kits (31/12/2026) */
+.nota-est{margin:0 0 8px;padding:7px 10px;border-left:3px solid #F2B705;background:#FFF8E1;border-radius:0 8px 8px 0;font-size:11px;line-height:1.4;color:#3A2E05}.nota-est b{color:#3A2E05}

@@ -6,6 +6,8 @@
 # Mientras existan esos archivos, index.html los usa en lugar de stock_centros.csv y bienes_centros.csv (API, script 18).
 # Las cifras se copian tal como constan en el reporte; solo se validan los totales y se asigna el n.º oficial del centro.
 # En reporte_centros.csv: ingresos, egresos, por_entregar, en_camino, por_recibir, stock_total, tras_recibidos y tras_enviados son KITS;
+# Desde el corte 30/12/2026 17:02 el reporte suma a los kits los «conformados»: una estimación de 1 kit por cada 6 artículos sueltos de alimentación y aseo.
+# Por provincia y por centro solo da ese total; la parte que consta como kit y la estimada van en reporte_resumen.csv (kits_constan, kits_armados, kits_estimados).
 # agua_stock (envases) y otros_stock (unidades) van aparte porque el reporte no da sus movimientos por centro.
 import csv, json, pathlib, re, sys, unicodedata, warnings
 import openpyxl
@@ -14,7 +16,7 @@ HOJA, NACIONAL = 'Juntos ante El Niño · Provincia', 'Juntos ante El Niño'
 NOM = {7: 'Riobamba (Dirección Provincial)', 9: 'Ambato (Mariano Castillo)', 10: 'Ambato (Pareja Diezcanseco)', 36: 'Quito Sur', 37: 'Quito Norte'}
 # columna del reporte -> bien. «Kits de …» entra en Kits, «Agua» va sola y todo lo demás, aunque sea nuevo, en «Otros bienes» con el nombre del reporte
 BIEN = {'Agua': 'Agua (envases)', 'Botas de caucho': 'Botas de caucho (pares)'}
-CONOCIDOS = {'Agua', 'Kits de alimentación', 'Kits de vestimenta', 'Kits de aseo', 'Botas de caucho', 'Repelente', 'Menaje de cama', 'Mascotas', 'Atención de emergencias', 'Juguetes', 'Toldos', 'Menaje de cocina'}
+CONOCIDOS = {'Agua', 'Kits de alimentación', 'Kits de vestimenta', 'Kits de aseo', 'Botas de caucho', 'Repelente', 'Menaje de cama', 'Mascotas', 'Pañales', 'Atención de emergencias', 'Juguetes', 'Toldos', 'Menaje de cocina'}
 grupo = lambda k: 'Kits' if k.lower().startswith('kit') else 'Agua' if k == 'Agua' else 'Otros bienes'
 ORDEN = ['Kits', 'Agua', 'Otros bienes']
 # nombre del centro en el aplicativo -> n.º oficial
@@ -102,18 +104,27 @@ def main():
     recibio = {t['n_destino'] for t in T if t['recibidos']}
 
     # totales nacionales; los tres últimos resumen los traslados por tipo de ayuda
-    clave = {r['Etapa']: r for r in tabla(H, 'cifras clave', ['Etapa', 'Kits', 'Agua (envases)', 'Otros bienes'])}
+    clave = {r['Etapa']: r for r in tabla(H, 'cifras clave', ['Etapa', 'Agua (envases)', 'Otros bienes'])}
+    KIT = next((k for k in ('Kits recibidos como kit', 'Kits') if k in next(iter(clave.values()))), None)
+    if not KIT: raise SystemExit(f'El reporte cambió de formato: «Cifras clave» no trae la columna de kits. Columnas que trae: {", ".join(next(iter(clave.values())))}.')
+    PARTES = ('Constan como kit', 'Armados en los centros', 'Kits conformados')
+    conf = {r['Etapa']: r for r in tabla(H, 'kits con los conformados', ['Etapa', 'Total de kits', *PARTES])} if KIT != 'Kits' else {}
     res = []
     for etapa, corto in (('Recibidos', 'Recibidos'), ('Entregados a la población', 'Entregados'), ('En traslado entre centros de acopio', 'En traslado'), ('En stock', 'En stock')):
         if etapa not in clave: raise SystemExit(f'El reporte cambió de formato: en «Cifras clave» falta «{etapa}».')
-        r = clave[etapa]; res.append({'fecha_corte': f'{a}-{m}-{d}', 'hora_corte': hora, 'etapa': corto, 'kits': ent(r['Kits']), 'agua': ent(r['Agua (envases)']), 'articulos': ent(next((v for k, v in r.items() if 'rtículos' in k), 0)), 'otros': ent(r['Otros bienes'])})
+        r = clave[etapa]; con = ent(r[KIT]); total_k, partes = con, (con, 0, 0)
+        if conf:
+            if etapa not in conf: raise SystemExit(f'El reporte cambió de formato: en «Kits… con los conformados» falta «{etapa}».')
+            total_k, partes = ent(conf[etapa]['Total de kits']), tuple(ent(conf[etapa][k]) for k in PARTES)
+            if partes[0] != con or sum(partes) != total_k: raise SystemExit(f'Los kits de «{etapa}» no cuadran: total {total_k}, partes {partes} y {con} en «Cifras clave».')
+        res.append({'fecha_corte': f'{a}-{m}-{d}', 'hora_corte': hora, 'etapa': corto, 'kits': total_k, 'agua': ent(r['Agua (envases)']), 'articulos': ent(next((v for k, v in r.items() if 'rtículos' in k), 0)), 'otros': ent(r['Otros bienes']), 'kits_constan': partes[0], 'kits_armados': partes[1], 'kits_estimados': partes[2]})
     tipo = {r['Kits y demás ayuda']: r for r in tabla(H, 'traslados por tipo de ayuda', ['Kits y demás ayuda', 'Enviados', 'Recibidos en destino', 'Por recibir'], opcional=True)}
     if tipo:
         fila = lambda x: next((r for k, r in tipo.items() if x in k), {})
         for c, corto, k in (('Enviados', 'Traslados: enviado', 'enviados'), ('Recibidos en destino', 'Traslados: llegó', 'recibidos'), ('Por recibir', 'Traslados: falta', 'por_recibir')):
             x = {g: ent(fila(n).get(c)) for g, n in (('kits', 'Total de kits'), ('agua', 'Agua'), ('articulos', 'rtículos'), ('otros', 'Otros bienes'))}
             if sum(x.values()) != sum(t[k] for t in T): print(f'  aviso, «{c}» por tipo de ayuda ({sum(x.values())}) no coincide con el detalle de los traslados ({sum(t[k] for t in T)}).')
-            res.append({'fecha_corte': f'{a}-{m}-{d}', 'hora_corte': hora, 'etapa': corto, **x})
+            res.append({'fecha_corte': f'{a}-{m}-{d}', 'hora_corte': hora, 'etapa': corto, **x, 'kits_constan': '', 'kits_armados': '', 'kits_estimados': ''})
 
     # centros: el reporte solo lista los que tienen movimiento; los demás quedan en 0
     C, B, total, nuevos = {}, [], None, []
@@ -139,7 +150,7 @@ def main():
         S.append({'fecha_corte': f'{a}-{m}-{d}', 'hora_corte': hora, 'n': n, 'codigo': f'PD26-{n:03d}', 'centro': NOM.get(n, c['ciudad']), **{k: c[k] for k in dpa}, **v, 'tras_recibidos': lle, 'tras_enviados': env,
                   'agua_stock': stock('Agua'), 'otros_stock': stock('Otros bienes'), 'recibio': int(n in recibio)})
         dif = v['ingresos'] + lle - v['egresos'] - env - v['por_entregar'] - v['stock_total']
-        if dif: print(f'  aviso, centro {n} ({S[-1]["centro"]}): recibidos + llegados − entregados − por entregar − enviados no da el stock de kits (diferencia: {dif})')
+        if dif: print(f'  aviso, centro {n} ({S[-1]["centro"]}): recibidos + llegados − entregados − por entregar − enviados no da el stock de kits (diferencia: {dif}){"; los artículos que salen sueltos no se cuentan como kits enviados" if conf else ""}')
     for k, x in col.items(): assert sum(s[k] for s in S) == ent(total[x]), (k, total[x])
     for k, x, y in (('ingresos', 'Recibidos', 'kits'), ('egresos', 'Entregados', 'kits'), ('en_camino', 'En traslado', 'kits'), ('stock_total', 'En stock', 'kits'), ('agua_stock', 'En stock', 'agua'), ('otros_stock', 'En stock', 'otros')):
         v = next(r[y] for r in res if r['etapa'] == x)
@@ -150,7 +161,7 @@ def main():
         with open(raiz / f'data/{nombre}.csv', 'w', encoding='utf-8', newline='') as h:
             w = csv.DictWriter(h, L[0]); w.writeheader(); w.writerows(L)
     print('corte', S[0]['fecha_corte'], hora, {k: sum(s[k] for s in S) for k in (*col, 'agua_stock', 'otros_stock')}, 'traslados', len(T), 'recibieron', sorted(recibio))
-    for r in res: print('  ', r['etapa'], r['kits'], r['agua'], r['articulos'], r['otros'])
+    for r in res: print('  ', r['etapa'], r['kits'], r['agua'], r['articulos'], r['otros'], '| constan, armados, estimados:', r['kits_constan'], r['kits_armados'], r['kits_estimados'])
     print('  asignación:', {f"{r['Provincia']} / {r['Centro de acopio']}": n for n, r in sorted(C.items())})
 
 if __name__ == '__main__': main()

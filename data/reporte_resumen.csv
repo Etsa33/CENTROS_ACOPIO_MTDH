@@ -1,8 +1,8 @@
-fecha_corte,hora_corte,etapa,kits,agua,articulos,otros
-2026-12-30,12:32,Recibidos,4575,28814,25360,17834
-2026-12-30,12:32,Entregados,1593,7658,719,379
-2026-12-30,12:32,En traslado,20,10,16,6
-2026-12-30,12:32,En stock,2962,21145,21888,16614
-2026-12-30,12:32,Traslados: enviado,1572,14063,8450,4885
-2026-12-30,12:32,Traslados: llegó,1552,14053,8434,4840
-2026-12-30,12:32,Traslados: falta,20,10,16,6
+fecha_corte,hora_corte,etapa,kits,agua,articulos,otros,kits_constan,kits_armados,kits_estimados
+2026-12-31,12:32,Recibidos,10384,32729,28451,19420,5796,0,4588
+2026-12-31,12:32,Entregados,2021,11257,762,612,1992,29,0
+2026-12-31,12:32,En traslado,106,375,611,1828,106,0,0
+2026-12-31,12:32,En stock,7994,21096,23676,16741,3698,0,4296
+2026-12-31,12:32,Traslados: enviado,1658,14970,9157,6710,,,
+2026-12-31,12:32,Traslados: llegó,1552,14595,8546,4843,,,
+2026-12-31,12:32,Traslados: falta,106,375,611,1828,,,
